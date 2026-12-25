@@ -24,6 +24,7 @@ const empty = () => local
   ? '<button class="primary" data-start>Fyll i startuppgifter &nbsp; →</button>'
   : '<a class="primary" href="#kallor">Så granskas källorna &nbsp; →</a>';
 function map(selected,mini=false) {
+  if (!local && platser.length && typeof regionkarta === 'function') return regionkarta(selected,mini);
   const pos = (lat,lon) => 'left:'+((lon-3)/30*100)+'%;top:'+((72-lat)/18*100)+'%';
   const pins = platser.filter(p=>p.lat>=54&&p.lat<=72&&p.lon>=3&&p.lon<=33)
     .map(p=>'<a href="'+url('karta',p.id)+'" class="pin '+(p.id===selected?'on':'')+
@@ -35,12 +36,13 @@ function map(selected,mini=false) {
     (mini?'<a class="jump" href="#karta">Visa kartan &nbsp; ↗</a>':'')+'</div>';
 }
 function home(){
-  const title = root ? 'Släktens spår' : local ? 'Var börjar din släkthistoria?' : 'Släktens spår i kyrkböckerna';
-  const intro = root ? 'Följ ett släktled i taget och se vilka källor som styrker sambanden.' :
+  const title = root ? (local ? 'Släktens spår' : 'Fyra grenar i västra Sverige') : local ? 'Var börjar din släkthistoria?' : 'Släktens spår i kyrkböckerna';
+  const intro = root ? (local ? 'Följ ett släktled i taget och se vilka källor som styrker sambanden.' :
+    'Följ Virén, Vernby, Vessman och Eriksson från Vårvik till Vinberg. Kyrkböcker och gravregister visar vilka släktband som går att styrka och vilka frågor som återstår.') :
     !local ? 'Hur långt tillbaka går det att följa en familj? Målet är att nå 1650. Här kan du snart följa de första släktleden från gård till gård och läsa källorna själv.' :
     'Börja med en avliden släkting. Ett namn, ett ungefärligt födelseår och en ort kan räcka för att hitta den första notisen i kyrkböckerna.';
   const steps = root ? [
-    ['Släktträd',personer.length+' personer','Följ anorna','trad'],
+    ['Släktträd',personer.length+' personer',local?'Följ anorna':'Öppna personregistret','trad'],
     ['Karta',platser.length+' platser','Utforska orterna','karta'],
     ['Källor',kallor.length+' källor','Granska beläggen','kallor']
   ] : [
@@ -49,10 +51,16 @@ function home(){
     ['03','Se släktens platser','Kartan samlar födelseorter, gårdar och flyttar som går att belägga.']
   ];
   return '<section class="hero"><div class="copy">'+lead('Släktforskning · Sverige',title,intro)+
-    (root?'<a href="#trad" class="primary">Öppna släktträdet &nbsp; →</a>':empty())+
+    (root?(local?'<a href="#trad" class="primary">Öppna släktträdet &nbsp; →</a>':'<a href="#grenar" class="primary">Öppna antavlan &nbsp; →</a>'):empty())+
     '</div>'+map(null,true)+'</section><div class="steps">'+steps.map(([n,t,p,view])=>
       '<article><div class="num">'+n+'</div><h3>'+t+'</h3><p>'+
-      (view?'<a href="#'+view+'">'+p+' →</a>':p)+'</p></article>').join('')+'</div>';
+      (view?'<a href="#'+view+'">'+p+' →</a>':p)+'</p></article>').join('')+'</div>'+
+    (!local && root ? '<section class="lasning"><h2>Två ledtrådar i kyrkböckerna</h2>'+
+      '<p>'+link('M2','Åke Bertil Virén')+' föddes i Vårvik 1912. På '+
+      '<a href="#kallor/M2">sidan 185 i församlingsboken</a> går det att följa hans far Fritzner från föräldrarnas hushåll på rad 5 till den egna familjen på rad 15.</p>'+
+      '<p>För '+link('A24','Johan August Eriksson')+' fick ett datum en ny betydelse. Den 2 november 1896 '+
+      '<a href="#kallor/K9">flyttade änkan och barnen</a> till Nääs fabrik. '+
+      '<a href="#kallor/K10">Dödboken</a> visar att Johan August dog redan 1892.</p></section>' : '');
 }
 function tree(id){
   const me = person(id)||root;
@@ -60,9 +68,13 @@ function tree(id){
     ? 'När du har gett Codex en startperson kan du följa föräldrar och barn här. Varje släktband får en egen källhänvisning och bedömning.'
     : 'De första släktleden publiceras när vi har granskat källorna. För varje föräldrapar ska det gå att se hur vi vet att barnet tillhör just den familjen.')+empty();
   const parents=band.filter(b=>b.barn===me.id), children=band.filter(b=>b.foralder===me.id);
-  const title = lead('Släktträd',me.namn,me.relation);
-  const picker = '<select id="person" aria-label="Välj släkting">'+personer.map(p=>
-    '<option value="'+h(p.id)+'" '+(p===me?'selected':'')+'>'+h(p.namn)+' · '+h(p.relation||p.id)+'</option>').join('')+'</select>';
+  const title = lead('Släktträd',me.namn,local?me.relation:'Grenen '+me.gren);
+  const lista = local ? personer : [...personer].sort((a,b)=>a.namn.localeCompare(b.namn,'sv'));
+  const picker = '<select id="person" aria-label="Välj släkting">'+lista.map(p=>{
+    const ar = facts(p.id).find(x=>x.typ==='Född')?.datum.slice(0,4);
+    const label = local ? p.relation||p.id : [ar,p.gren,p.id].filter(Boolean).join(' · ');
+    return '<option value="'+h(p.id)+'" '+(p===me?'selected':'')+'>'+h(p.namn)+' · '+h(label)+'</option>';
+  }).join('')+'</select>';
   const branch = '<div class="tree">'+(parents.length?
     '<div class="parents">'+parents.map(b=>'<a href="'+url('trad',b.foralder)+'"><small>'+h(b.roll||'Förälder')+'</small><h3>'+
       h(person(b.foralder)?.namn)+'</h3>'+flag(b)+'</a>').join('')+'</div><div class="stem"></div>':
@@ -75,8 +87,9 @@ function tree(id){
     '<p>'+h(f.text)+'</p>'+flag(f)+refs(f)+'</div>').join('');
   const ties=[...parents,...children].map(b=>'<div class="item">'+h(b.roll||'Förälder')+' '+
     link(b.foralder)+' till '+link(b.barn)+'<p>'+h(b.text)+'</p>'+flag(b)+refs(b)+'</div>').join('');
-  return title+picker+'<div class="split">'+branch+'<div><h2>Levnadsuppgifter</h2>'+
-    (notes||'<p>Inga händelser registrerade.</p>')+(ties?'<h2>Släktband</h2>'+ties:'')+'</div></div>';
+  const vidare = !local && parents.length ? '<a class="nygren" href="'+url('grenar',me.id)+'">Visa antavlan härifrån →</a>' : '';
+  return title+picker+vidare+'<div class="split">'+branch+'<div><h2>Levnadsuppgifter</h2>'+
+    (notes||'<p>Inga daterade händelser har kunnat knytas till personen.</p>')+(ties?'<h2>Släktband</h2>'+ties:'')+'</div></div>';
 }
 function places(id){
   const sel=find(platser,id);
@@ -84,7 +97,8 @@ function places(id){
     '<p>'+h(f.typ)+' '+h(f.datum)+' '+h(f.text)+'</p>'+flag(f)+refs(f)+'</div>').join('') : '';
   return lead('Karta','Släktens platser','Kartan visar dagens gränser. Orter utanför kartan och orter utan säker position finns i listan.')+
     '<div class="split"><div>'+map(id)+'<p class="small">Kartdata från <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a></p></div><div>'+
-    (sel?'<h2>'+h(sel.namn)+'</h2><p>'+h(sel.notis)+'</p>'+events:'')+
+    (sel?'<h2>'+h(sel.namn)+'</h2><p>'+h(sel.notis)+
+      (/^https:\/\//.test(sel.kartkalla)?' <a href="'+h(sel.kartkalla)+'" target="_blank" rel="noreferrer">Kartreferens ↗</a>':'')+'</p>'+events:'')+
     (platser.length?'<h2>Alla orter</h2>'+[...platser].sort((a,b)=>a.namn.localeCompare(b.namn,'sv')).map(p=>
       '<div class="item"><a href="'+url('karta',p.id)+'">'+h(p.namn)+'</a></div>').join(''):
       '<h2>Inga orter ännu</h2><p>Här visas vilka personer som bodde på en plats och när. Du kan öppna källan för varje uppgift.</p>'+empty())+'</div></div>';
@@ -98,19 +112,20 @@ function sources(id){
   ].map(([n,t,p])=>'<article><div class="num">'+n+'</div><h3>'+t+'</h3><p>'+p+'</p></article>').join('')+
     '</section><p style="margin-top:32px">Här kommer hänvisningar till arkiv, volym och sida när de första uppgifterna är granskade.</p>'+
     '<a class="primary" href="https://sok.riksarkivet.se/" target="_blank" rel="noreferrer">Sök hos Riksarkivet &nbsp; ↗</a>';
-  return lead('Källor','Från uppgift till original','Belagd betyder att en källa har granskats och att personen har identifierats. Osäkerheter och motstridiga uppgifter visas vid respektive händelse eller släktband.')+
+  return lead('Källor','Från uppgift till original','Belagd betyder att en källa har granskats och att personen har identifierats. Trolig anger en välgrundad hypotes. Osäker betyder att beläggen är otillräckliga. Motstridig markerar uppgifter som inte går ihop.')+
     (id?'<p><a href="#kallor">← Visa alla källor</a></p>':'')+
     (list.length?'<br>'+list.map(k=>{
       const ids = new Set([...fakta.filter(x=>x.kallor?.includes(k.id)).map(f=>f.person),
         ...band.filter(x=>x.kallor?.includes(k.id)).flatMap(b=>[b.barn,b.foralder])]);
       return '<article class="item"><div class="over">'+h(k.id)+'</div><h3>'+h(k.titel)+'</h3><p>'+h(k.sida)+
         (k.last?' · Läst '+h(k.last):'')+'</p><p>'+h(k.utdrag)+'</p><p>'+[...ids].map(i=>link(i)).join(' · ')+'</p>'+
-        (/^https:\/\//.test(k.url)?'<a class="ref" target="_blank" rel="noreferrer" href="'+h(k.url)+'">Öppna originalet ↗</a>':'')+'</article>';
+        (/^https:\/\//.test(k.url)?'<a class="ref" target="_blank" rel="noreferrer" href="'+h(k.url)+'">Öppna källan ↗</a>':'')+'</article>';
     }).join(''):id ? '<h2>Källan finns inte i denna utgåva</h2>' : local ? '<h2>Inga källor registrerade</h2>'+empty() : method);
 }
 function draw(){
   const [route,raw] = location.hash.slice(1).split('/');
   const views = {hem:home,trad:tree,karta:places,kallor:sources};
+  if (!local && typeof antavla === 'function' && root) views.grenar=antavla;
   const page = Object.hasOwn(views,route)?route:'hem';
   let id=''; try {id=decodeURIComponent(raw||'')} catch {}
   for(const a of document.querySelectorAll('nav a')){

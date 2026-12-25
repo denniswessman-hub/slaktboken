@@ -1,0 +1,58 @@
+.anval,.anval div,.ankort>span{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.anval{margin:8px 0 12px}
+.anval h1{margin:0;font-size:clamp(34px,4vw,47px)}
+.anval a{padding:7px 16px;border:1px solid var(--rule);border-radius:24px;text-decoration:none;background:white;font-size:15px}
+.anval a[aria-current],.antrad>li>.ankort{background:var(--ink);border-color:var(--ink);color:white}
+.antavla p{max-width:none}
+.nygren{display:inline-block;margin:12px 0 0 16px}
+.lasning{border-top:1px solid var(--rule);margin-top:42px;padding-top:22px}
+.lasning p{max-width:76ch;margin-top:12px}
+.region{position:relative;width:100%;aspect-ratio:1;background:url(norden.svg) no-repeat}
+.region svg{position:absolute;inset:0;width:100%;stroke:#728b7d;stroke-width:.24;pointer-events:none}
+.hero .atlas{display:grid;align-content:center;min-height:0}
+.hero .atlas .jump{right:50%;bottom:3%;transform:translateX(50%);white-space:nowrap}
+.hero .atlas:after{display:none}
+.ortnamn,.ortpunkt{position:absolute;transform:translateY(-50%)}
+.ortnamn{padding:4px 8px;border-radius:5px;font:500 clamp(12px,1.15vw,15px)/1.4 "Segoe UI",sans-serif;text-decoration:none;background:#fffef9;box-shadow:0 1px 5px #26473525}
+.ortnamn.vanster{transform:translate(-100%,-50%)}
+.ortpunkt{transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);box-shadow:0 0 0 1px white;width:8px;height:8px}
+.ortnamn:is(:hover,:focus,[aria-current]),.ortnamn:is(:hover,:focus,[aria-current])+.ortpunkt{background:var(--accent);color:white;z-index:2}
+.ortnamn:is(:hover,:focus,[aria-current])+.ortpunkt{box-shadow:0 0 0 4px #a5502533}
+@media(max-width:720px){.nygren{display:block;margin-left:0}}
+@media(max-width:540px),(min-width:801px) and (max-width:1070px){
+  .hero .atlas .jump{bottom:1%;font-size:12px;padding:4px 8px}
+}
+.antavla ul{display:grid;grid-auto-rows:1fr;list-style:none;padding:0;margin:0;position:relative}
+.antavla .antrad{margin:24px 0;--linje:#98ad9d;--avstand:32px}
+.antrad li{display:grid;position:relative;align-items:center;grid-template-columns:repeat(var(--kolumner,1),minmax(0,1fr));gap:var(--avstand);padding:4px 0}
+.anled-4{--kolumner:4}
+.anled-3{--kolumner:3}
+.anled-2{--kolumner:2}
+.anled-1{--kolumner:1}
+.antrad ul{grid-column:2/-1}
+.ankort{padding:9px 13px;border:1px solid var(--rule);border-radius:11px;background:white;line-height:1.2;text-decoration:none;overflow-wrap:anywhere;box-shadow:0 2px 6px #173f3506}
+.ankort:hover,.anval a:hover,.ankort:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ankort b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.ankort strong{display:block;font:19px/1.12 Georgia,serif;margin:5px 0 2px}
+.ankort small{font-size:14px;font-variant-numeric:tabular-nums}
+.ankort .tag{font-size:12px;padding:3px 7px;margin:0}
+.antrad>li>.ankort{padding:18px}
+.antrad>li>.ankort strong{font-size:24px}
+/* Ett vågrätt streck till förgreningen, därefter en båge per förälder. */
+.antrad ul::before,.antrad ul>li::before{content:"";position:absolute;box-sizing:border-box;top:50%;width:calc(var(--avstand)/2 + 1px);border-top:1px solid var(--linje)}
+.antrad ul::before{left:calc(-1 * var(--avstand))}
+.antrad ul>li::before{right:100%;height:50%;border-left:1px solid var(--linje);border-radius:8px 0 0}
+.antrad ul>li:last-child::before{top:0;border-top:none;border-bottom:1px solid var(--linje);border-radius:0 0 0 8px}
+.antrad ul>li:only-child::before{border-left:none;border-radius:0}
+@media(max-width:940px){
+  header nav{flex-wrap:wrap}
+  .anval div{margin-top:8px}
+  .anval a{padding:7px 11px;font-size:14px}
+  .antavla .antrad,.antrad ul,.antrad li{display:block;padding:0}
+  .antrad ul{margin-left:13px;padding-left:14px;border-left:1px solid var(--linje)}
+  .antrad ul::before{display:none}
+  .antrad ul>li{padding-top:10px}
+  .antrad ul>li::before,.antrad ul>li:last-child::before{top:34px;width:14px;height:0;border:none;border-top:1px solid var(--linje);border-radius:0}
+  .ankort{display:block;padding:11px 14px}
+  .ankort strong{display:inline-block;margin-right:9px}
+}
