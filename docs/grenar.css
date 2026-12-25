@@ -7,6 +7,27 @@
 .nygren{display:inline-block;margin:12px 0 0 16px}
 .lasning{border-top:1px solid var(--rule);margin-top:42px;padding-top:22px}
 .lasning p{max-width:76ch;margin-top:12px}
+.copy .vidare{margin:18px 0 0;font-size:16px}
+.rapport>p,.spar p{max-width:80ch}
+.spar,.resultat{padding:clamp(18px,3vw,34px);border-radius:16px}
+.spar{margin:32px 0 22px;background:#edf1e8;border-left:4px solid var(--ink)}
+.rapport .over,.nasta strong{color:var(--accent)}
+.spar p,.resultat p{margin:12px 0}
+.rapport .belagg{margin:14px 0;color:var(--muted);font-size:14px;line-height:2}
+.rapport .belagg a{display:inline-block}
+.resultatlista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.resultat{border:1px solid var(--rule);background:#fffefa}
+.resultat .row h2{margin:0}
+.resultat summary{cursor:pointer;color:var(--ink);font-weight:600}
+.resultat details{border-block:1px solid var(--rule);padding:14px 0}
+.resultat ol{list-style:none;padding:0;margin:0;font-size:15px}
+.resultat li{line-height:1.75;margin:10px 0;border-left:2px solid var(--rule);padding:0 12px}
+.resultat li span{color:var(--accent)}
+.resultat p.nasta{margin:18px 0 0;font-size:15px}
+.nasta strong{display:block}
+.forbehall{padding:12px 18px;background:#f7e9d3;border-radius:10px;margin:12px 0}
+@media(max-width:800px){.resultatlista{grid-template-columns:1fr}}
+@media(max-width:470px){header nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px}nav a{justify-self:start}}
 .region{position:relative;width:100%;aspect-ratio:1;background:url(norden.svg) no-repeat}
 .region svg{position:absolute;inset:0;width:100%;stroke:#728b7d;stroke-width:.24;pointer-events:none}
 .hero .atlas{display:grid;align-content:center;min-height:0}

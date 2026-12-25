@@ -51,7 +51,7 @@ function home(){
     ['03','Se släktens platser','Kartan samlar födelseorter, gårdar och flyttar som går att belägga.']
   ];
   return '<section class="hero"><div class="copy">'+lead('Släktforskning · Sverige',title,intro)+
-    (root?(local?'<a href="#trad" class="primary">Öppna släktträdet &nbsp; →</a>':'<a href="#grenar" class="primary">Öppna antavlan &nbsp; →</a>'):empty())+
+    (root?(local?'<a href="#trad" class="primary">Öppna släktträdet &nbsp; →</a>':'<a href="#grenar" class="primary">Öppna antavlan &nbsp; →</a><p class="vidare"><a href="#forskning">Hur nära 1650 kommer vi?</a></p>'):empty())+
     '</div>'+map(null,true)+'</section><div class="steps">'+steps.map(([n,t,p,view])=>
       '<article><div class="num">'+n+'</div><h3>'+t+'</h3><p>'+
       (view?'<a href="#'+view+'">'+p+' →</a>':p)+'</p></article>').join('')+'</div>'+
@@ -88,7 +88,8 @@ function tree(id){
   const ties=[...parents,...children].map(b=>'<div class="item">'+h(b.roll||'Förälder')+' '+
     link(b.foralder)+' till '+link(b.barn)+'<p>'+h(b.text)+'</p>'+flag(b)+refs(b)+'</div>').join('');
   const vidare = !local && parents.length ? '<a class="nygren" href="'+url('grenar',me.id)+'">Visa antavlan härifrån →</a>' : '';
-  return title+picker+vidare+'<div class="split">'+branch+'<div><h2>Levnadsuppgifter</h2>'+
+  const varning = !local && typeof forskningsnotis === 'function' ? forskningsnotis(me.id) : '';
+  return title+varning+picker+vidare+'<div class="split">'+branch+'<div><h2>Levnadsuppgifter</h2>'+
     (notes||'<p>Inga daterade händelser har kunnat knytas till personen.</p>')+(ties?'<h2>Släktband</h2>'+ties:'')+'</div></div>';
 }
 function places(id){
@@ -119,13 +120,15 @@ function sources(id){
         ...band.filter(x=>x.kallor?.includes(k.id)).flatMap(b=>[b.barn,b.foralder])]);
       return '<article class="item"><div class="over">'+h(k.id)+'</div><h3>'+h(k.titel)+'</h3><p>'+h(k.sida)+
         (k.last?' · Läst '+h(k.last):'')+'</p><p>'+h(k.utdrag)+'</p><p>'+[...ids].map(i=>link(i)).join(' · ')+'</p>'+
-        (/^https:\/\//.test(k.url)?'<a class="ref" target="_blank" rel="noreferrer" href="'+h(k.url)+'">Öppna källan ↗</a>':'')+'</article>';
+        (/^https:\/\//.test(k.url)?'<a class="ref" target="_blank" rel="noreferrer" href="'+h(k.url)+'">'+
+          (k.url.includes('slaktdata.org/getExcel-')?'Hämta register (Excel) ↓':'Öppna källan ↗')+'</a>':'')+'</article>';
     }).join(''):id ? '<h2>Källan finns inte i denna utgåva</h2>' : local ? '<h2>Inga källor registrerade</h2>'+empty() : method);
 }
 function draw(){
   const [route,raw] = location.hash.slice(1).split('/');
   const views = {hem:home,trad:tree,karta:places,kallor:sources};
   if (!local && typeof antavla === 'function' && root) views.grenar=antavla;
+  if (!local && typeof forskning === 'function' && root) views.forskning=forskning;
   const page = Object.hasOwn(views,route)?route:'hem';
   let id=''; try {id=decodeURIComponent(raw||'')} catch {}
   for(const a of document.querySelectorAll('nav a')){
