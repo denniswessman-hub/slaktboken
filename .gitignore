@@ -1,0 +1,12 @@
+# Endast uttryckligen valda publika filer ingår i repot.
+/*
+!/.gitignore
+!/README.md
+!/docs/
+/docs/*
+!/docs/.nojekyll
+!/docs/index.html
+!/docs/uppgifter.js
+!/docs/bok.js
+!/docs/stil.css
+!/docs/norden.svg
