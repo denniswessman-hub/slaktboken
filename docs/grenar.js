@@ -1,28 +1,30 @@
 'use strict';
 
-// Samma kartbild som översikten, beskuren runt Västsverige. Linjerna skiljer närliggande orter åt.
+// Samma kartbild som översikten, beskuren från Halland till Dalarna.
 function regionkarta(selected, mini) {
   const etiketter = {
-    Karlanda:[33,7], Torrskog:[33,18], Ärtemark:[33,29], Steneby:[33,40], Skallsjö:[33,59],
-    Morup:[33,72], Vinberg:[33,83], Sillerud:[67,9], Vårvik:[67,20], Laxarby:[67,31],
-    Bäcke:[67,42], Hemsjö:[67,57], Ljungby:[67,71], Alfshög:[67,82]
+    Karlanda:[33,7], Torrskog:[33,18], Ärtemark:[33,29], Billingsfors:[33,40,'Billingsfors'],
+    Steneby:[33,51], Skallsjö:[33,62], Morup:[33,73], Vinberg:[33,84],
+    Malung:[67,6], Sillerud:[67,16], Vårvik:[67,26], AmalStad:[67,36,'Åmål'],
+    Laxarby:[67,46], Bäcke:[67,56], Hemsjö:[67,66], Ljungby:[67,76], Alfshög:[67,86]
   };
-  const bredd = 465 * 845.05 / 1080;
+  const hojd = 380;
+  const bredd = hojd * 845.05 / 1080;
   const x = lon => 50 + (lon - 12.31) * bredd / 30;
-  const y = lat => 50 + (58.22 - lat) * 465 / 18;
+  const y = lat => 50 + (58.78 - lat) * hojd / 18;
   const orter = platser.filter(p => Object.hasOwn(etiketter,p.id));
   const linjer = orter.map(p=>{
     const [ex,ey] = etiketter[p.id];
     return '<line x1="'+ex+'" y1="'+ey+'" x2="'+x(p.lon)+'" y2="'+y(p.lat)+'"/>';
   }).join('');
   const val = orter.map(p=>{
-    const [ex,ey] = etiketter[p.id];
+    const [ex,ey,namn] = etiketter[p.id];
     return '<a href="'+url('karta',p.id)+'" class="ortnamn '+(ex<50?'vanster':'hoger')+
       '" style="left:'+ex+'%;top:'+ey+'%"'+(p.id===selected?' aria-current="location"':'')+'>'+
-      h(p.namn)+'</a><span class="ortpunkt" style="left:'+x(p.lon)+'%;top:'+y(p.lat)+'%"></span>';
+      h(namn || p.namn)+'</a><span class="ortpunkt" style="left:'+x(p.lon)+'%;top:'+y(p.lat)+'%"></span>';
   }).join('');
-  return '<div class="atlas"><div class="region" style="background-size:'+bredd+'% 465%;background-position:'+
-    (x(3)/(100-bredd)*100)+'% '+(y(72)/(100-465)*100)+'%"><svg viewBox="0 0 100 100" aria-hidden="true">'+
+  return '<div class="atlas"><div class="region" style="background-size:'+bredd+'% '+hojd+'%;background-position:'+
+    (x(3)/(100-bredd)*100)+'% '+(y(72)/(100-hojd)*100)+'%"><svg viewBox="0 0 100 100" aria-hidden="true">'+
     linjer+'</svg>'+val+'</div><div class="compass" aria-hidden="true">N</div>'+
     (mini?'<a class="jump" href="#karta">Visa kartan ↗</a>':'')+'</div>';
 }
@@ -93,6 +95,14 @@ function forskning() {
   };
   return '<section class="rapport">'+lead('Forskningsläge · 25 december 2026','På väg mot 1650',
     'Hur långt går det att följa en gren utan luckor? Öppna kedjorna nedan för att se var varje följd av belagda föräldraband slutar. Ingen av de fyra grenarna har ännu en obruten kedja till 1650.')+
+    '<aside class="spar"><div class="over">Billingsfors · Familjen Uddén</div>'+
+    '<h2>Vilka var Karl Johans föräldrar?</h2>'+
+    '<p>I Billingsfors 1870 står '+link('A30','Karl Johan Uddén')+' som son i hushållet med '+link('A60')+' och '+link('A61')+
+    '. År 1878 är Anders och Marit dopvittnen när Karl Johan och '+link('A31')+' låter döpa sin dotter i Höjerud. Två år senare finns båda hushållen på samma sida i Steneby.</p>'+
+    '<p>Varför byter kyrkböckerna församling? År 1872 delades Billingsfors mellan Steneby och Laxarby. Familjen kan alltså dyka upp i en annan församlings bok utan att ha flyttat. Marits födelseort leder vidare till <a href="#karta/Malung">Malung i Dalarna</a>.</p>'+
+    '<p>Flera längder anger 1853 som Karl Johans födelseår. I vigselboken ser årtalet ut som 1852. För att avgöra frågan behöver vi läsa hans födelsenotis.</p>'+
+    not('US1','UF1','US2','UF2','E4','UV1','US3','UV8','E25')+
+    '<a href="#grenar/A7">Visa Ruts antavla →</a> · <a href="https://sok.riksarkivet.se/bildvisning/A0056629_00214" target="_blank" rel="noreferrer">Läs högersidan i längden från 1870 ↗</a></aside>'+
     '<aside class="spar"><div class="over">Vårvik · Två familjer på samma sida</div>'+
     '<h2>Två barn födda 1849</h2>'+
     '<p>Längst ned på högersidan i 1860 års längd står två hushåll efter varandra. I det första finns en son skriven ”Joh. A.”. I det andra står dottern ”U. E.”. Båda är födda 1849. Födelseregistret för Stommen ger oss namn att pröva, och syskonens årtal hjälper oss att känna igen familjerna.</p>'+
@@ -128,9 +138,10 @@ function forskning() {
       'Sök födelsenotisen för Kurt 1924. Följ Anders från Smolmark, där födelseboken anger 19 maj 1855. I Skåpenäs står 9 maj.',
       ['F1','F3','W1','W2','W3','W5','W13','W17','W9'])+
     gren('A3',['A6','A7'],
-      'För '+link('A3')+' bygger det första ledet på familjeuppgifter. Från '+link('A7')+' går det att följa Anna Maria Uddén till hennes föräldrar i Höjerud. '+
+      'För '+link('A3')+' bygger det första ledet på familjeuppgifter. Från '+link('A7')+' kan vi följa '+link('A15')+' och '+link('A30','Karl Johan Uddén')+' till '+link('A60')+' och '+link('A61')+'. '+
+      'Ruts mormor '+link('A31')+' var troligen dotter till '+link('A62')+' och '+link('A63','Maria Eriksdotter')+', som i antavlan kallas Maja. En änkling med namnet Anders Persson dog i Kroken 1887. Dödboken nämner inga barn.</p><p>'+
       'På Hildings sida namnger vigselboken '+link('A54')+' i Runshult som far till Josefina Svensdotter.',
-      'Sök födelsenotisen för Solvig 1928. Följ pojken i Borragården från födelsen 1785 fram till den föreslagna vigseln 1812 för att pröva namnen Thore och Torsten.',
-      ['F1','F3','E1','E2','E3','E5','E12','E13'])+
+      'Sök Karl Johans födelsenotis i Billingsfors C:3 och jämför med husförhörslängden AI:12, s. 52. Sök Brita Kajsa i en eventuell bouppteckning efter Anders Persson. För Solvig återstår födelsenotisen 1928. I Hemsjö behöver pojken i Borragården 1785 följas fram till vigseln 1812 för att pröva namnen Thore och Torsten.',
+      ['F1','F3','E1','E2','E3','US2','UV1','US3','E19','UB7','UB11','UB12','E5','E12','E13'])+
     '</div></section>';
 }

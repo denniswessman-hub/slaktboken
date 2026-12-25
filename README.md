@@ -2,7 +2,9 @@
 
 [Besök Släktboken](https://denniswessman-hub.github.io/slaktboken/)
 
-En svensk släkthistoria med plats för både belagda uppgifter och öppna frågor. Släktträdet länkar personer och familjeband till källorna. Kartan visar 14 orter med dagens landsgränser.
+En svensk släkthistoria med plats för både belagda uppgifter och öppna frågor. Släktträdet länkar personer och familjeband till källorna. Kartan visar 17 orter med dagens landsgränser.
+
+I [Ruts antavla](https://denniswessman-hub.github.io/slaktboken/#grenar/A7) går det nu att följa hennes morfar Karl Johan Uddén till Anders Jonasson Uddén och Marit Eriksdotter. I [Billingsfors 1870](https://sok.riksarkivet.se/bildvisning/A0056629_00214) står Karl Johan som son i familjen. Anders och Marit återkommer som [dopvittnen i Höjerud 1878](https://sok.riksarkivet.se/bildvisning/A0019069_00099).
 
 ## [På väg mot 1650](https://denniswessman-hub.github.io/slaktboken/#forskning)
 
@@ -13,15 +15,15 @@ I [mantalslängden 1650](https://sok.riksarkivet.se/bildvisning/A0003361_00023) 
 | Virén | Från Åke Bertil via Fritzner och Göran till Nils Olsson och Maria Johannesdotter. Maria anges vara född 1791. Från Maria Kristina går ett säkert led till Anders Bryngelsson. På Hildas sida når vi Johan August Nilsson och Sofia Andreasdotter. |
 | Vernby | Maj Ingeborgs föräldrar är troliga. Från Karl och Matilda Elise finns styrkta led, bland annat till Jan Gustafsson i Krokane och till Andreas Hansson och Lisa Maria Ersdotter i Grellsbyn. |
 | Vessman | Kurts första led saknar arkivbelägg. Från Gustaf Harry finns styrkta led till bland andra Nils Wessman och Maria Carolina Malmgren. Från Ebba följer vi Kristina till Gustaf Olsson och Katrina Andersdotter. |
-| Eriksson | Solvigs första led saknar arkivbelägg. Från Hilding går en säker följd via Hulda Emilia och Josefina till Sven Larsson. Från Rut Linnéa når vi Karl Johan Uddén och Brita Kajsa Andersdotter genom Anna Maria. |
+| Eriksson | Solvigs första led saknar arkivbelägg. Från Hilding går en säker följd via Hulda Emilia och Josefina till Sven Larsson. Från Rut Linnéa går belagda led via Anna Maria och Karl Johan till Anders Jonasson Uddén och Marit Eriksdotter. På Ruts mormors sida slutar de belagda leden vid Brita Kajsa Andersdotter. |
 
 ## Följ en gren
 
 Välj [Virén](https://denniswessman-hub.github.io/slaktboken/#grenar/M2), [Vernby](https://denniswessman-hub.github.io/slaktboken/#grenar/M3), [Vessman](https://denniswessman-hub.github.io/slaktboken/#grenar/A2) eller [Eriksson](https://denniswessman-hub.github.io/slaktboken/#grenar/A3). Antavlan visar upp till fyra generationer åt gången. Öppna en person för att se händelser och källor eller fortsätta längre bakåt.
 
-Den här utgåvan omfattar 134 personer och 141 föräldraband. Av dem är 39 belagda, 55 troliga, 44 osäkra och 3 motstridiga. Varje led bedöms för sig. Ett belagt föräldraband längre bak i trädet styrker inte automatiskt vägen dit.
+Den här utgåvan omfattar 134 personer och 141 föräldraband. Av dem är 48 belagda, 48 troliga, 42 osäkra och 3 motstridiga. Varje led bedöms för sig. Ett belagt föräldraband längre bak i trädet styrker inte automatiskt vägen dit.
 
-I [källförteckningen](https://denniswessman-hub.github.io/slaktboken/#kallor) finns 129 hänvisningar, varav 83 till Riksarkivet och 33 till Släktdata. Flera hänvisningar kan gälla olika notiser i samma volym eller register. En avskrift och en senare sammanställning av samma material räknas inte som oberoende stöd. Familjeuppgifter återges utan bilder. Årtal med frågetecken i antavlan är preliminära.
+I [källförteckningen](https://denniswessman-hub.github.io/slaktboken/#kallor) finns 181 hänvisningar, varav 123 till Riksarkivet och 45 till Släktdata. Flera hänvisningar kan gälla olika notiser i samma volym eller register. En avskrift och en senare sammanställning av samma material räknas inte som oberoende stöd. Familjeuppgifter återges utan bilder. Årtal med frågetecken i antavlan är preliminära.
 
 ## Webbplatsen
 

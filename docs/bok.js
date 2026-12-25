@@ -38,7 +38,7 @@ function map(selected,mini=false) {
 function home(){
   const title = root ? (local ? 'Släktens spår' : 'Fyra grenar i västra Sverige') : local ? 'Var börjar din släkthistoria?' : 'Släktens spår i kyrkböckerna';
   const intro = root ? (local ? 'Följ ett släktled i taget och se vilka källor som styrker sambanden.' :
-    'Följ Virén, Vernby, Vessman och Eriksson från Vårvik till Vinberg. Kyrkböcker och gravregister visar vilka släktband som går att styrka och vilka frågor som återstår.') :
+    'Följ Virén, Vernby, Vessman och Eriksson från Malung till Vinberg. Kyrkböcker och gravregister visar vilka släktband som går att styrka och vilka frågor som återstår.') :
     !local ? 'Hur långt tillbaka går det att följa en familj? Målet är att nå 1650. Här kan du snart följa de första släktleden från gård till gård och läsa källorna själv.' :
     'Börja med en avliden släkting. Ett namn, ett ungefärligt födelseår och en ort kan räcka för att hitta den första notisen i kyrkböckerna.';
   const steps = root ? [
@@ -55,7 +55,9 @@ function home(){
     '</div>'+map(null,true)+'</section><div class="steps">'+steps.map(([n,t,p,view])=>
       '<article><div class="num">'+n+'</div><h3>'+t+'</h3><p>'+
       (view?'<a href="#'+view+'">'+p+' →</a>':p)+'</p></article>').join('')+'</div>'+
-    (!local && root ? '<section class="lasning"><h2>Två ledtrådar i kyrkböckerna</h2>'+
+    (!local && root ? '<section class="lasning"><h2>Tre ledtrådar i kyrkböckerna</h2>'+
+      '<p>I <a href="#kallor/US2">längden för Billingsfors 1870</a> står det ”son” efter namnet '+link('A30','Karl Johan Uddén')+
+      '. Åtta år senare är både Anders och Marit dopvittnen hos honom i Höjerud. <a href="#grenar/A7">Följ familjen i Ruts antavla →</a></p>'+
       '<p>'+link('M2','Åke Bertil Virén')+' föddes i Vårvik 1912. På '+
       '<a href="#kallor/M2">sidan 185 i församlingsboken</a> går det att följa hans far Fritzner från föräldrarnas hushåll på rad 5 till den egna familjen på rad 15.</p>'+
       '<p>För '+link('A24','Johan August Eriksson')+' fick ett datum en ny betydelse. Den 2 november 1896 '+
