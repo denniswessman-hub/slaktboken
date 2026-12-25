@@ -93,28 +93,35 @@ function forskning() {
   };
   return '<section class="rapport">'+lead('Forskningsläge · 25 december 2026','På väg mot 1650',
     'Hur långt går det att följa en gren utan luckor? Öppna kedjorna nedan för att se var varje följd av belagda föräldraband slutar. Ingen av de fyra grenarna har ännu en obruten kedja till 1650.')+
-    '<aside class="spar"><div class="over">Hemsjö · Ett gårdsnamn år 1650</div>'+
+    '<aside class="spar"><div class="over">Vårvik · Två familjer på samma sida</div>'+
+    '<h2>Två barn födda 1849</h2>'+
+    '<p>Längst ned på högersidan i 1860 års längd står två hushåll efter varandra. I det första finns en son skriven ”Joh. A.”. I det andra står dottern ”U. E.”. Båda är födda 1849. Födelseregistret för Stommen ger oss namn att pröva, och syskonens årtal hjälper oss att känna igen familjerna.</p>'+
+    '<p>Dottern är '+link('M13','Ulrika Eleonora Jansdotter')+' på Vernbysidan. Sonen är troligen '+link('M10','Johan August Nilsson')+' på Virénsidan. I hans fall återstår en skillnad på tre dagar mellan födelseregistret och två senare kyrkböcker. Placeringen på samma sida säger inget om hur familjerna kände varandra.</p>'+
+    not('VR12','VR13','VY4','VY1','VR14','VR11')+
+    '<a href="https://sok.riksarkivet.se/bildvisning/A0056079_00289" target="_blank" rel="noreferrer">Öppna uppslaget från 1860 hos Riksarkivet ↗</a></aside>'+
+    '<aside class="spar"><div class="over">Hemsjö · Järnholmen 1649–1681</div>'+
     '<h2>Vem var Anders i Järnholmen?</h2>'+
-    '<p>I mantalslängden för 1650 står ”Anders i Jernholmen” på raden ovanför Carl i Nolingared. '+
-    'Efternamn saknas. Året före finns en Anders på samma gård med ett namn som ser ut att börja med Lars[?]. '+
-    'Det går ännu inte att avgöra om någon av raderna avser den '+link('E118','Anders Andersson')+
-    ' som en senare sammanställning nämner på gården.</p>'+
+    '<p>År 1668 går det att läsa både förnamn och efternamn vid Järnholmen. Där står '+link('E118','Anders Andersson')+
+    '. I längderna 1675 och 1681 står en Anders utan efternamn. På raden efter följer varje gång Nils i Öna. Det hjälper oss att känna igen gården.</p>'+
+    '<p>År 1650 står bara ”Anders i Jernholmen”. Året före ser efternamnet ut att börja med Lars[?]. Vi vet ännu inte om det var samma Anders som 1668, eller om mannen i 1668 års längd var far till '+link('E116','Sven Andersson')+'. Ett arvsmål eller en nämndemanslista i Kullings häradsrätt kan hjälpa oss att skilja männen åt.</p>'+
     '<p>En annan möjlig ana i Hemsjö är '+link('E111','Anders Jonsson i Hökhult')+
     '. Födelseåret 1668 kommer från en sammanställning. En Anders Jonson finns på gården 1722. '+
     'Båda spåren har en lucka i Borragården 1785. I födelseregistret heter sonen Thore och i hushållsregistret Torsten.</p>'+
-    not('E23','E27','E24','E15','E18','E12','E13')+
-    '<a href="https://sok.riksarkivet.se/bildvisning/A0003361_00023" target="_blank" rel="noreferrer">Läs mantalslängden på blad 743, vänstra spalten ↗</a></aside>'+
+    not('H1','H3','H4','H2','E23','E27','E24','E15','E18','E12','E13')+
+    '<a href="https://sok.riksarkivet.se/bildvisning/A0003379_00060" target="_blank" rel="noreferrer">Läs raden för Järnholmen 1668 ↗</a> · '+
+    '<a href="https://sok.riksarkivet.se/bildvisning/A0003361_00023" target="_blank" rel="noreferrer">Jämför med 1650 ↗</a></aside>'+
     '<div class="resultatlista">'+
     gren('M2',['M2'],
       'Från '+link('M2')+' går en säker väg via Fritzner och Göran till '+link('B4')+' och '+link('B5')+
-      ', född 1791. I folkräkningen 1870 står Göran som gift son. Tio år senare kallas Maria ”mannens moder”. På en annan linje namnger vigselboken '+link('B6')+' som brudens far.',
-      'Jämför Vårvik C:4, s. 120 och 164, med husförhören fram till vigseln 1824. På Mossvikensidan behöver två noteringar om Anders Segolsson skiljas åt.',
-      ['M1','M2','R1','R2','D2','R11','R5','R6'])+
+      ', född 1791. Två änkor i Kjällsviken hette Elin. Gårdsandelen 13/60 visar att det var '+link('B9')+' som blev änka efter Olof Olofsson och gifte om sig med Nils Andersson. Sonen Nils Olssons plats i familjen är ännu trolig.'+
+      '</p><p>Via Hilda Eugenia kan vi nu följa '+link('M11','Sofia Andreasdotter')+' till föräldrarna '+link('M22')+' och '+link('M23')+'. Åldern i dödboken pekar på samma födelsedag som registret i Vårvik, den 16 september 1847.',
+      'Följ Nils i Kjällsviken genom Vårvik AI:5 och AI:6 till vigseln 1824. För Johan August behöver födelse och dop jämföras i Vårvik C:5, s. 105.',
+      ['R1','R2','VR1','VR2','VR3','VR4','VR5','VR6','VR7','VR9','VR10','VR11'])+
     gren('M3',['M6','M7'],
-      'Karl och Matilda Elise är troliga föräldrar till '+link('M3')+'. Deras egna föräldrar är belagda. '+link('M15')+
-      ' går att följa från födelsen i Grellsbyn 1850 till vigseln och flytten till Hökenäs 1874. På en äldre sidolinje pekar dödsåldern för '+link('N102')+' i Skröfva mot omkring 1753.',
-      'Kontrollera Maj Ingeborgs födelsenotis i Vårvik C:9, s. 93. Jämför sedan Skröfva i Laxarbys längder före och efter vigseln 1815.',
-      ['F4','T1','T2','N2','N3','N4','N5','N17','N19'])+
+      'I Hökenäs kan vi nu belägga båda föräldrarna till '+link('M12')+' och båda till '+link('M14')+'. I Krokane knyter fem barns namn och födelseår '+link('M13')+' till modern '+link('M27')+'.'+
+      '</p><p>Från '+link('M6')+' och '+link('M7')+' går det därmed att följa samtliga åtta av deras mor- och farföräldrar. Karl och Matilda Elise är fortfarande troliga föräldrar till '+link('M3')+'.',
+      'Sök Maj Ingeborg den 19 mars 1916 i Vårvik C:9, s. 93 enligt tidigare forskning. Jämför med arvingarna i Karls bouppteckning i Vedbo häradsrätt 1940.',
+      ['VY6','VY7','VY8','VY1','VY2','VY3','VY4','M8','M9','N2','T2'])+
     gren('A2',['A4','A5'],
       'För '+link('A2')+' saknas ännu kyrkboksbelägg för föräldrarna. I Laxarby och Steneby finns samstämmiga uppgifter om '+link('A5')+
       ' och hennes föräldrar. På Vinbergssidan finns klockaren Peter M. Sibbelius 1798. Kopplingen till Olof Fredrik är öppen.',
