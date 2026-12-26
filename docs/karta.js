@@ -19,22 +19,25 @@ function map() {
   ].map(([val,titel,linje])=>'<button type="button" data-zoom="'+val+'" aria-label="'+titel+'" title="'+titel+'">'+
     '<svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+linje+'"/></svg></button>').join('');
   return '<section class="atlas" aria-label="Interaktiv karta över släktens platser">'+
+    '<div class="karttopp">'+kartval()+
     '<div class="kartverktyg"><div class="sekel">'+ikon('filter')+
     '<select aria-label="Visa uppgifter från århundrade"><option value="">Alla år</option>'+
     sekel.map(ar=>'<option value="'+ar+'">'+ar+'00-talet</option>').join('')+
     '</select>'+ikon('ner')+'</div><div class="zoomgrupp" role="group" aria-label="Kartzoom">'+zoom+'</div>'+
-    '<button class="spela" aria-pressed="false">'+ikon('spela')+'<span>Spela tur</span></button></div>'+
+    '<button class="spela" aria-pressed="false">'+ikon('spela')+'<span>Spela tur</span></button></div></div>'+
     '<div class="region" tabindex="0" role="group" aria-label="Karta" aria-describedby="karttips">'+
     '<div class="kuliss" aria-hidden="true"></div>'+
     '<div class="kompass" aria-hidden="true">N<span></span></div>'+
     '<svg class="linjer" aria-hidden="true"></svg><div class="etiketter"></div>'+
+    '<div class="pricklager" hidden></div>'+
     '<button class="hitta" hidden>Visa orterna igen</button>'+
     '<span id="karttips">Zooma med två fingrar eller med plus och minus. Dra för att flytta den förstorade kartan. Använd piltangenterna för att flytta och 0 för att återställa.</span>'+
     '<span class="zoomstatus" role="status"></span></div>'+
+    '<div class="kartbotten"><div class="grenlista" hidden></div>'+
     '<div class="kartfot"><div class="ortinfo" aria-live="polite"></div>'+
     '<div class="turknappar" hidden><button data-steg="-1" aria-label="Föregående ort">'+ikon('bak')+'</button>'+
     '<button data-steg="1" aria-label="Nästa ort">'+ikon('merPil')+'</button>'+
-    '<button class="rensa" aria-label="Avsluta tur och avmarkera">'+ikon('stang')+'</button></div></div></section>';
+    '<button class="rensa" aria-label="Avsluta tur och avmarkera">'+ikon('stang')+'</button></div></div></div></section>';
 }
 
 let stangKarta;
@@ -65,6 +68,12 @@ function bindKarta(selected,mini,sekel) {
     }
   }
   function visa(){
+    if(prickar.aktiv){
+      $('.ortinfo').setAttribute('aria-live',timer?'off':'polite');
+      $('.turknappar').hidden = !prickar.val;
+      prickar.visa();
+      return;
+    }
     markera(vald);
     if(!mini) {
       $('#ortposter').innerHTML=ortposter(vald,vald?poster(vald):[],filter.value);
@@ -94,6 +103,12 @@ function bindKarta(selected,mini,sekel) {
     $('.ortinfo').setAttribute('aria-live','polite');
   }
   function steg(riktning){
+    if(prickar.aktiv){
+      const lista=prickar.rader;
+      if(!lista.length) return;
+      valjPerson(lista[(lista.indexOf(prickar.val)+riktning+lista.length)%lista.length],true);
+      return;
+    }
     const i=orter.indexOf(vald);
     vald = orter[(i+riktning+orter.length)%orter.length];
     vy.folj(vald);
@@ -101,13 +116,26 @@ function bindKarta(selected,mini,sekel) {
   }
   function valjTid(){
     pausa();
-    orter = alla.filter(p=>poster(p).length);
-    if(vald && filter.value && !poster(vald).length) vald = null;
-    if(filter.value && orter.length===1) vald=orter[0];
-    spela.hidden = orter.length < 2;
+    if(prickar.aktiv){
+      orter=prickar.urval(filter.value);
+      vald=prickar.val?.ort;
+    }else{
+      orter = alla.filter(p=>poster(p).length);
+      if(vald && filter.value && !poster(vald).length) vald = null;
+      if(filter.value && orter.length===1) vald=orter[0];
+    }
+    spela.hidden = (prickar.aktiv?prickar.rader:orter).length < 2;
     $('[data-steg="-1"]').hidden = $('[data-steg="1"]').hidden = spela.hidden;
     vy.urval(orter,vald);
     visa();
+  }
+  function valjPerson(rad,tur=false){
+    if(!tur) pausa();
+    prickar.val=rad;
+    vald=rad?.ort;
+    if(tur || !prickar.synlig(rad)) vy.folj(vald);
+    visa();
+    if(!tur) visaHelaKartan();
   }
 
   for(const [sida,rad] of kartnamn.entries()){
@@ -122,7 +150,21 @@ function bindKarta(selected,mini,sekel) {
         '<span class="ortpunkt" aria-hidden="true" data-plats="'+h(id)+'" id="punkt-'+h(id)+'"></span>');
     });
   }
-  const vy=kartvy(bild,alla,()=>vald,()=>{if(timer) pausa()});
+  const prickar=personkarta(karta,alla,mini,valjPerson,pausa);
+  const vy=kartvy(bild,alla,()=>vald,()=>{if(timer) pausa()},prickar);
+  function bytLage(personer){
+    prickar.byt(personer);
+    if(mini && !personer && location.hash.startsWith('#hem/personer')) history.replaceState(null,'','#hem');
+    vald=null;
+    valjTid();
+  }
+  for(const knapp of karta.querySelectorAll('[data-kartlage]')){
+    knapp.onclick=()=>{
+      if(knapp.getAttribute('aria-pressed')==='true') return;
+      bytLage(knapp.dataset.kartlage==='personer');
+    };
+  }
+  $('.grenfilter select').onchange=valjTid;
   const vidPunkt = e=>find(orter,e.target.dataset.plats);
   etiketter.onclick=e=>{
     const p=vidPunkt(e);
@@ -156,8 +198,9 @@ function bindKarta(selected,mini,sekel) {
     if(knapp.dataset.steg) steg(Number(knapp.dataset.steg));
     else {
       vald=null;
-      if(spela.hidden){filter.value='';valjTid();filter.focus()}
-      else {visa();spela.focus()}
+      if(prickar.aktiv) prickar.val=null;
+      if(spela.hidden && !prickar.aktiv){filter.value='';valjTid();filter.focus()}
+      else {visa();(spela.hidden?filter:spela).focus({preventScroll:true})}
     }
   };
   $('.ortinfo').onclick=e=>{
@@ -171,7 +214,8 @@ function bindKarta(selected,mini,sekel) {
       rubrik?.scrollIntoView();
     }
   };
-  valjTid();
+  if(selected==='personer') bytLage(true);
+  else valjTid();
   const vilolage = ()=>{if(document.hidden) pausa()};
   document.addEventListener('visibilitychange',vilolage);
   stangKarta=()=>{
@@ -185,7 +229,7 @@ const inom=(tal,min,max)=>Math.min(max,Math.max(min,tal));
 
 // Vyn håller centrum i originalkartans koordinater. Bakgrunden, punkterna
 // och ledlinjerna räknas om med samma skala. Texten behåller sin lässtorlek.
-function kartvy(bild,alla,vald,pausa){
+function kartvy(bild,alla,vald,pausa,prickar){
   const bas = {x:(12.31-3)*845.05/30,y:(72-58.78)*60,zoom:1};
   const maxZoom=12, kant=10;
   const mitt = {...bas};
@@ -200,11 +244,12 @@ function kartvy(bild,alla,vald,pausa){
   let urval=[], bredd, hojd, grund, ram, antalText='';
   const skala=()=>grund*mitt.zoom;
   const oversikt=()=>mitt.zoom===1 && mitt.x===bas.x && mitt.y===bas.y;
+  const grundskala=()=>prickar.aktiv?Math.min(hojd/205,bredd/155):Math.min(hojd/265,bredd/230);
 
   function storlek(){
     bredd=bild.clientWidth;
     hojd=bild.clientHeight;
-    grund=Math.min(hojd/265,bredd/230);
+    grund=grundskala();
     rita();
   }
 
@@ -227,8 +272,9 @@ function kartvy(bild,alla,vald,pausa){
     bild.classList.toggle('forstorad',mitt.zoom>1);
     bakgrund.style.backgroundPosition=startX+'px '+(startY-bakgrund.offsetTop)+'px';
     bakgrund.style.backgroundSize=845.05*s+'px '+1080*s+'px';
-    const placeringar=hemma?null:placeraNamn(synliga,bredd,hojd);
-    for(const rad of synliga){
+    if(prickar.aktiv) prickar.rita(synliga,bredd,hojd,mitt.zoom);
+    const placeringar=hemma||prickar.aktiv?null:placeraNamn(synliga,bredd,hojd);
+    for(const rad of prickar.aktiv?[]:synliga){
       const {px,py,punkt,text,linje,vanster,topp}=rad;
       const {x,y,platsVanster}=hemma?{x:(vanster ? .31 : .69)*bredd,y:topp*hojd,platsVanster:vanster}:placeringar.get(rad);
       punkt.style.left=px+'px';
@@ -320,6 +366,13 @@ function kartvy(bild,alla,vald,pausa){
   bevaka.observe(bild);
   return {
     urval(orter,p){
+      // Personvyn visar ett tätare utsnitt av västra Sverige.
+      const y=(72-(prickar.aktiv?58.20:58.78))*60;
+      if(bas.y!==y){
+        bas.y=y;
+        Object.assign(mitt,bas);
+        grund=grundskala();
+      }
       urval=orter;
       if(p && urval.includes(p)) folj(p);
       else if(!oversikt()) aterstall();

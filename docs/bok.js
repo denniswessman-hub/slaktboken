@@ -97,10 +97,10 @@ function ortposter(ort,rader,sekel){
 function places(){
   return lead('Karta','Släktens platser','Välj en ort för att se personer, händelser och källor. Kartan visar dagens gränser.')+
     '<div class="split kartvy"><div>'+map()+'<p class="small">Kartdata från <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a></p></div><div>'+
-    '<div id="ortposter"></div>'+
+    '<div id="ortposter"></div><div id="ortkatalog">'+
     (platser.length?'<h2 tabindex="-1" id="ortlista">Alla orter</h2>'+[...platser].sort((a,b)=>a.namn.localeCompare(b.namn,'sv')).map(p=>
       '<div class="item"><a href="'+url('karta',p.id)+'">'+h(p.namn)+'</a></div>').join(''):
-      '<h2>Inga orter ännu</h2><p>Här visas vilka personer som bodde på en plats och när. Du kan öppna källan för varje uppgift.</p>'+empty())+'</div></div>';
+      '<h2>Inga orter ännu</h2><p>Här visas vilka personer som bodde på en plats och när. Du kan öppna källan för varje uppgift.</p>'+empty())+'</div></div></div>';
 }
 function sources(id){
   const list=kallor.filter(k=>!id||id===k.id);
