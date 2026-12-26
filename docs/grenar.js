@@ -64,7 +64,7 @@ function forskning() {
       '<details><summary>Följ belagda led från '+(borjan[0]===id?h(p.namn):'nästa generation')+'</summary>'+
       borjan.map(kedjor).join('')+'</details><p class="nasta"><strong>Nästa kontroll</strong> '+fraga+'</p></article>';
   };
-  return '<section class="rapport">'+lead('Forskningsläge · 25 december 2026','På väg mot 1650',
+  return '<section class="rapport">'+lead('Forskningsläge · 26 december 2026','På väg mot 1650',
     'Hur långt går det att följa en gren utan luckor? Öppna kedjorna nedan för att se var varje följd av belagda föräldraband slutar. Ingen av de fyra grenarna har ännu en obruten kedja till 1650.')+
     '<aside class="spar"><div class="over">Billingsfors · Familjen Uddén</div>'+
     '<h2>Vilka var Karl Johans föräldrar?</h2>'+
@@ -105,9 +105,12 @@ function forskning() {
       ['VY6','VY7','VY8','VY1','VY2','VY3','VY4','M8','M9','N2','T2'])+
     gren('A2',['A4','A5'],
       'För '+link('A2')+' saknas ännu kyrkboksbelägg för föräldrarna. I Laxarby och Steneby finns samstämmiga uppgifter om '+link('A5')+
-      ' och hennes föräldrar. På Vinbergssidan finns klockaren Peter M. Sibbelius 1798. Kopplingen till Olof Fredrik är öppen.',
-      'Sök födelsenotisen för Kurt 1924. Följ Anders från Smolmark, där födelseboken anger 19 maj 1855. I Skåpenäs står 9 maj.',
-      ['F1','F3','W1','W2','W3','W5','W13','W17','W9'])+
+      ' och hennes föräldrar. På Vinbergssidan finns klockaren Peter M. Sibbelius 1798. Kopplingen till Olof Fredrik är öppen.'+
+      '</p><p>I folkräkningen 1860 står '+link('A8')+' och hans bror Johan Adolf hos '+link('A16')+' och '+link('A17')+'. Här slutar de belagda leden på den här sidan. '+
+      'Maria var troligen dotter till smeden '+link('A34')+' och '+link('A35')+'. Födelseboken i Ljungby anger den 17 december 1811, medan dödboksutdraget anger den 17 november.'+
+      '</p><p>En familj i Perstorp hade en son Nils och tre barn vars namn stämmer med en anteckning i antavlan. Sonens födelsedatum avviker. På '+link('A16','Nils personkort')+' finns de möjliga föräldrarna och källorna.',
+      'Följ Nils och Maria från Hellerups säteri i Ljungbys husförhörslängder AI:6 och AI:7 till inflyttningslängden B:1. Sök också födelsenotisen för Kurt 1924. Följ Anders från Smolmark, där födelseboken anger 19 maj 1855. I Skåpenäs står 9 maj.',
+      ['L1','WM2','WM10','WM8','WM15','WM16','WM17','WM18','F1','F3','W1','W2','W3','W5','W13','W17','W9'])+
     gren('A3',['A6','A7'],
       'För '+link('A3')+' bygger det första ledet på familjeuppgifter. Från '+link('A7')+' kan vi följa '+link('A15')+' och '+link('A30','Karl Johan Uddén')+' till '+link('A60')+' och '+link('A61')+'. '+
       'Ruts mormor '+link('A31')+' var troligen dotter till '+link('A62')+' och '+link('A63','Maria Eriksdotter')+', som i antavlan kallas Maja. En änkling med namnet Anders Persson dog i Kroken 1887. Dödboken nämner inga barn.</p><p>'+
