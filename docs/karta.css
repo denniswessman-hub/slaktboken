@@ -1,7 +1,8 @@
 .atlas{
   --sea:#d8e9e9;--line:#648679;--punkt:#137456;--vald:#a6421a;
   position:relative;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;
-  isolation:isolate;border-radius:24px;border:1px solid var(--rule);background:var(--sea)
+  isolation:isolate;border-radius:24px;border:1px solid var(--rule);background:var(--sea);
+  container-type:inline-size
 }
 [data-tema=morkt] .atlas{--sea:#1d353f;--line:#94b3a5;--punkt:#9ceac4;--vald:#ffb48e}
 .kartverktyg,.kartfot,.ortinfo,.turknappar,.sekel,.spela,.ortinfo a,.ortinfo span{display:flex;align-items:center}
@@ -15,17 +16,33 @@
 .spela[aria-pressed=true],.spela:hover{background:var(--solid);color:white}
 .spela .symbol{width:14px;height:14px}
 .spela:disabled{opacity:.55;cursor:default}
-.region{position:relative;min-height:410px;margin:6px 0}
+.zoomgrupp{display:flex;align-items:center;border-radius:24px;background:var(--card);box-shadow:0 2px 6px #173f3514;padding:1px}
+.zoomgrupp button{display:grid;place-items:center;width:42px;height:40px;border-radius:50%}
+.zoomgrupp button:disabled{opacity:.42;cursor:default}
+.zoomgrupp button:enabled:hover{background:var(--pale);color:var(--green)}
+.zoomgrupp button .symbol{width:19px;height:19px}
+.zoomgrupp button[data-zoom=hem] .symbol{width:17px;height:17px}
+.region{position:relative;min-height:410px;margin:6px 0;touch-action:pan-y;
+  cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.region:focus-visible{outline-offset:-3px}
+.region.forstorad{touch-action:none}
+.region.drar,.region.drar *{cursor:grabbing}
+.region.flyttad .kompass{display:none}
+.hitta{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:10px 16px;
+  background:var(--card);box-shadow:var(--shadow);border-radius:24px;white-space:nowrap;font-size:14px;font-weight:600}
+#karttips,.zoomstatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .kuliss,.kuliss:after,.linjer,.etiketter{position:absolute;inset:0;width:100%;height:100%}
-.kuliss{inset:-130px 0;height:auto;background-image:url(norden.svg);background-repeat:no-repeat;z-index:-1}
+.kuliss{inset:-130px 0;height:auto;background-image:url(norden.svg?v=2);background-repeat:no-repeat;z-index:-1}
 .kuliss:after{content:'';background-image:linear-gradient(#4284660d 1px,transparent 1px),linear-gradient(90deg,#4284660d 1px,transparent 1px);background-size:50px 50px}
 [data-tema=morkt] .kuliss{filter:invert(1) hue-rotate(213deg) saturate(.75) brightness(1.8) contrast(.82)}
 .linjer line{stroke:var(--line);stroke-width:1;opacity:.72}
 .linjer line.aktiv{stroke:var(--vald);stroke-width:2;opacity:1}
-.ortnamn,.ortpunkt{position:absolute}
+.ortnamn,.ortpunkt{position:absolute;white-space:nowrap}
 .ortnamn{border-radius:8px;padding:5px 11px;background:var(--card);font-weight:550;font-size:clamp(13px,1.08vw,15px);line-height:1.55;box-shadow:0 1px 5px #16392e1a;transform:translateY(-50%)}
 .ortnamn:before{content:'';position:absolute;inset:-5px 0}
 .ortnamn.vanster{transform:translate(-100%,-50%)}
+.ortnamn:active{transform:translateY(-50%)}
+.ortnamn.vanster:active{transform:translate(-100%,-50%)}
 .ortpunkt{width:10px;height:10px;border-radius:50%;background:var(--punkt);box-shadow:0 0 0 1.5px var(--card);transform:translate(-50%,-50%);cursor:pointer}
 .ortnamn:is(.aktiv,:focus-visible,:hover),.ortpunkt.aktiv{background:var(--vald);color:var(--card);z-index:2}
 .ortpunkt.aktiv{box-shadow:0 0 0 2px var(--card),0 0 0 8px #db73384d}
@@ -77,4 +94,21 @@
   .kartfot{padding-inline:8px;font-size:12px}
   .ortinfo [data-ort] strong{font-size:13px}
   .turknappar button{width:32px}
+}
+@container (max-width:455px){
+  .kartverktyg{gap:4px;padding-inline:9px}
+  .sekel,.spela{font-size:13px}
+  .sekel select{padding-inline:13px 26px}
+  .sekel .symbol:first-child{display:none}
+  .sekel .symbol:last-child{right:7px}
+  .zoomgrupp button{width:38px}
+  .spela{padding:8px 11px;gap:6px}
+}
+@container (max-width:342px){
+  .zoomgrupp button{width:36px}
+}
+@container (max-width:330px){
+  .spela{width:42px;justify-content:center}
+  .spela span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sekel select{padding-inline:10px 23px}
 }

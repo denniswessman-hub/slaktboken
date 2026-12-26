@@ -12,14 +12,25 @@ const arhundrade = f => f.datum?.match(/^\d{2}(?=\d{2})/)?.[0];
 
 function map() {
   const sekel = [...new Set(fakta.filter(f=>f.plats).map(arhundrade).filter(Boolean))].sort();
+  const zoom = [
+    ['ut','Zooma ut','M5 12h14'],
+    ['in','Zooma in','M5 12h14M12 5v14'],
+    ['hem','Återställ kartan','M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M8 12h8m-4-4v8']
+  ].map(([val,titel,linje])=>'<button type="button" data-zoom="'+val+'" aria-label="'+titel+'" title="'+titel+'">'+
+    '<svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+linje+'"/></svg></button>').join('');
   return '<section class="atlas" aria-label="Interaktiv karta över släktens platser">'+
     '<div class="kartverktyg"><div class="sekel">'+ikon('filter')+
     '<select aria-label="Visa uppgifter från århundrade"><option value="">Alla år</option>'+
     sekel.map(ar=>'<option value="'+ar+'">'+ar+'00-talet</option>').join('')+
-    '</select>'+ikon('ner')+'</div><button class="spela" aria-pressed="false">'+ikon('spela')+'Spela tur</button></div>'+
-    '<div class="region"><div class="kuliss" aria-hidden="true"></div>'+
+    '</select>'+ikon('ner')+'</div><div class="zoomgrupp" role="group" aria-label="Kartzoom">'+zoom+'</div>'+
+    '<button class="spela" aria-pressed="false">'+ikon('spela')+'<span>Spela tur</span></button></div>'+
+    '<div class="region" tabindex="0" role="group" aria-label="Karta" aria-describedby="karttips">'+
+    '<div class="kuliss" aria-hidden="true"></div>'+
     '<div class="kompass" aria-hidden="true">N<span></span></div>'+
-    '<svg class="linjer" aria-hidden="true"></svg><div class="etiketter"></div></div>'+
+    '<svg class="linjer" aria-hidden="true"></svg><div class="etiketter"></div>'+
+    '<button class="hitta" hidden>Visa orterna igen</button>'+
+    '<span id="karttips">Zooma med två fingrar eller med plus och minus. Dra för att flytta den förstorade kartan. Använd piltangenterna för att flytta och 0 för att återställa.</span>'+
+    '<span class="zoomstatus" role="status"></span></div>'+
     '<div class="kartfot"><div class="ortinfo" aria-live="polite"></div>'+
     '<div class="turknappar" hidden><button data-steg="-1" aria-label="Föregående ort">'+ikon('bak')+'</button>'+
     '<button data-steg="1" aria-label="Nästa ort">'+ikon('merPil')+'</button>'+
@@ -44,28 +55,6 @@ function bindKarta(selected,mini,sekel) {
       karta.scrollIntoView({block:'end',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     }
   }
-  function rita(){
-    const w=bild.clientWidth, v=bild.clientHeight;
-    if(!w || !v) return;
-    // norden.svg går från 3 till 33° öst, 72 till 54° nord. Samma skala i båda riktningarna.
-    const skala = Math.min(v/265,w/230);
-    const x = lon => w/2+(lon-12.31)*845.05/30*skala;
-    const y = lat => v/2+(58.78-lat)*60*skala;
-    const bakgrund = $('.kuliss');
-    bakgrund.style.backgroundSize=845.05*skala+'px '+1080*skala+'px';
-    bakgrund.style.backgroundPosition=x(3)+'px '+(y(72)-bakgrund.offsetTop)+'px';
-    for (const p of alla) {
-      const punkt = document.getElementById('punkt-'+p.id);
-      punkt.style.left = x(p.lon)+'px';
-      punkt.style.top = y(p.lat)+'px';
-      const text = punkt.previousElementSibling;
-      const linje = document.getElementById('linje-'+p.id);
-      linje.setAttribute('x1',text.offsetLeft);
-      linje.setAttribute('y1',text.offsetTop);
-      linje.setAttribute('x2',x(p.lon));
-      linje.setAttribute('y2',y(p.lat));
-    }
-  }
   function markera(ort){
     for(const p of alla){
       const punkt = document.getElementById('punkt-'+p.id);
@@ -86,7 +75,7 @@ function bindKarta(selected,mini,sekel) {
     $('.turknappar').hidden = !vald;
     $('.ortinfo').setAttribute('aria-live',timer?'off':'polite');
     if(!vald){
-      $('.ortinfo').innerHTML = '<span>'+ikon('karta')+orter.length+' '+(orter.length===1?'ort':'orter')+' · Välj en ort</span>'+
+      $('.ortinfo').innerHTML = '<span>'+ikon('karta')+'<span class="antalorter">'+vy.antal()+'</span></span>'+
         (mini?'<a href="#karta">'+ikon('expandera')+'Öppna karta</a>':'<a href="#karta" data-lista>Alla orter '+ikon('pil')+'</a>');
       return;
     }
@@ -100,13 +89,14 @@ function bindKarta(selected,mini,sekel) {
   function pausa(){
     clearInterval(timer);
     timer = null;
-    spela.innerHTML=ikon('spela')+'Spela tur';
+    spela.innerHTML=ikon('spela')+'<span>Spela tur</span>';
     spela.setAttribute('aria-pressed','false');
     $('.ortinfo').setAttribute('aria-live','polite');
   }
   function steg(riktning){
     const i=orter.indexOf(vald);
     vald = orter[(i+riktning+orter.length)%orter.length];
+    vy.folj(vald);
     visa();
   }
   function valjTid(){
@@ -114,14 +104,9 @@ function bindKarta(selected,mini,sekel) {
     orter = alla.filter(p=>poster(p).length);
     if(vald && filter.value && !poster(vald).length) vald = null;
     if(filter.value && orter.length===1) vald=orter[0];
-    for(const p of alla){
-      const punkt = document.getElementById('punkt-'+p.id);
-      punkt.hidden = punkt.previousElementSibling.hidden = !orter.includes(p);
-      document.getElementById('linje-'+p.id).style.display=punkt.hidden?'none':'';
-    }
     spela.hidden = orter.length < 2;
     $('[data-steg="-1"]').hidden = $('[data-steg="1"]').hidden = spela.hidden;
-    rita();
+    vy.urval(orter,vald);
     visa();
   }
 
@@ -137,6 +122,7 @@ function bindKarta(selected,mini,sekel) {
         '<span class="ortpunkt" aria-hidden="true" data-plats="'+h(id)+'" id="punkt-'+h(id)+'"></span>');
     });
   }
+  const vy=kartvy(bild,alla,()=>vald,()=>{if(timer) pausa()});
   const vidPunkt = e=>find(orter,e.target.dataset.plats);
   etiketter.onclick=e=>{
     const p=vidPunkt(e);
@@ -152,7 +138,7 @@ function bindKarta(selected,mini,sekel) {
   spela.onclick=()=>{
     if(timer){pausa();return}
     timer=setInterval(()=>steg(1),5500);
-    spela.innerHTML=ikon('paus')+'Pausa tur';
+    spela.innerHTML=ikon('paus')+'<span>Pausa tur</span>';
     spela.setAttribute('aria-pressed','true');
     steg(1);
     visaHelaKartan();
@@ -186,13 +172,242 @@ function bindKarta(selected,mini,sekel) {
     }
   };
   valjTid();
-  const bevaka = new ResizeObserver(rita);
-  bevaka.observe(bild);
   const vilolage = ()=>{if(document.hidden) pausa()};
   document.addEventListener('visibilitychange',vilolage);
   stangKarta=()=>{
     clearInterval(timer);
-    bevaka.disconnect();
+    vy.stang();
     document.removeEventListener('visibilitychange',vilolage);
   };
+}
+
+const inom=(tal,min,max)=>Math.min(max,Math.max(min,tal));
+
+// Vyn håller centrum i originalkartans koordinater. Bakgrunden, punkterna
+// och ledlinjerna räknas om med samma skala. Texten behåller sin lässtorlek.
+function kartvy(bild,alla,vald,pausa){
+  const bas = {x:(12.31-3)*845.05/30,y:(72-58.78)*60,zoom:1};
+  const maxZoom=12, kant=10;
+  const mitt = {...bas};
+  const bakgrund=bild.querySelector('.kuliss'), hitta=bild.querySelector('.hitta');
+  const grupp=$('.zoomgrupp'), status=bild.querySelector('.zoomstatus');
+  const punkter=alla.map(p=>{
+    const punkt=document.getElementById('punkt-'+p.id), text=punkt.previousElementSibling;
+    return {p,punkt,text,linje:document.getElementById('linje-'+p.id),
+      x:(p.lon-3)*845.05/30,y:(72-p.lat)*60,
+      vanster:text.classList.contains('vanster'),topp:parseFloat(text.style.top)/100};
+  });
+  let urval=[], bredd, hojd, grund, ram, antalText='';
+  const skala=()=>grund*mitt.zoom;
+  const oversikt=()=>mitt.zoom===1 && mitt.x===bas.x && mitt.y===bas.y;
+
+  function storlek(){
+    bredd=bild.clientWidth;
+    hojd=bild.clientHeight;
+    grund=Math.min(hojd/265,bredd/230);
+    rita();
+  }
+
+  function rita(){
+    if(!grund) return;
+    const s=skala(), halvB=bredd/2, halvH=hojd/2;
+    mitt.x=inom(mitt.x,halvB/s,845.05-halvB/s);
+    mitt.y=inom(mitt.y,(halvH+70)/s,1080-halvH/s);
+    const startX=halvB-mitt.x*s, startY=halvH-mitt.y*s;
+    const synliga=[];
+    for(const rad of punkter){
+      const x=startX+rad.x*s, y=startY+rad.y*s;
+      const visa=urval.includes(rad.p) && x>=kant && x<=bredd-kant && y>=kant && y<=hojd-kant;
+      rad.punkt.hidden=rad.text.hidden=!visa;
+      rad.linje.style.display=visa?'':'none';
+      if(visa) synliga.push({...rad,px:x,py:y});
+    }
+    const hemma=oversikt();
+    bild.classList.toggle('flyttad',!hemma);
+    bild.classList.toggle('forstorad',mitt.zoom>1);
+    bakgrund.style.backgroundPosition=startX+'px '+(startY-bakgrund.offsetTop)+'px';
+    bakgrund.style.backgroundSize=845.05*s+'px '+1080*s+'px';
+    const placeringar=hemma?null:placeraNamn(synliga,bredd,hojd);
+    for(const rad of synliga){
+      const {px,py,punkt,text,linje,vanster,topp}=rad;
+      const {x,y,platsVanster}=hemma?{x:(vanster ? .31 : .69)*bredd,y:topp*hojd,platsVanster:vanster}:placeringar.get(rad);
+      punkt.style.left=px+'px';
+      punkt.style.top=py+'px';
+      text.style.top=y+'px';
+      text.style.left=x+'px';
+      text.classList.toggle('vanster',platsVanster);
+      linje.setAttribute('x1',x);
+      linje.setAttribute('y1',y);
+      linje.setAttribute('x2',px);
+      linje.setAttribute('y2',py);
+    }
+    hitta.hidden=!!synliga.length || !urval.length;
+    grupp.querySelector('[data-zoom="ut"]').disabled=mitt.zoom===1;
+    grupp.querySelector('[data-zoom="in"]').disabled=mitt.zoom===maxZoom;
+    grupp.querySelector('[data-zoom="hem"]').disabled=hemma;
+    const totalt=urval.length+(urval.length===1?' ort':' orter');
+    const niva=Number(mitt.zoom.toFixed(1)).toLocaleString('sv');
+    antalText=hemma?totalt+' · Välj en ort':niva+'× · '+synliga.length+' av '+totalt;
+    const antal=$('.antalorter');
+    if(antal && antal.textContent!==antalText) antal.textContent=antalText;
+    const info='Zoom '+Math.round(mitt.zoom*100)+' procent. '+synliga.length+' av '+urval.length+' orter i bild.';
+    if(status.textContent!==info) status.textContent=info;
+  }
+
+  function aterstall(){
+    Object.assign(mitt,bas);
+    rita();
+  }
+  function folj(p){
+    if(oversikt()) return;
+    const mal=punkter.find(rad=>rad.p===p);
+    if(mal){mitt.x=mal.x;mitt.y=mal.y;rita()}
+  }
+  // Håll samma geografiska punkt under muspekaren eller mellan fingrarna.
+  function flytta(fran,till,faktor){
+    pausa();
+    const innan=skala();
+    mitt.zoom=inom(mitt.zoom*faktor,1,maxZoom);
+    if(mitt.zoom===1 && faktor<1) return aterstall();
+    mitt.x+=(fran.x-bredd/2)/innan-(till.x-bredd/2)/skala();
+    mitt.y+=(fran.y-hojd/2)/innan-(till.y-hojd/2)/skala();
+    if(!ram) ram=requestAnimationFrame(()=>{ram=0;rita()});
+  }
+  function zooma(val){
+    pausa();
+    if(val==='hem') return aterstall();
+    const mal=punkter.find(rad=>rad.p===vald() && !rad.punkt.hidden);
+    if(val==='in' && mal){mitt.x=mal.x;mitt.y=mal.y}
+    mitt.zoom=inom(mitt.zoom*(val==='in'?2:.5),1,maxZoom);
+    if(mitt.zoom===1) aterstall();
+    else rita();
+  }
+  grupp.onclick=e=>{
+    const knapp=e.target.closest('[data-zoom]');
+    if(knapp) zooma(knapp.dataset.zoom);
+  };
+  hitta.onclick=()=>{zooma('hem');bild.focus({preventScroll:true})};
+  bild.onkeydown=e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey) return;
+    const val={'+':'in','=':'in','-':'ut','0':'hem',Home:'hem'}[e.key];
+    const steg={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];
+    if(val) zooma(val);
+    else if(steg) flytta({x:0,y:0},{x:steg[0],y:steg[1]},1);
+    else return;
+    e.preventDefault();
+  };
+
+  const position=e=>{
+    const r=bild.getBoundingClientRect();
+    return {x:e.clientX-r.left,y:e.clientY-r.top};
+  };
+  bild.addEventListener('wheel',e=>{
+    if(!e.deltaY || (!e.ctrlKey && !e.metaKey && !bild.matches(':focus-within') && !grupp.matches(':focus-within'))) return;
+    if(!e.ctrlKey && !e.metaKey && (e.deltaY>0?mitt.zoom===1:mitt.zoom===maxZoom)) return;
+    e.preventDefault();
+    const mus=position(e);
+    const delta=e.deltaY*(e.deltaMode===0?1:16);
+    flytta(mus,mus,Math.exp(inom(-delta*(e.ctrlKey ? .009 : .004),-.65,.65)));
+  },{passive:false});
+  bild.ondblclick=e=>{
+    if(e.target.closest('button,[data-plats]')) return;
+    const mus=position(e);
+    flytta(mus,mus,2);
+  };
+  kartgester(bild,position,flytta);
+  storlek();
+  const bevaka=new ResizeObserver(storlek);
+  bevaka.observe(bild);
+  return {
+    urval(orter,p){
+      urval=orter;
+      if(p && urval.includes(p)) folj(p);
+      else if(!oversikt()) aterstall();
+      rita();
+    },
+    folj,
+    antal:()=>antalText,
+    stang(){bevaka.disconnect();cancelAnimationFrame(ram)}
+  };
+}
+// Anpassa namnen till utsnittet utan att lägga dem ovanpå varandra.
+// Två spalter ger plats för alla 17 orter även på en smal skärm.
+function placeraNamn(rader,bredd,hojd){
+  const platser=new Map(), spalter=[[],[]];
+  const marginal=8, halva=bredd/2, maxRader=9;
+  for(const rad of rader){
+    const langd=rad.text.offsetWidth;
+    const min=langd+marginal+22;
+    let sida=rad.px<min?1:rad.px>bredd-min?0:rad.vanster?0:1;
+    if(spalter[sida].length>=maxRader) sida=1-sida;
+    spalter[sida].push({rad,langd});
+  }
+  for(const [sida,spalt] of spalter.entries()){
+    spalt.sort((a,b)=>a.rad.py-b.rad.py);
+    let fore=0;
+    const avstand=Math.min(43,hojd/maxRader);
+    spalt.forEach(({rad,langd},i)=>{
+      const kvar=spalt.length-i;
+      const y=inom(rad.py,i?fore+avstand:avstand/2,hojd-(kvar-.5)*avstand);
+      // Vid en kant kan båda spalterna behöva ligga på samma sida om punkterna.
+      const grannar=rader.filter(p=>Math.abs(p.py-y)<25).map(p=>p.px);
+      const min=sida?halva+5:marginal;
+      const max=(sida?bredd-marginal:halva-5)-langd;
+      const ideal=rad.px+(sida?36:-36-langd);
+      const lagen=[ideal,min,max,...grannar.flatMap(px=>[px+16,px-16-langd])];
+      let start, bast=Infinity;
+      for(const lage of lagen){
+        const x=inom(lage,min,max);
+        const krockar=grannar.filter(px=>px>x-12 && px<x+langd+12).length;
+        const kostnad=krockar*bredd+Math.abs(x-ideal);
+        if(kostnad<bast){start=x;bast=kostnad}
+      }
+      const platsVanster=start+langd/2<rad.px;
+      platser.set(rad,{x:platsVanster?start+langd:start,y,platsVanster});
+      fore=y;
+    });
+  }
+  return platser;
+}
+
+// Spåra varje finger separat. En liten förflyttning räknas fortfarande som ett tryck.
+function kartgester(bild,position,flytta){
+  const pekare=new Map();
+  let drag=false;
+  function lage(){
+    const [a,b]=pekare.values();
+    return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,avstand:Math.hypot(b.x-a.x,b.y-a.y)}:a;
+  }
+  bild.onpointerdown=e=>{
+    if(e.button!==0 || e.target.closest('.hitta') || pekare.size>=2) return;
+    if(!pekare.size) drag=false;
+    pekare.set(e.pointerId,position(e));
+    if(pekare.size===2) drag=true;
+    e.target.setPointerCapture(e.pointerId);
+  };
+  bild.onpointermove=e=>{
+    if(!pekare.has(e.pointerId)) return;
+    const fran=lage(), till=position(e);
+    // Webbläsaren kan hinna skicka några rörelser innan den tar över en sidskroll.
+    if(e.pointerType==='touch' && pekare.size===1 && !bild.classList.contains('forstorad')
+      && !drag && Math.abs(till.y-fran.y)>=Math.abs(till.x-fran.x)) return;
+    if(!drag && Math.hypot(till.x-fran.x,till.y-fran.y)<5) return;
+    drag=true;
+    bild.classList.add('drar');
+    pekare.set(e.pointerId,till);
+    const nu=lage();
+    const faktor=fran.avstand && nu.avstand?nu.avstand/fran.avstand:1;
+    flytta(fran,nu,faktor);
+  };
+  function slapp(e){
+    pekare.delete(e.pointerId);
+    if(!pekare.size) bild.classList.remove('drar');
+  }
+  bild.onpointerup=bild.onpointercancel=bild.onlostpointercapture=slapp;
+  bild.addEventListener('click',e=>{
+    if(drag && e.detail>0 && !e.target.closest('.hitta')){
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  },true);
 }
