@@ -39,6 +39,9 @@ function forskningsnotis(id) {
   const konflikt = band.filter(b => b.barn === id && b.status === 'Motstridig');
   if (konflikt.length) return '<p class="forbehall">Källorna motsäger varandra. '+
     h(konflikt[0].text)+' '+refs(konflikt[0])+'</p>';
+  if (id==='A16') return '<p class="forbehall">Familjens antavla anger 3 juni 1813 som Nils födelsedag. Den 16 januari samma år fick '+
+    link('A32')+' och '+link('A33')+' i Blekemåsa en son som hette Nils. Vi vet ännu inte om han var den Nils som senare bodde i Backagård i Halland. '+
+    refs({kallor:['F5','WM15','JH8','WM5']})+'</p>';
   if (['A32','A33'].includes(id)) return '<p class="forbehall">Föräldrarna till pojken i Perstorp är kända. Det är ännu osäkert om han var '+
     link('A16','Nils Wessman i Halland')+'. '+refs({kallor:['WM15','JH8','WM4']})+'</p>';
   if (/^E1(0[5-9]|[1-9]\d)$/.test(id)) return '<p class="forbehall">Separat spår i Hemsjö. '+
@@ -69,6 +72,12 @@ function forskning() {
   return '<section class="rapport">'+lead('Forskningsläge · 26 december 2026','På väg mot 1650',
     'Hur långt går det att följa en gren utan luckor? Öppna kedjorna nedan för att se var varje följd av belagda föräldraband slutar. Ingen av de fyra grenarna har ännu en obruten kedja till 1650.')+
     jamforelselankar()+
+    '<aside class="spar"><div class="over">Perstorp · Blekemåsa</div>'+
+    '<h2>Petter och Andreas i gästgivarfamiljen</h2>'+
+    '<p>I kyrkboken står att '+link('A32')+' och '+link('A33')+' fick sonen Petter den 10 mars 1815. Dopet var den 12 mars. Registret anger 9 februari som födelsedag. Här följer vi kyrkboken.</p>'+
+    '<p>Enligt födelseregistret fick paret ytterligare en son, Andreas, den 28 december 1818. Originalnotisen återstår att läsa. Det är också oklart vem anteckningen ”Anders” på familjens antavla syftar på.</p>'+
+    '<p>Paret hade en äldre son Nils. Om en bouppteckning efter Hanna finns bevarad kan den visa var han bodde 1864 och hjälpa oss avgöra om han var '+link('A16','Nils Wessman i Halland')+'.</p>'+
+    not('JH15','JH16','JH18','JH17','F5','WM15','JH3','WM4')+'</aside>'+
     '<aside class="spar"><div class="over">Alfshög · Kärreberg</div>'+
     '<h2>Från Amerika till Kärreberg</h2>'+
     '<p>Den 27 december 1902 skrev församlingen in '+link('S2','Jenny Olivia Vessman')+' från ”Amerika”. Samma dag dog hon, 19 år gammal. Inskrivningsdagen säger inte när hon reste. Födelseboken och längderna visar att hon var syster till '+link('A4')+'.</p>'+

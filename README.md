@@ -29,7 +29,7 @@ Välj [Virén](https://denniswessman-hub.github.io/slaktboken/#grenar/M2), [Vern
 
 Den här utgåvan omfattar 136 personer och 143 föräldraband. Av dem är 48 belagda, 50 troliga, 42 osäkra och 3 motstridiga. Varje led bedöms för sig. Ett belagt föräldraband längre bak i trädet styrker inte automatiskt vägen dit.
 
-I [källförteckningen](https://denniswessman-hub.github.io/slaktboken/#kallor) finns 223 hänvisningar, varav 161 till Riksarkivet och 48 till Släktdata. Flera hänvisningar kan gälla olika notiser i samma volym eller register. En avskrift och en senare sammanställning av samma material räknas inte som oberoende stöd. Familjeuppgifter återges utan bilder. Årtal med frågetecken i antavlan är preliminära.
+I [källförteckningen](https://denniswessman-hub.github.io/slaktboken/#kallor) finns 636 hänvisningar. Av dem länkar 178 till Riksarkivet och 88 till Släktdata. Flera hänvisningar kan gälla olika notiser i samma volym eller register. En avskrift och en senare sammanställning av samma material räknas inte som oberoende stöd. Familjeuppgifter återges utan bilder. Årtal med frågetecken i antavlan är preliminära.
 
 ## Webbplatsen
 
