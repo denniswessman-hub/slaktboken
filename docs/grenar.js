@@ -1,34 +1,5 @@
 'use strict';
 
-// Samma kartbild som översikten, beskuren från Halland till Dalarna.
-function regionkarta(selected, mini) {
-  const etiketter = {
-    Karlanda:[33,7], Torrskog:[33,18], Ärtemark:[33,29], Billingsfors:[33,40,'Billingsfors'],
-    Steneby:[33,51], Skallsjö:[33,62], Morup:[33,73], Vinberg:[33,84],
-    Malung:[67,6], Sillerud:[67,16], Vårvik:[67,26], AmalStad:[67,36,'Åmål'],
-    Laxarby:[67,46], Bäcke:[67,56], Hemsjö:[67,66], Ljungby:[67,76], Alfshög:[67,86]
-  };
-  const hojd = 380;
-  const bredd = hojd * 845.05 / 1080;
-  const x = lon => 50 + (lon - 12.31) * bredd / 30;
-  const y = lat => 50 + (58.78 - lat) * hojd / 18;
-  const orter = platser.filter(p => Object.hasOwn(etiketter,p.id));
-  const linjer = orter.map(p=>{
-    const [ex,ey] = etiketter[p.id];
-    return '<line x1="'+ex+'" y1="'+ey+'" x2="'+x(p.lon)+'" y2="'+y(p.lat)+'"/>';
-  }).join('');
-  const val = orter.map(p=>{
-    const [ex,ey,namn] = etiketter[p.id];
-    return '<a href="'+url('karta',p.id)+'" class="ortnamn '+(ex<50?'vanster':'hoger')+
-      '" style="left:'+ex+'%;top:'+ey+'%"'+(p.id===selected?' aria-current="location"':'')+'>'+
-      h(namn || p.namn)+'</a><span class="ortpunkt" style="left:'+x(p.lon)+'%;top:'+y(p.lat)+'%"></span>';
-  }).join('');
-  return '<div class="atlas"><div class="region" style="background-size:'+bredd+'% '+hojd+'%;background-position:'+
-    (x(3)/(100-bredd)*100)+'% '+(y(72)/(100-hojd)*100)+'%"><svg viewBox="0 0 100 100" aria-hidden="true">'+
-    linjer+'</svg>'+val+'</div><div class="compass" aria-hidden="true">N</div>'+
-    (mini?'<a class="jump" href="#karta">Visa kartan ↗</a>':'')+'</div>';
-}
-
 // Visa fyra led i taget. Den som vill följa en äldre ana kan börja om från personens sida.
 function antavla(vald) {
   const valdPerson = person(vald) || root;

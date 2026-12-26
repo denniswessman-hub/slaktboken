@@ -1,22 +1,19 @@
 .anval,.anval div,.ankort>span{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .anval{margin:8px 0 12px}
 .anval h1{margin:0;font-size:clamp(34px,4vw,47px)}
-.anval a{padding:7px 16px;border:1px solid var(--rule);border-radius:24px;text-decoration:none;background:white;font-size:15px}
-.anval a[aria-current],.antrad>li>.ankort{background:var(--ink);border-color:var(--ink);color:white}
+.anval a{padding:7px 16px;border:1px solid var(--rule);border-radius:24px;text-decoration:none;background:var(--card);font-size:15px}
+.anval a[aria-current],.antrad>li>.ankort{background:var(--solid);border-color:var(--solid);color:white}
 .antavla p{max-width:none}
 .nygren{display:inline-block;margin:12px 0 0 16px}
-.lasning{border-top:1px solid var(--rule);margin-top:42px;padding-top:22px}
-.lasning p{max-width:76ch;margin-top:12px}
-.copy .vidare{margin:18px 0 0;font-size:16px}
 .rapport>p,.spar p{max-width:80ch}
 .spar,.resultat{padding:clamp(18px,3vw,34px);border-radius:16px}
-.spar{margin:32px 0 22px;background:#edf1e8;border-left:4px solid var(--ink)}
+.spar{margin:32px 0 22px;background:var(--pale);border-left:4px solid var(--ink)}
 .rapport .over,.nasta strong{color:var(--accent)}
 .spar p,.resultat p{margin:12px 0}
 .rapport .belagg{margin:14px 0;color:var(--muted);font-size:14px;line-height:2}
 .rapport .belagg a{display:inline-block}
 .resultatlista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
-.resultat{border:1px solid var(--rule);background:#fffefa}
+.resultat{border:1px solid var(--rule);background:var(--card)}
 .resultat .row h2{margin:0}
 .resultat summary{cursor:pointer;color:var(--ink);font-weight:600}
 .resultat details{border-block:1px solid var(--rule);padding:14px 0}
@@ -25,24 +22,9 @@
 .resultat li span{color:var(--accent)}
 .resultat p.nasta{margin:18px 0 0;font-size:15px}
 .nasta strong{display:block}
-.forbehall{padding:12px 18px;background:#f7e9d3;border-radius:10px;margin:12px 0}
+.forbehall{padding:12px 18px;background:var(--sand);border-radius:10px;margin:12px 0}
 @media(max-width:800px){.resultatlista{grid-template-columns:1fr}}
-@media(max-width:470px){header nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px}nav a{justify-self:start}}
-.region{position:relative;width:100%;aspect-ratio:1;background:url(norden.svg) no-repeat}
-.region svg{position:absolute;inset:0;width:100%;stroke:#728b7d;stroke-width:.24;pointer-events:none}
-.hero .atlas{display:grid;align-content:center;min-height:0}
-.hero .atlas .jump{right:50%;bottom:3%;transform:translateX(50%);white-space:nowrap}
-.hero .atlas:after{display:none}
-.ortnamn,.ortpunkt{position:absolute;transform:translateY(-50%)}
-.ortnamn{padding:4px 8px;border-radius:5px;font:500 clamp(12px,1.15vw,15px)/1.4 "Segoe UI",sans-serif;text-decoration:none;background:#fffef9;box-shadow:0 1px 5px #26473525}
-.ortnamn.vanster{transform:translate(-100%,-50%)}
-.ortpunkt{transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);box-shadow:0 0 0 1px white;width:8px;height:8px}
-.ortnamn:is(:hover,:focus,[aria-current]),.ortnamn:is(:hover,:focus,[aria-current])+.ortpunkt{background:var(--accent);color:white;z-index:2}
-.ortnamn:is(:hover,:focus,[aria-current])+.ortpunkt{box-shadow:0 0 0 4px #a5502533}
 @media(max-width:720px){.nygren{display:block;margin-left:0}}
-@media(max-width:540px),(min-width:801px) and (max-width:1070px){
-  .hero .atlas .jump{bottom:1%;font-size:12px;padding:4px 8px}
-}
 .antavla ul{display:grid;grid-auto-rows:1fr;list-style:none;padding:0;margin:0;position:relative}
 .antavla .antrad{margin:24px 0;--linje:#98ad9d;--avstand:32px}
 .antrad li{display:grid;position:relative;align-items:center;grid-template-columns:repeat(var(--kolumner,1),minmax(0,1fr));gap:var(--avstand);padding:4px 0}
@@ -51,7 +33,7 @@
 .anled-2{--kolumner:2}
 .anled-1{--kolumner:1}
 .antrad ul{grid-column:2/-1}
-.ankort{padding:9px 13px;border:1px solid var(--rule);border-radius:11px;background:white;line-height:1.2;text-decoration:none;overflow-wrap:anywhere;box-shadow:0 2px 6px #173f3506}
+.ankort{padding:9px 13px;border:1px solid var(--rule);border-radius:11px;background:var(--card);line-height:1.2;text-decoration:none;overflow-wrap:anywhere;box-shadow:0 2px 6px #173f3506}
 .ankort:hover,.anval a:hover,.ankort:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .ankort b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
 .ankort strong{display:block;font:19px/1.12 Georgia,serif;margin:5px 0 2px}

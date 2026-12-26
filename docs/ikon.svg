@@ -1,7 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
-  <rect width="52" height="52" rx="12" fill="#173f35"/>
-  <g transform="translate(5 3)">
-    <path d="M21 43V13 M13 43H29 M21 37Q8 31 8 21 M21 30Q34 25 34 15 M21 22Q14 19 13 12" fill="none" stroke="#fbfaf4" stroke-width="2.5"/>
-    <path d="M21 15Q13 7 21 1Q29 7 21 15M13 16Q4 14 5 6Q14 7 13 16M8 26Q0 24 1 16Q10 17 8 26M32 20Q30 11 40 9Q41 18 32 20M25 35Q27 26 37 27Q35 36 25 35" fill="#fbfaf4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
+  <title>Släktboken</title>
+  <defs>
+    <linearGradient id="skog" x1="0" x2=".6" y1="0" y2="1">
+      <stop stop-color="#227768"/><stop offset="1" stop-color="#083c35"/>
+    </linearGradient>
+    <path id="blad" d="M0 0Q-16-13 0-28Q16-13 0 0Z"/>
+    <g id="halva">
+      <path d="M58 90C61 74 40 77 34 56C45 70 53 65 62 74L64 88Z" fill="#fff5d5"/>
+      <path d="M64 65Q52 61 47 45Q53 54 64 54Z" fill="#fff5d5"/>
+      <use href="#blad" transform="translate(46 44) rotate(-44)" fill="#bce1bb"/>
+      <use href="#blad" transform="translate(39 54) rotate(-66) scale(.93)" fill="#fff5d5"/>
+      <use href="#blad" transform="translate(41 75) rotate(-59) scale(.83)" fill="#edb969"/>
+      <circle cx="19" cy="28" r="3.3" fill="#edb969"/>
+      <path d="M62 94Q44 82 23 84V96Q44 95 62 105Z" fill="#fff5d5"/>
+      <path d="M64 111Q41 102 16 104V90H20V99Q42 98 64 109Z" fill="#edb969"/>
+    </g>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#skog)"/>
+  <g id="trad">
+    <use href="#blad" transform="translate(64 39)" fill="#edb969"/>
+    <path d="M56 91Q61 87 62 46Q64 41 66 46Q67 87 72 91L64 95Z" fill="#fff5d5"/>
+    <use href="#halva"/><use href="#halva" transform="translate(128) scale(-1 1)"/>
   </g>
 </svg>
