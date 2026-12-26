@@ -55,7 +55,7 @@ function home(){
       'Den 2 november 1896 <a href="#kallor/K9">flyttade änkan och barnen</a> till Nääs fabrik. '+
       '<a href="#kallor/K10">Dödboken</a> visar att '+link('A24','Johan August Eriksson')+' dog redan 1892.']
   ];
-  return inledning+upptack+'<section class="lasning"><div class="row"><h2>Tre ledtrådar i kyrkböckerna</h2>'+
+  return inledning+upptack+jamforelselankar()+'<section class="lasning"><div class="row"><h2>Tre ledtrådar i kyrkböckerna</h2>'+
     '<a href="#forskning">Hur nära 1650 kommer vi? '+ikon('pil')+'</a></div>'+
     berattelser.map(([ort,titel,text])=>'<details><summary><span class="over">'+ort+'</span>'+
       '<span>'+titel+'</span>'+ikon('ner')+'</summary><p>'+text+'</p></details>').join('')+'</section>';
@@ -138,6 +138,7 @@ function draw(){
   const views = {hem:home,trad:tree,karta:places,kallor:sources};
   if (!local && typeof antavla === 'function' && root) views.grenar=antavla;
   if (!local && typeof forskning === 'function' && root) views.forskning=forskning;
+  if (!local && typeof jamforelse === 'function' && root) views.jamfor=jamforelse;
   const page = Object.hasOwn(views,route)?route:'hem';
   let id=''; try {id=decodeURIComponent(raw||'')} catch {}
   for(const a of document.querySelectorAll('nav a')){
@@ -149,6 +150,7 @@ function draw(){
   const lokalGren=local && route==='grenar';
   $('#bok').innerHTML = lokalGren ? '' : views[page](id);
   if(!lokalGren) bindKarta(id,page==='hem',sekel);
+  if(page==='jamfor') bindJamforelse();
   $('#filtrera')?.addEventListener('input',e=>{
     const term = soktext(e.target.value);
     let antal=0;

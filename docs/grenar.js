@@ -68,6 +68,16 @@ function forskning() {
   };
   return '<section class="rapport">'+lead('Forskningsläge · 26 december 2026','På väg mot 1650',
     'Hur långt går det att följa en gren utan luckor? Öppna kedjorna nedan för att se var varje följd av belagda föräldraband slutar. Ingen av de fyra grenarna har ännu en obruten kedja till 1650.')+
+    jamforelselankar()+
+    '<aside class="spar"><div class="over">Alfshög · Kärreberg</div>'+
+    '<h2>Från Amerika till Kärreberg</h2>'+
+    '<p>Den 27 december 1902 skrev församlingen in '+link('S2','Jenny Olivia Vessman')+' från ”Amerika”. Samma dag dog hon, 19 år gammal. Inskrivningsdagen säger inte när hon reste. Födelseboken och längderna visar att hon var syster till '+link('A4')+'.</p>'+
+    '<p>På gravstenen finns hon tillsammans med '+link('A8')+' och '+link('A9')+'. För att följa resan behöver vi hitta hennes utflyttning före 1902.</p>'+
+    not('GS2','GS4','GS5','GS6','W8','V1')+'</aside>'+
+    '<aside class="spar"><div class="over">Vårvik · Lofterud och Kråkviken</div>'+
+    '<h2>En flytt och två sidnummer</h2>'+
+    '<p>På sidan 209 står '+link('M22')+' och '+link('M23','Lisa Persdotter')+'. Hon dog den 5 september 1902. Året därpå flyttade Andreas till Kråkviken. Där, på sidan 162, finns både hänvisningen tillbaka till Lofterud och dagen då han blev änkling. Han dog den 19 september 1905.</p>'+
+    not('NO22','NO23')+'</aside>'+
     '<aside class="spar"><div class="over">Billingsfors · Familjen Uddén</div>'+
     '<h2>Vilka var Karl Johans föräldrar?</h2>'+
     '<p>I Billingsfors 1870 står '+link('A30','Karl Johan Uddén')+' som son i hushållet med '+link('A60')+' och '+link('A61')+
@@ -97,27 +107,102 @@ function forskning() {
     gren('M2',['M2'],
       'Från '+link('M2')+' går en säker väg via Fritzner och Göran till '+link('B4')+' och '+link('B5')+
       ', född 1791. Två änkor i Kjällsviken hette Elin. Gårdsandelen 13/60 visar att det var '+link('B9')+' som blev änka efter Olof Olofsson och gifte om sig med Nils Andersson. Sonen Nils Olssons plats i familjen är ännu trolig.'+
-      '</p><p>Via Hilda Eugenia kan vi nu följa '+link('M11','Sofia Andreasdotter')+' till föräldrarna '+link('M22')+' och '+link('M23')+'. Åldern i dödboken pekar på samma födelsedag som registret i Vårvik, den 16 september 1847.',
+      '</p><p>Via Hilda Eugenia kan vi nu följa '+link('M11','Sofia Andreasdotter')+' till föräldrarna '+link('M22')+' och '+link('M23')+'. Åldern i dödboken pekar på samma födelsedag som registret i Vårvik, den 16 september 1847.'+
+      '</p><p>I Mossviken har '+link('B15','Kjerstin 1784')+' och '+link('M44','Anders 1792')+' samma föräldranamn i födelseregistret. Om båda vägarna håller hade Fritzner och Hilda gemensamma anor. I Stommen dog '+link('M21')+' 1884 och '+link('M20')+' 1891. De är troligen föräldrar till Johan August. Spåret till '+link('M306')+' omkring 1670 går genom ett ifrågasatt faderskap för Jonas Johansson.',
       'Följ Nils i Kjällsviken genom Vårvik AI:5 och AI:6 till vigseln 1824. För Johan August behöver födelse och dop jämföras i Vårvik C:5, s. 105.',
-      ['R1','R2','VR1','VR2','VR3','VR4','VR5','VR6','VR7','VR9','VR10','VR11'])+
+      ['R1','R2','VR1','VR2','VR3','VR4','VR5','VR6','VR7','VR9','VR10','VR11','NR44','NR22','NO20','NO21','AN306','AN38'])+
     gren('M3',['M6','M7'],
       'I Hökenäs kan vi nu belägga båda föräldrarna till '+link('M12')+' och båda till '+link('M14')+'. I Krokane knyter fem barns namn och födelseår '+link('M13')+' till modern '+link('M27')+'.'+
-      '</p><p>Från '+link('M6')+' och '+link('M7')+' går det därmed att följa samtliga åtta av deras mor- och farföräldrar. Karl och Matilda Elise är fortfarande troliga föräldrar till '+link('M3')+'.',
+      '</p><p>Från '+link('M6')+' och '+link('M7')+' går det därmed att följa samtliga åtta av deras mor- och farföräldrar. Karl och Matilda Elise är fortfarande troliga föräldrar till '+link('M3')+'.'+
+      '</p><p>Ulrika är Karls mor och '+link('M15')+' är Matilda Elises mor. Efter en omläsning av dödboken är dödsdagen för '+link('M26')+' rättad till den 29 januari 1894. Åldern passar Jan i Norra Grean. Hans flytt till Vårvik återstår att visa. I Hökenäs är vägen till '+link('M200')+' omkring 1670 fortfarande osäker.',
       'Sök Maj Ingeborg den 19 mars 1916 i Vårvik C:9, s. 93 enligt tidigare forskning. Jämför med arvingarna i Karls bouppteckning i Vedbo häradsrätt 1940.',
-      ['VY6','VY7','VY8','VY1','VY2','VY3','VY4','M8','M9','N2','T2'])+
+      ['VY6','VY7','VY8','VY1','VY2','VY3','VY4','M8','M9','N2','T2','N10','VY5','AN200'])+
     gren('A2',['A4','A5'],
       'För '+link('A2')+' saknas ännu kyrkboksbelägg för föräldrarna. I Laxarby och Steneby finns samstämmiga uppgifter om '+link('A5')+
       ' och hennes föräldrar. På Vinbergssidan finns klockaren Peter M. Sibbelius 1798. Kopplingen till Olof Fredrik är öppen.'+
       '</p><p>I folkräkningen 1860 står '+link('A8')+' och hans bror Johan Adolf hos '+link('A16')+' och '+link('A17')+'. Här slutar de belagda leden på den här sidan. '+
       'Maria var troligen dotter till smeden '+link('A34')+' och '+link('A35')+'. Födelseboken i Ljungby anger den 17 december 1811, medan dödboksutdraget anger den 17 november.'+
-      '</p><p>'+link('A32')+' och '+link('A33')+' i Blekemåsa i Perstorp fick en son Nils den 16 januari 1813. Familjens antavla anger 3 juni för '+link('A16','Nils i Halland')+'. Tre syskonnamn stämmer, men vi saknar en källa som knyter pojken till Halland.',
+      '</p><p>'+link('A32')+' och '+link('A33')+' i Blekemåsa i Perstorp fick en son Nils den 16 januari 1813. Familjens antavla anger 3 juni för '+link('A16','Nils i Halland')+'. Tre syskonnamn stämmer, men vi saknar en källa som knyter pojken till Halland.'+
+      '</p><p>Vid Glasbruket i Perstorp 1744 anger födelseregistret '+link('A128')+' och '+link('A129')+' som föräldrar till '+link('A64')+'. Det återstår att visa att sonen senare blev gästgivarens far. Spåret till '+link('A256')+' i Ivetofta 1660 bygger på familjens träd.',
       'Sök efter Hanna Andersdotters bouppteckning i Norra Åsbo häradsrätt 1864–1865. Anges en son Nils med hemvist i Halland? Följ Nils och Maria från Hellerups säteri i Ljungbys husförhörslängder AI:6 och AI:7 till inflyttningslängden B:1. Sök också födelsenotisen för Kurt 1924. Följ Anders från Smolmark, där födelseboken anger 19 maj 1855. I Skåpenäs står 9 maj.',
-      ['L1','WM2','WM10','WM8','WM15','WM16','WM17','WM18','JH2','JH3','JH8','WM4','F1','F3','W1','W2','W3','W5','W13','W17','W9'])+
+      ['L1','WM2','WM10','WM8','WM15','WM16','WM17','WM18','JH2','JH3','JH8','WM4','F1','F3','W1','W2','W3','W5','W13','W17','W9','CA2','ACA32','ACA256'])+
     gren('A3',['A6','A7'],
       'För '+link('A3')+' bygger det första ledet på familjeuppgifter. Från '+link('A7')+' kan vi följa '+link('A15')+' och '+link('A30','Karl Johan Uddén')+' till '+link('A60')+' och '+link('A61')+'. '+
       'Ruts mormor '+link('A31')+' var troligen dotter till '+link('A62')+' och '+link('A63','Maria Eriksdotter')+', som i antavlan kallas Maja. En änkling med namnet Anders Persson dog i Kroken 1887. Dödboken nämner inga barn.</p><p>'+
-      'På Hildings sida namnger vigselboken '+link('A54')+' i Runshult som far till Josefina Svensdotter.',
-      'Sök Karl Johans födelsenotis i Billingsfors C:3 och jämför med husförhörslängden AI:12, s. 52. Sök Brita Kajsa i en eventuell bouppteckning efter Anders Persson. För Solvig återstår födelsenotisen 1928. I Hemsjö behöver pojken i Borragården 1785 följas fram till vigseln 1812 för att pröva namnen Thore och Torsten.',
-      ['F1','F3','E1','E2','E3','US2','UV1','US3','E19','UB7','UB11','UB12','E5','E12','E13'])+
+      'På Hildings sida namnger vigselboken '+link('A54')+' i Runshult som far till Josefina Svensdotter.'+
+      '</p><p>I Laxarby går ett annat spår ända till '+link('A8096')+' omkring 1575. Flera släktled bygger där enbart på familjens träd.',
+      'Sök Karl Johans födelsenotis i Billingsfors C:3 och jämför med husförhörslängden AI:12, s. 52. Sök Brita Kajsa i en eventuell bouppteckning efter Anders Persson. För Solveig återstår födelsenotisen 1928. I Hemsjö behöver pojken i Borragården 1785 följas fram till vigseln 1812 för att pröva namnen Thore och Torsten.',
+      ['F1','F3','E1','E2','E3','US2','UV1','US3','E19','UB7','UB11','UB12','E5','E12','E13','CA4','ACA8096'])+
     '</div></section>';
+}
+
+// Jämförelsen använder enbart personkort och källor i den offentliga utgåvan.
+const sidor = [
+  {id:'A2', namn:'Vessman och Eriksson', grenar:['Vessman','Eriksson'], antal:135,
+    ingress:'Kurt och Solveig delar grav i Billingsfors. I gravregistret står att Rut dog den 22 maj 1990 och gravsattes den 6 juni.',
+    tips:['A2','A3','A7','S2','A16','A10','A64','A8096'],
+    fraga:'I familjens träd finns två snarlika familjer Uddén. Åldrarna hos det ena föräldraparet går dåligt ihop med sonens födelseår 1805. Den familjen och dess äldre led ligger utanför antavlan.',
+    kallor:['KG2','KG3','KG7','CA4']},
+  {id:'M2', namn:'Virén och Vernby', grenar:['Virén','Vernby'], antal:157,
+    ingress:'Hade Fritzner och Hilda gemensamma anor? I Mossviken står samma föräldranamn vid Kjerstin 1784 och Anders 1792. Flera led behöver kontrolleras.',
+    tips:['B15','M44','M22','M23','M26','M12','M13','M25','M200'],
+    fraga:'Enligt årtalen i trädet skulle Börta Halvardsdotter ha varit omkring 13 år när Ingeborg föddes. Släktskapet är därför fortfarande en öppen fråga.',
+    kallor:['NR44','NR22','NO22','AN159']}
+];
+
+function jamforelselankar(){
+  return '<section class="jamval"><h2>Från familjeträd till kyrkbok</h2><p>Jämför uppgifterna i Ancestry med arkivens notiser och se vilka frågor som återstår.</p><div>'+
+    sidor.map(s=>'<a href="'+url('jamfor',s.id)+'"><span class="over">'+s.antal+' anpositioner</span><strong>'+s.namn+'</strong>'+ikon('pil')+'</a>').join('')+
+    '</div></section>';
+}
+
+function jamforelse(id){
+  const sida=sidor.find(s=>s.id===id)||sidor[0];
+  const urval=new Map();
+  for(const k of kallor){
+    if(!k.person || !sida.grenar.includes(person(k.person)?.gren)) continue;
+    if(!urval.has(k.person)) urval.set(k.person,[]);
+    urval.get(k.person).push(k);
+  }
+  const rank=i=>sida.tips.includes(i)?sida.tips.indexOf(i):sida.tips.length;
+  const rader=[...urval].sort(([a],[b])=>rank(a)-rank(b)||person(a).namn.localeCompare(person(b).namn,'sv'));
+  const rad=([i,kort])=>{
+    const f=facts(i), led=band.filter(b=>b.barn===i);
+    const poster=f.filter(o=>['Född','Död','Födelsedatum','Möjlig födelsenotis','Uppgiven dödsdag','Möjlig dödsnotis'].includes(o.typ)||o.status==='Motstridig');
+    const konflikt=[...f,...led].some(o=>o.status==='Motstridig');
+    const uppgifter=[...new Set(kort.map(k=>k.utdrag))].map(u=>'<p>'+h(u)+'</p>').join('');
+    const namn=person(i).namn;
+    return '<article class="jamrad" data-gren="'+h(person(i).gren)+'" data-avvikelse="'+konflikt+'">'+
+      '<div><span class="over">'+h(person(i).gren)+'</span><h3>'+link(i)+'</h3>'+
+      (konflikt?'<span class="tag">Motstridig uppgift</span>':'')+'</div>'+
+      '<div><b>Ancestry</b>'+uppgifter+refs({kallor:kort.map(k=>k.id)})+'</div>'+
+      '<div><b>Släktboken</b>'+poster.map(o=>'<p>'+h(o.typ)+' '+h(o.datum)+' '+flag(o)+'</p>'+
+        (o.status==='Motstridig'&&o.text?'<p>'+h(o.text)+'</p>':'')).join('')+
+      led.map(b=>'<p>'+h(b.roll)+' · '+link(b.foralder)+' '+flag(b)+'</p>').join('')+
+      '<a class="tillkort" aria-label="Öppna personkort och källor för '+h(namn)+'" href="'+url('trad',i)+'">Personkort och källor →</a></div></article>';
+  };
+  return '<section class="jamfor"><div class="anval"><div>'+
+    sidor.map(s=>'<a href="'+url('jamfor',s.id)+'"'+(s===sida?' aria-current="page"':'')+'>'+s.namn+'</a>').join('')+'</div></div>'+
+    lead('Ancestry · '+sida.antal+' anpositioner',sida.namn,sida.ingress)+
+    '<p class="small">'+sida.fraga+' '+refs(sida)+'</p>'+
+    '<p>En person kan förekomma på flera platser i antavlan. Varje jämfört personkort visas en gång. Listan omfattar även sidogrenar. Familjeträdet är en andrahandskälla. <a href="#forskning">Se var de belagda leden slutar →</a></p>'+
+    '<div class="kallfilter"><input type="search" id="jamnamn" placeholder="Sök på namn, år eller ort" aria-label="Sök i jämförelsen">'+
+    '<select id="jamgren" aria-label="Välj gren"><option value="">Båda grenarna</option>'+sida.grenar.map(g=>'<option>'+g+'</option>').join('')+'</select>'+
+    '<label><input id="jamkonflikt" type="checkbox"> Personer med motstridiga uppgifter</label><span class="small" role="status"></span></div>'+
+    rader.map(rad).join('')+'</section>';
+}
+
+function bindJamforelse(){
+  const rader=Array.from(document.querySelectorAll('.jamrad'),rad=>({rad,text:soktext(rad.textContent)}));
+  const filtrera=()=>{
+    const fraga=soktext($('#jamnamn').value.trim()), gren=$('#jamgren').value, konflikt=$('#jamkonflikt').checked;
+    let antal=0;
+    for(const {rad,text} of rader){
+      rad.hidden=!text.includes(fraga)||(gren!==''&&rad.dataset.gren!==gren)||(konflikt&&rad.dataset.avvikelse!=='true');
+      if(!rad.hidden) antal++;
+    }
+    $('.jamfor [role="status"]').textContent=antal+' av '+rader.length+' personer';
+  };
+  $('.jamfor .kallfilter').addEventListener('input',filtrera);
+  filtrera();
 }

@@ -59,3 +59,25 @@
   .ankort{display:block;padding:11px 14px}
   .ankort strong{display:inline-block;margin-right:9px}
 }
+
+.jamval{margin-top:36px}
+.jamval>div,.jamrad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}
+.jamval a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;padding:22px;border-radius:16px;background:var(--pale);color:var(--green);text-decoration:none}
+.jamval a:nth-child(2){background:var(--sky);color:var(--blue)}
+.jamval a:hover strong{text-decoration:underline}
+.jamval strong{font:clamp(21px,2.4vw,27px) var(--serif)}
+.jamval .symbol{grid-column:2;grid-row:1/3}
+.jamfor>p{max-width:84ch;margin-top:12px}
+.jamfor .kallfilter{padding-block:12px}
+.jamfor select{margin:0;max-width:190px}
+.jamfor label{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.jamfor input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--green)}
+.jamrad{grid-template-columns:1fr 1.6fr 1.5fr;gap:30px;margin:0;padding:24px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+.jamrad p{margin:6px 0;font-size:16px}
+.jamrad b,.tillkort{font-size:15px;color:var(--green)}
+.tillkort{display:inline-block;margin-top:8px}
+@media(max-width:800px){
+  .jamval>div,.jamrad{grid-template-columns:minmax(0,1fr);gap:12px}
+  .jamval a{padding:16px}
+  .jamfor .kallfilter input,.jamfor select{max-width:none}
+}

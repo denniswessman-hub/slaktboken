@@ -2,9 +2,11 @@
 
 [Besök Släktboken](https://denniswessman-hub.github.io/slaktboken/)
 
+Jämför familjens tidigare forskning med arkivens uppgifter för [Vessman och Eriksson](https://denniswessman-hub.github.io/slaktboken/#jamfor/A2) eller [Virén och Vernby](https://denniswessman-hub.github.io/slaktboken/#jamfor/M2). Sök på namn, år eller ort och välj om du bara vill se personer med motstridiga uppgifter.
+
 En svensk släkthistoria med plats för både belagda uppgifter och öppna frågor. Släktträdet länkar personer och familjeband till källorna. Kartan visar 18 orter med dagens landsgränser.
 
-Öppna förstoringsglaset och välj **Yrken och uppdrag** för att se alla 37 personer med yrkesuppgifter, eller sök direkt på exempelvis *klensmed* eller *torpare*. På personkortet kan du följa [Nils Wessman](https://denniswessman-hub.github.io/slaktboken/#trad/A16) från gårdsdräng till arrendator. Varje uppgift har en egen bedömning och källhänvisning. Titeln hemmansägare säger vem som ägde ett hemman. Den visar inte vem som utförde arbetet på gården.
+Öppna förstoringsglaset och välj **Yrken och uppdrag** för att se alla 43 personer med yrkesuppgifter, eller sök direkt på exempelvis *klensmed* eller *torpare*. På personkortet kan du följa [Nils Wessman](https://denniswessman-hub.github.io/slaktboken/#trad/A16) från gårdsdräng till arrendator. Varje uppgift har en egen bedömning och källhänvisning. Titeln hemmansägare säger vem som ägde ett hemman. Den visar inte vem som utförde arbetet på gården.
 
 I [folkräkningen 1860](https://sok.riksarkivet.se/bildvisning/A0056065_00583) finns Bernt August och Johan Adolf hos [Nils Wessman](https://denniswessman-hub.github.io/slaktboken/#trad/A16) och [Maria Carolina Malmgren](https://denniswessman-hub.github.io/slaktboken/#trad/A17). Marias föräldrar är troligen Joachim Hartwig Malmgren och Johanna Petronilla Blomqvist. I [Nils antavla](https://denniswessman-hub.github.io/slaktboken/#grenar/A16) är båda föräldrabanden osäkra. [Jacob Wessman](https://denniswessman-hub.github.io/slaktboken/#trad/A32) och [Hanna Andersdotter](https://denniswessman-hub.github.io/slaktboken/#trad/A33) fick en [son Nils i Perstorp den 16 januari 1813](https://sok.riksarkivet.se/bildvisning/A0014434_00179). Det återstår att visa om han var Nils i Halland.
 
@@ -16,10 +18,10 @@ I [mantalslängden 1650](https://sok.riksarkivet.se/bildvisning/A0003361_00023) 
 
 | Gren | Var slutar de belagda leden? |
 | --- | --- |
-| Virén | Från Åke Bertil via Fritzner och Göran till Nils Olsson och Maria Johannesdotter. Maria anges vara född 1791. Från Maria Kristina går ett säkert led till Anders Bryngelsson. På Hildas sida når vi Johan August Nilsson och Sofia Andreasdotter. |
+| Virén | Från Åke Bertil via Fritzner och Göran till Nils Olsson och Maria Johannesdotter. Maria anges vara född 1791. Från Maria Kristina går ett säkert led till Anders Bryngelsson. På Hildas sida når vi Johan August Nilsson och Sofia Andreasdotter samt Sofias föräldrar Andreas Andersson och Lisa Persdotter. |
 | Vernby | Maj Ingeborgs föräldrar är troliga. Från Karl och Matilda Elise finns styrkta led, bland annat till Jan Gustafsson i Krokane och till Andreas Hansson och Lisa Maria Ersdotter i Grellsbyn. |
 | Vessman | Kurts första led saknar arkivbelägg. Från Gustaf Harry finns styrkta led till bland andra Nils Wessman och Maria Carolina Malmgren. Från Ebba följer vi Kristina till Gustaf Olsson och Katrina Andersdotter. |
-| Eriksson | Solvigs första led saknar arkivbelägg. Från Hilding går en säker följd via Hulda Emilia och Josefina till Sven Larsson. Från Rut Linnéa går belagda led via Anna Maria och Karl Johan till Anders Jonasson Uddén och Marit Eriksdotter. På Ruts mormors sida slutar de belagda leden vid Brita Kajsa Andersdotter. |
+| Eriksson | Solveigs första led saknar arkivbelägg. Från Hilding går en säker följd via Hulda Emilia och Josefina till Sven Larsson. Från Rut Linnéa går belagda led via Anna Maria och Karl Johan till Anders Jonasson Uddén och Marit Eriksdotter. På Ruts mormors sida slutar de belagda leden vid Brita Kajsa Andersdotter. |
 
 ## Följ en gren
 
