@@ -128,6 +128,8 @@ dialog.installera li::marker{font-weight:650;color:var(--accent)}
 #sokdialog{margin-top:clamp(16px,10dvh,100px)}
 #traffar{margin-top:16px;max-height:48dvh;overflow:auto;overscroll-behavior:contain}
 #traffar .over{margin:12px 0 6px}
+#traffar summary{padding:12px 8px;color:var(--accent);font-weight:600;outline-offset:-3px}
+#traffar a span{min-width:0;overflow-wrap:anywhere}
 #traffar a{display:flex;gap:12px;align-items:center;text-decoration:none;padding:12px 8px;border-top:1px solid var(--rule);font-size:15px}
 #traffar .symbol:last-child{margin-left:auto;width:15px}
 #traffar a:is(:hover,:focus-visible){background:var(--pale);color:var(--ink);outline-offset:-3px}

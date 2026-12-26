@@ -112,16 +112,21 @@ function soktext(text) {
     function sok() {
       const term = soktext(falt.value);
       const vagar = [];
+      const traff = (vy,[id,text]) =>
+        '<a href="'+url(vy,id)+'">'+ikon(vy)+'<span>'+h(text)+'</span>'+ikon('merPil')+'</a>';
       function grupp(rubrik,vy,rader) {
         const match = rader.filter(([,text])=>soktext(text).includes(term));
         if(!match.length) return;
-        vagar.push('<div class="over">'+rubrik+' · '+match.length+'</div>'+match.map(([id,text])=>
-          '<a href="'+url(vy,id)+'">'+ikon(vy)+'<span>'+h(text)+'</span>'+ikon('merPil')+'</a>').join(''));
+        vagar.push('<div class="over">'+rubrik+' · '+match.length+'</div>'+match.map(rad=>traff(vy,rad)).join(''));
       }
       if(!term){
+        const yrken = personer.map(p=>[p,occupationLabel(p.id)]).filter(([,titel])=>titel)
+          .map(([p,titel])=>[p.id,titel+' · '+p.namn]).sort((a,b)=>a[1].localeCompare(b[1],'sv'));
+        if(yrken.length) vagar.push('<details><summary>Yrken och uppdrag · '+yrken.length+' personer</summary>'+
+          yrken.map(rad=>traff('trad',rad)).join('')+'</details>');
         grupp('Börja i en gren','grenar',start.slice(0,4).map(id=>[id,person(id).namn]));
       } else {
-        grupp('Personer','trad',personer.map(p=>[p.id,[p.namn,facts(p.id).find(f=>f.typ==='Född')?.datum,p.gren,p.id].filter(Boolean).join(' · ')]));
+        grupp('Personer','trad',personer.map(p=>[p.id,[p.namn,facts(p.id).find(f=>f.typ==='Född')?.datum,p.gren,p.id,occupationLabel(p.id)].filter(Boolean).join(' · ')]));
         grupp('Platser','karta',platser.map(p=>[p.id,p.namn]));
         grupp('Källor','kallor',kallor.map(k=>[k.id,k.id+' · '+k.titel]));
       }
@@ -129,7 +134,7 @@ function soktext(text) {
       lista.scrollTop=0;
     }
     falt.oninput=sok;
-    falt.onkeydown=e=>{if(e.key==='Enter')lista.querySelector('a')?.click()};
+    falt.onkeydown=e=>{if(e.key==='Enter')lista.querySelector('details[open] a, :scope > a')?.click()};
     $('#sokdialog .close').onclick=()=>dialog.close();
     dialog.onclose=()=>{falt.value='';lista.replaceChildren()};
     window.addEventListener('hashchange',()=>{visaMeny(false);dialog.close()});

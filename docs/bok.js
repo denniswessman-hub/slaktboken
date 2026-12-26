@@ -9,6 +9,11 @@ const url = (view,id) => '#' + view + '/' + encodeURIComponent(id);
 const person = id => find(personer,id);
 const root = person(start[0]) || personer[0];
 const facts = id => fakta.filter(x=>x.person===id);
+const occupations = id => facts(id).filter(f=>f.typ==='Yrke' && f.yrke)
+  .sort((a,b)=>(a.datum||'9999').localeCompare(b.datum||'9999','sv'));
+const occupationLabel = id => [...new Set(occupations(id).map(f=>
+  f.status==='Belagd' ? f.yrke : f.yrke+' ('+f.status.toLocaleLowerCase('sv')+')'
+))].join(' · ');
 const flag = x => {
   const valid = x.kallor?.some(id=>find(kallor,id));
   const status = (x.status === 'Belagd' && !valid) ? 'Källa saknas' : (x.status || 'Osäker');
@@ -61,6 +66,8 @@ function tree(id){
     ? 'När du har gett Codex en startperson kan du följa föräldrar och barn här. Varje släktband får en egen källhänvisning och bedömning.'
     : 'De första släktleden publiceras när vi har granskat källorna. För varje föräldrapar ska det gå att se hur vi vet att barnet tillhör just den familjen.')+empty();
   const parents=band.filter(b=>b.barn===me.id), children=band.filter(b=>b.foralder===me.id);
+  const jobs = occupations(me.id);
+  const jobSummary = occupationLabel(me.id);
   const title = lead('Släktträd',me.namn,local?me.relation:'Grenen '+me.gren);
   const lista = local ? personer : [...personer].sort((a,b)=>a.namn.localeCompare(b.namn,'sv'));
   const picker = '<select id="person" aria-label="Välj släkting">'+lista.map(p=>{
@@ -72,18 +79,22 @@ function tree(id){
     '<div class="parents">'+parents.map(b=>'<a href="'+url('trad',b.foralder)+'"><small>'+h(b.roll||'Förälder')+'</small><h3>'+
       h(person(b.foralder)?.namn)+'</h3>'+flag(b)+'</a>').join('')+'</div><div class="stem"></div>':
     '<p class="small">Inga föräldrar registrerade</p><div class="stem"></div>')+
-    '<div class="focus" style="border-radius:12px;padding:14px"><h3>'+h(me.namn)+'</h3></div>'+
+    '<div class="focus" style="border-radius:12px;padding:14px"><h3>'+h(me.namn)+'</h3>'+
+    (jobSummary?'<p class="small">'+h(jobSummary)+'</p>':'')+'</div>'+
     (children.length?'<div class="stem"></div><div class="children">'+children.map(b=>
       '<a href="'+url('trad',b.barn)+'"><small>Barn</small><h3>'+h(person(b.barn)?.namn)+'</h3>'+flag(b)+'</a>').join('')+'</div>':'')+'</div>';
-  const notes=facts(me.id).map(f=>'<div class="item"><strong>'+h(f.typ)+' '+h(f.datum)+'</strong> '+
+  const entry=f=>'<div class="item"><strong>'+h(f.yrke||f.typ)+' '+h(f.datum)+'</strong> '+
     (f.plats?'<a href="'+url('karta',f.plats)+'">'+h(find(platser,f.plats)?.namn)+'</a>':'')+
-    '<p>'+h(f.text)+'</p>'+flag(f)+refs(f)+'</div>').join('');
+    '<p>'+h(f.text)+'</p>'+flag(f)+refs(f)+'</div>';
+  const work=jobs.length?'<section class="yrken"><h2>Yrken och uppdrag</h2>'+jobs.map(entry).join('')+'</section>':'';
+  const notes=facts(me.id).filter(f=>!jobs.includes(f)).map(entry).join('');
   const ties=[...parents,...children].map(b=>'<div class="item">'+h(b.roll||'Förälder')+' '+
     link(b.foralder)+' till '+link(b.barn)+'<p>'+h(b.text)+'</p>'+flag(b)+refs(b)+'</div>').join('');
   const vidare = !local && parents.length ? '<a class="nygren" href="'+url('grenar',me.id)+'">Visa antavlan härifrån →</a>' : '';
   const varning = !local && typeof forskningsnotis === 'function' ? forskningsnotis(me.id) : '';
-  return title+varning+picker+vidare+'<div class="split">'+branch+'<div><h2>Levnadsuppgifter</h2>'+
-    (notes||'<p>Inga daterade händelser har kunnat knytas till personen.</p>')+(ties?'<h2>Släktband</h2>'+ties:'')+'</div></div>';
+  const life=notes?'<h2>Levnadsuppgifter</h2>'+notes:work?'':'<p>Inga daterade händelser har kunnat knytas till personen.</p>';
+  return title+varning+picker+vidare+'<div class="split">'+branch+'<div>'+work+life+
+    (ties?'<h2>Släktband</h2>'+ties:'')+'</div></div>';
 }
 function ortposter(ort,rader,sekel){
   if(!ort) return '';

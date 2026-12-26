@@ -4,6 +4,8 @@
 
 En svensk släkthistoria med plats för både belagda uppgifter och öppna frågor. Släktträdet länkar personer och familjeband till källorna. Kartan visar 17 orter med dagens landsgränser.
 
+Öppna förstoringsglaset och välj **Yrken och uppdrag** för att se alla 36 personer med yrkesuppgifter, eller sök direkt på exempelvis *klensmed* eller *torpare*. På personkortet kan du följa [Nils Wessman](https://denniswessman-hub.github.io/slaktboken/#trad/A16) från gårdsdräng till arrendator. Varje uppgift har en egen bedömning och källhänvisning. Titeln hemmansägare säger vem som ägde ett hemman. Den visar inte vem som utförde arbetet på gården.
+
 I [folkräkningen 1860](https://sok.riksarkivet.se/bildvisning/A0056065_00583) finns Bernt August och Johan Adolf hos [Nils Wessman](https://denniswessman-hub.github.io/slaktboken/#trad/A16) och [Maria Carolina Malmgren](https://denniswessman-hub.github.io/slaktboken/#trad/A17). Marias föräldrar är troligen Joachim Hartwig Malmgren och Johanna Petronilla Blomqvist. Nils möjliga föräldrar i Perstorp beskrivs på hans personkort. Sambandet mellan Perstorp och Halland återstår att visa.
 
 I [Ruts antavla](https://denniswessman-hub.github.io/slaktboken/#grenar/A7) går det nu att följa hennes morfar Karl Johan Uddén till Anders Jonasson Uddén och Marit Eriksdotter. I [Billingsfors 1870](https://sok.riksarkivet.se/bildvisning/A0056629_00214) står Karl Johan som son i familjen. Anders och Marit återkommer som [dopvittnen i Höjerud 1878](https://sok.riksarkivet.se/bildvisning/A0019069_00099).
@@ -25,7 +27,7 @@ Välj [Virén](https://denniswessman-hub.github.io/slaktboken/#grenar/M2), [Vern
 
 Den här utgåvan omfattar 134 personer och 141 föräldraband. Av dem är 48 belagda, 50 troliga, 40 osäkra och 3 motstridiga. Varje led bedöms för sig. Ett belagt föräldraband längre bak i trädet styrker inte automatiskt vägen dit.
 
-I [källförteckningen](https://denniswessman-hub.github.io/slaktboken/#kallor) finns 204 hänvisningar, varav 146 till Riksarkivet och 45 till Släktdata. Flera hänvisningar kan gälla olika notiser i samma volym eller register. En avskrift och en senare sammanställning av samma material räknas inte som oberoende stöd. Familjeuppgifter återges utan bilder. Årtal med frågetecken i antavlan är preliminära.
+I [källförteckningen](https://denniswessman-hub.github.io/slaktboken/#kallor) finns 209 hänvisningar, varav 148 till Riksarkivet och 48 till Släktdata. Flera hänvisningar kan gälla olika notiser i samma volym eller register. En avskrift och en senare sammanställning av samma material räknas inte som oberoende stöd. Familjeuppgifter återges utan bilder. Årtal med frågetecken i antavlan är preliminära.
 
 ## Webbplatsen
 
