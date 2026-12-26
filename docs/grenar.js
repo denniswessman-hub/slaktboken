@@ -39,6 +39,8 @@ function forskningsnotis(id) {
   const konflikt = band.filter(b => b.barn === id && b.status === 'Motstridig');
   if (konflikt.length) return '<p class="forbehall">Källorna motsäger varandra. '+
     h(konflikt[0].text)+' '+refs(konflikt[0])+'</p>';
+  if (['A32','A33'].includes(id)) return '<p class="forbehall">Föräldrarna till pojken i Perstorp är kända. Det är ännu osäkert om han var '+
+    link('A16','Nils Wessman i Halland')+'. '+refs({kallor:['WM15','JH8','WM4']})+'</p>';
   if (/^E1(0[5-9]|[1-9]\d)$/.test(id)) return '<p class="forbehall">Separat spår i Hemsjö. '+
     'Sambandet med '+link('E101','Torsten Svensson')+' är olöst. '+refs({kallor:['E12','E13']})+'</p>';
   return '';
@@ -108,9 +110,9 @@ function forskning() {
       ' och hennes föräldrar. På Vinbergssidan finns klockaren Peter M. Sibbelius 1798. Kopplingen till Olof Fredrik är öppen.'+
       '</p><p>I folkräkningen 1860 står '+link('A8')+' och hans bror Johan Adolf hos '+link('A16')+' och '+link('A17')+'. Här slutar de belagda leden på den här sidan. '+
       'Maria var troligen dotter till smeden '+link('A34')+' och '+link('A35')+'. Födelseboken i Ljungby anger den 17 december 1811, medan dödboksutdraget anger den 17 november.'+
-      '</p><p>En familj i Perstorp hade en son Nils och tre barn vars namn stämmer med en anteckning i antavlan. Sonens födelsedatum avviker. På '+link('A16','Nils personkort')+' finns de möjliga föräldrarna och källorna.',
-      'Följ Nils och Maria från Hellerups säteri i Ljungbys husförhörslängder AI:6 och AI:7 till inflyttningslängden B:1. Sök också födelsenotisen för Kurt 1924. Följ Anders från Smolmark, där födelseboken anger 19 maj 1855. I Skåpenäs står 9 maj.',
-      ['L1','WM2','WM10','WM8','WM15','WM16','WM17','WM18','F1','F3','W1','W2','W3','W5','W13','W17','W9'])+
+      '</p><p>'+link('A32')+' och '+link('A33')+' i Blekemåsa i Perstorp fick en son Nils den 16 januari 1813. Familjens antavla anger 3 juni för '+link('A16','Nils i Halland')+'. Tre syskonnamn stämmer, men vi saknar en källa som knyter pojken till Halland.',
+      'Sök efter Hanna Andersdotters bouppteckning i Norra Åsbo häradsrätt 1864–1865. Anges en son Nils med hemvist i Halland? Följ Nils och Maria från Hellerups säteri i Ljungbys husförhörslängder AI:6 och AI:7 till inflyttningslängden B:1. Sök också födelsenotisen för Kurt 1924. Följ Anders från Smolmark, där födelseboken anger 19 maj 1855. I Skåpenäs står 9 maj.',
+      ['L1','WM2','WM10','WM8','WM15','WM16','WM17','WM18','JH2','JH3','JH8','WM4','F1','F3','W1','W2','W3','W5','W13','W17','W9'])+
     gren('A3',['A6','A7'],
       'För '+link('A3')+' bygger det första ledet på familjeuppgifter. Från '+link('A7')+' kan vi följa '+link('A15')+' och '+link('A30','Karl Johan Uddén')+' till '+link('A60')+' och '+link('A61')+'. '+
       'Ruts mormor '+link('A31')+' var troligen dotter till '+link('A62')+' och '+link('A63','Maria Eriksdotter')+', som i antavlan kallas Maja. En änkling med namnet Anders Persson dog i Kroken 1887. Dödboken nämner inga barn.</p><p>'+

@@ -185,6 +185,10 @@ body:has(dialog[open]){overflow:hidden}
   .lasning p{margin:0}
   #ortdetalj,#ortlista{scroll-margin-top:16px}
 }
+@media(max-width:410px){
+  .parents a{padding-inline:7px}
+  .parents h3{font-size:clamp(18px,5.6vw,23px)}
+}
 @media(max-width:390px){
   .brand{font-size:23px}
   .brand img{width:33px;height:33px}

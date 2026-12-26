@@ -2,11 +2,11 @@
 
 [Besök Släktboken](https://denniswessman-hub.github.io/slaktboken/)
 
-En svensk släkthistoria med plats för både belagda uppgifter och öppna frågor. Släktträdet länkar personer och familjeband till källorna. Kartan visar 17 orter med dagens landsgränser.
+En svensk släkthistoria med plats för både belagda uppgifter och öppna frågor. Släktträdet länkar personer och familjeband till källorna. Kartan visar 18 orter med dagens landsgränser.
 
-Öppna förstoringsglaset och välj **Yrken och uppdrag** för att se alla 36 personer med yrkesuppgifter, eller sök direkt på exempelvis *klensmed* eller *torpare*. På personkortet kan du följa [Nils Wessman](https://denniswessman-hub.github.io/slaktboken/#trad/A16) från gårdsdräng till arrendator. Varje uppgift har en egen bedömning och källhänvisning. Titeln hemmansägare säger vem som ägde ett hemman. Den visar inte vem som utförde arbetet på gården.
+Öppna förstoringsglaset och välj **Yrken och uppdrag** för att se alla 37 personer med yrkesuppgifter, eller sök direkt på exempelvis *klensmed* eller *torpare*. På personkortet kan du följa [Nils Wessman](https://denniswessman-hub.github.io/slaktboken/#trad/A16) från gårdsdräng till arrendator. Varje uppgift har en egen bedömning och källhänvisning. Titeln hemmansägare säger vem som ägde ett hemman. Den visar inte vem som utförde arbetet på gården.
 
-I [folkräkningen 1860](https://sok.riksarkivet.se/bildvisning/A0056065_00583) finns Bernt August och Johan Adolf hos [Nils Wessman](https://denniswessman-hub.github.io/slaktboken/#trad/A16) och [Maria Carolina Malmgren](https://denniswessman-hub.github.io/slaktboken/#trad/A17). Marias föräldrar är troligen Joachim Hartwig Malmgren och Johanna Petronilla Blomqvist. Nils möjliga föräldrar i Perstorp beskrivs på hans personkort. Sambandet mellan Perstorp och Halland återstår att visa.
+I [folkräkningen 1860](https://sok.riksarkivet.se/bildvisning/A0056065_00583) finns Bernt August och Johan Adolf hos [Nils Wessman](https://denniswessman-hub.github.io/slaktboken/#trad/A16) och [Maria Carolina Malmgren](https://denniswessman-hub.github.io/slaktboken/#trad/A17). Marias föräldrar är troligen Joachim Hartwig Malmgren och Johanna Petronilla Blomqvist. I [Nils antavla](https://denniswessman-hub.github.io/slaktboken/#grenar/A16) är båda föräldrabanden osäkra. [Jacob Wessman](https://denniswessman-hub.github.io/slaktboken/#trad/A32) och [Hanna Andersdotter](https://denniswessman-hub.github.io/slaktboken/#trad/A33) fick en [son Nils i Perstorp den 16 januari 1813](https://sok.riksarkivet.se/bildvisning/A0014434_00179). Det återstår att visa om han var Nils i Halland.
 
 I [Ruts antavla](https://denniswessman-hub.github.io/slaktboken/#grenar/A7) går det nu att följa hennes morfar Karl Johan Uddén till Anders Jonasson Uddén och Marit Eriksdotter. I [Billingsfors 1870](https://sok.riksarkivet.se/bildvisning/A0056629_00214) står Karl Johan som son i familjen. Anders och Marit återkommer som [dopvittnen i Höjerud 1878](https://sok.riksarkivet.se/bildvisning/A0019069_00099).
 
@@ -25,9 +25,9 @@ I [mantalslängden 1650](https://sok.riksarkivet.se/bildvisning/A0003361_00023) 
 
 Välj [Virén](https://denniswessman-hub.github.io/slaktboken/#grenar/M2), [Vernby](https://denniswessman-hub.github.io/slaktboken/#grenar/M3), [Vessman](https://denniswessman-hub.github.io/slaktboken/#grenar/A2) eller [Eriksson](https://denniswessman-hub.github.io/slaktboken/#grenar/A3). Antavlan visar upp till fyra generationer åt gången. Öppna en person för att se händelser och källor eller fortsätta längre bakåt.
 
-Den här utgåvan omfattar 134 personer och 141 föräldraband. Av dem är 48 belagda, 50 troliga, 40 osäkra och 3 motstridiga. Varje led bedöms för sig. Ett belagt föräldraband längre bak i trädet styrker inte automatiskt vägen dit.
+Den här utgåvan omfattar 136 personer och 143 föräldraband. Av dem är 48 belagda, 50 troliga, 42 osäkra och 3 motstridiga. Varje led bedöms för sig. Ett belagt föräldraband längre bak i trädet styrker inte automatiskt vägen dit.
 
-I [källförteckningen](https://denniswessman-hub.github.io/slaktboken/#kallor) finns 209 hänvisningar, varav 148 till Riksarkivet och 48 till Släktdata. Flera hänvisningar kan gälla olika notiser i samma volym eller register. En avskrift och en senare sammanställning av samma material räknas inte som oberoende stöd. Familjeuppgifter återges utan bilder. Årtal med frågetecken i antavlan är preliminära.
+I [källförteckningen](https://denniswessman-hub.github.io/slaktboken/#kallor) finns 223 hänvisningar, varav 161 till Riksarkivet och 48 till Släktdata. Flera hänvisningar kan gälla olika notiser i samma volym eller register. En avskrift och en senare sammanställning av samma material räknas inte som oberoende stöd. Familjeuppgifter återges utan bilder. Årtal med frågetecken i antavlan är preliminära.
 
 ## Webbplatsen
 
