@@ -4,7 +4,7 @@
 
 ## Magnusson och Ljungqvist
 
-I [den nya släktboken](https://denniswessman-hub.github.io/slaktboken/magnusson-ljungqvist.html) börjar fyra grenar med Nils Yngve Magnusson, Märta Gunvor Magnusson, Nils-Erik Ljungqvist och Edith Matsson. Följ [Nils-Eriks antavla](https://denniswessman-hub.github.io/slaktboken/magnusson-ljungqvist.html#grenar/IL1) från Strömstad till husarbostället i Ransberg och båtsmansfamiljen i Skee. [Forskningsläget](https://denniswessman-hub.github.io/slaktboken/magnusson-ljungqvist.html#forskning) visar var de belagda leden slutar och vilka familjeuppgifter som återstår att kontrollera.
+I [Magnusson och Ljungqvist](https://denniswessman-hub.github.io/slaktboken/magnusson-ljungqvist.html) börjar fyra grenar med Nils Yngve Magnusson, Märta Gunvor Magnusson, Nils-Erik Ljungqvist och Edit Viola Mattsson. Följ [Edit Violas antavla](https://denniswessman-hub.github.io/slaktboken/magnusson-ljungqvist.html#grenar/IE1) till gårdarna i Tanum eller [Nils-Eriks antavla](https://denniswessman-hub.github.io/slaktboken/magnusson-ljungqvist.html#grenar/IL1) från Strömstad till husarbostället i Ransberg och båtsmansfamiljen i Skee. [Forskningsläget](https://denniswessman-hub.github.io/slaktboken/magnusson-ljungqvist.html#forskning) visar var de belagda leden slutar och vilka familjeuppgifter som återstår att kontrollera.
 
 ## Virén, Vernby, Vessman och Eriksson
 
