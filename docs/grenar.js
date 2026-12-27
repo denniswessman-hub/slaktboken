@@ -7,7 +7,11 @@ function antavla(vald) {
     const p = person(id);
     const ar = typ => {
       const f = facts(id).find(x => x.typ === typ);
-      const v = f?.datum?.match(/^\d{4}/)?.[0];
+      const d = f?.datum || '';
+      if (/^omkring \d{4}$/.test(d)) return d.replace('omkring ', 'ca ');
+      if (/^\d{4}-talet$/.test(d)) return d+'?';
+      if (d.includes(' eller ')) return '';
+      const v = d.match(/^\d{4}/)?.[0];
       return v ? v + (f.status === 'Belagd' ? '' : '?') : '';
     };
     const f = ar('Född'), d = ar('Död');
@@ -30,6 +34,7 @@ function antavla(vald) {
     '<div class="anval"><h1>Släktens grenar</h1>' +
     '<div role="group" aria-label="Välj släktgren">' + val + '</div></div>' +
     '<p class="small">Öppna ett namn för att följa äldre led. Markeringen gäller ett föräldraband i taget. Ett frågetecken efter ett årtal betyder att uppgiften är osäker. <a href="#forskning">Se var de säkra leden slutar.</a></p>' +
+    (typeof kustAnor==='function' ? kustAnor(valdPerson) : '') +
     forskningsnotis(valdPerson.id) +
     '<ul class="antrad">' + gren(valdPerson.id, 4) + '</ul></section>';
 }

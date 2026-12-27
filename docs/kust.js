@@ -10,6 +10,15 @@ kartnamn.splice(0, kartnamn.length,
   ['GNN','IRHOG','Ärtemark','ILST','ILSK','IANAV','NTTA'],
   ['Sillerud','NRMO','GNDALS','NRAN','IREK','ILRA','IRKY']);
 
+function kustAnor(vald) {
+  if(vald.gren!=='Mattsson') return '';
+  const val = [['IE1','Edits antavla'],['IE4','Emanuels anor'],['IE5','Carolinas anor'],
+    ['IE13','Olianas anor'],['IE7','Maja Stinas anor']];
+  return '<div class="anval"><div role="group" aria-label="Antavlor för Mattsson">'+
+    val.map(([id,text])=>'<a href="'+url('grenar',id)+'"'+(id===vald.id?' aria-current="true"':'')+'>'+h(text)+'</a>').join('')+
+    '</div></div>';
+}
+
 // Räkna ett syskon en gång även när båda föräldrarna är gemensamma.
 // En uttrycklig syskonuppgift kan också finnas utan kända föräldrar.
 function kustSyskon(me,parents) {
@@ -38,7 +47,7 @@ function kustSyskon(me,parents) {
   const etikett = {Belagd:'Belagt',Trolig:'Troligt',Osäker:'Osäkert',Motstridig:'Motstridigt'};
   return '<section class="syskon" data-gren="'+h(me.gren)+'"><h2>Syskon <small>('+lista.length+')</small></h2>'+
     '<p class="small">Bedömningen gäller syskonskapet. Öppna ett namn för att se källorna.</p>'+
-    lista.map(r=>'<a href="'+url('trad',r.id)+'"><span class="syskonar">'+h(r.fodd.slice(0,4)||'–')+'</span>'+
+    lista.map(r=>'<a href="'+url('trad',r.id)+'"><span class="syskonar">'+h(r.fodd.match(/^\d{4}(?!-talet)/)?.[0]||'–')+'</span>'+
       '<span>'+h(person(r.id).namn)+(r.halv?'<small>Halvsyskon</small>':'')+'</span>'+
       '<span class="syskonstatus">'+h(etikett[r.status])+'</span>'+ikon('merPil')+'</a>').join('')+'</section>';
 }
@@ -58,13 +67,19 @@ function kustHem() {
     kort('GM1','1925–2017','Gravsatt i Dals-Ed')+kort('IL1','Född 1915','Strömstad')+
     kort('IE1','Född 1914','Tanum')+'</div></section>'+
     '<div class="genvagar">'+antal.map(([vy,n,t])=>'<a href="#'+vy+'"><span>'+ikon(vy)+'</span><strong>'+n+'</strong>'+t+ikon('merPil')+'</a>').join('')+'</div>'+
-    '<section class="rapport"><aside class="spar"><div class="over">Övre Knäm · 1897</div>'+
-    '<h2>Karl Oskars resa till Amerika</h2>'+
-    '<p>När '+link('IE2','Karl Oskar Mattsson')+' skrevs ut från Övre Knäm i april 1897 var han 17 år. I husförhörslängden står ”Amerika” på hans rad. Familjen berättar att han kom dit. När han gifte sig med '+link('IE3','Matilda Elisabet Johansson')+' i april 1911 bodde han åter i Knäm.</p>'+
-    '<p>Vilket fartyg tog han? Den 30 april 1897 gick ångfartyget <em>Ariosto</em> från Göteborg till Hull. En av passagerarna hette Oskar Emanuelson, var 17 år och kom från Tanum. Som resmål angavs Norway i Michigan.</p>'+
-    '<p>Efternamnet ger en ledtråd. Fyra år tidigare hade Karl Oskars bror '+link('IEP1','Hans Malkom')+' skrivits ut till Amerika som Emanuelson. Passageraren var troligen Karl Oskar, men listan saknar både födelsedatum och gårdsnamn.</p>'+
-    '<div class="belagg">Källor '+refs({kallor:['TKM1','TKM31','NTK2','TKM25','TKM26','TKM27']})+'</div>'+
+    '<section class="rapport"><aside class="spar"><div class="over">Övre Knäm och Michigan · 1893–1900</div>'+
+    '<h2>Två bröder med samma resmål</h2>'+
+    '<p>Den 23 juni 1893 lämnade '+link('IEP1','Hans Malkom Emanuelson')+' Göteborg med <em>Romeo</em> till Hull. Från Liverpool fortsatte han med <em>Majestic</em>. När fartyget kom till New York den 5 juli stod han som nummer 463. Fyra andra resenärer står i samma ordning som på listan från Göteborg.</p>'+
+    '<p>Resmålet var Norway i Michigan. Samma ort står vid Oskar Emanuelson, 17 år från Tanum, på <em>Ariostos</em> lista till Hull den 30 april 1897. Det var troligen Hans yngre bror '+link('IE2','Karl Oskar Mattsson')+'. Vilket fartyg Karl Oskar tog över Atlanten är ännu okänt.</p>'+
+    '<p>Tre år senare står Hans och Oscar Matson på två rader efter varandra i folkräkningen i Norway. Båda arbetade vid järnvägen. Invandringsåren stämmer, men folkräkningen anger inget släktskap och Oscars födelsemånad är november i stället för oktober. Vid vigseln med '+link('IE3','Matilda Elisabet')+' 1911 var Karl Oskar tillbaka i Knäm.</p>'+
+    '<div class="belagg">Källor '+refs({kallor:['TKM27','TKM77','TKM78','TKM79','TKM81','TKM1','TKM25','TKM26','TKM32','NTK2']})+'</div>'+
     '<a href="#trad/IE2">Se Karl Oskar och hans fyra syskon →</a></aside>'+
+    '<aside class="spar"><div class="over">Rävö, Håkebytorp och Tofva · 1794–1837</div>'+
+    '<h2>Fadern som kom till lysningen</h2>'+
+    '<p>När det lystes för '+link('IE13')+' och '+link('IE12')+' år 1837 skrev prästen upp en av de närvarande. Det var Olianas far '+link('IE26')+'. Hans namn är vår säkraste väg bakåt från Tofva.</p>'+
+    '<p>Våren 1794 flyttade en pojke med samma namn från Bö i Skee till Håkebytorp med föräldrarna '+link('IE52')+' och '+link('IE53')+' och brodern '+link('IEO1','Olaus')+'. En senare attest anger Rävö i Tjärnö som pojkens födelseort. Vid Olianas dop var en Olaus Mattiesson fadder. Födelseåren för Truls går isär, så sambandet är fortfarande troligt.</p>'+
+    '<div class="belagg">Källor '+refs({kallor:['TKM45','TKM50','TKM52','TKM55','TKM56','TKM60']})+'</div>'+
+    '<a href="#grenar/IE13">Följ Olianas antavla till Rävö →</a></aside>'+
     '<aside class="spar"><div class="over">Tanum · 1914</div>'+
     '<h2>Edits syskon i Knäm</h2><p>Den 29 december 1914 fick '+link('IE2')+' och '+link('IE3')+
     ' dottern '+link('IE1','Edit Viola')+'. Då fanns redan '+link('IES1','Hans Marenius')+' och '+link('IES2','Ruth Ingegärd')+' i familjen. Alla tre födelseutdragen anger samma gård, Knäm Övre Östergård, samma födelsedagar för föräldrarna och samma vigseldag.</p>'+
@@ -97,7 +112,9 @@ function kustForskning() {
       'Sök Märtas födelse den 16 september 1925 i Ånimskog C:9 och Åmåls stad C:15. Följ hushållet på Låbytorp i Mo AIIa:3 och jämför med Hannas bouppteckning 1943.',['GMG1','NF1','SYSF2','SYSR1','SYSR2','NRK7','NHK1','SYSF5','SYSR4'],['GM2','GM3'])+
     gren('IL1','Antavlan och födelseutdraget i Strömstad anger samma födelsedag och föräldrar för Nils-Erik. På faderns sida går spåret till ett husarboställe i Ransberg. Via modern och mormodern når vi båtsmansfamiljen i Skee. I moderns födelsenotis är raden med '+link('IL6','Johan Carl')+' överstruken. Han är därför bara en trolig morfar.',
       'Följ Nils-Erik från Tjädern i Strömstad AIIa:7 och AIIa:10. Sök en vigselnotis som kan bekräfta sambandet med Edit Viola och en aktiebok för Myrens mekaniska verkstad.',['NF2','ILB1','ILG','ILV','IRK4','ILB3','ILH2','IA6','ILM','IL71'])+
-    gren('IE1','Edits far '+link('IE2','Karl Oskar')+' växte upp i Övre Knäm hos '+link('IE4')+' och '+link('IE5')+'. Hennes mor '+link('IE3','Matilda Elisabet')+' var dotter till '+link('IE6')+' och '+link('IE7')+' i Tofva. Här slutar de belagda leden. I antavlan finns ytterligare åtta troliga anor. I folkräkningen 1870 står en son född 1841 med initialen E. hos M. Helgeson. Det stämmer med vad vi vet om Emanuel och hans trolige far '+link('IE8')+'.',
-      'Läs födelsenotiserna i Tanum C:5 för Emanuel 1841, David 1842, Carolina 1844 och Maja Stina 1848. Sök också Karl Oskars utflyttning i Tanum B:5, nr 14 år 1897, och hans återkomst före vigseln 1911.',['NTK1','NTK2','NTK3','NTK4','TKM1','TKM6','TKM11','TKM12','TKM13','TKM16'])+
+    gren('IE1','På Edits fars sida är de sista belagda anorna '+link('IE4')+' och '+link('IE5')+'. För Emanuels trolige far '+link('IE8')+' anger husförhöret i Östad 9 februari 1815. En pojke i Boltorp i Töftedal har födelsedagen 19 februari. Carolinas trolige far '+link('IE10')+' står som rotebåtsman vid vigseln i Lur 1824.</p>'+
+      '<p>På moderns sida kan vi följa '+link('IE6')+' till båda föräldrarna och vidare genom '+link('IE13')+' till hennes far '+link('IE26')+'. Längre bak är kopplingen till <a href="#grenar/IE13">familjen från Rävö</a> trolig. Uppgifterna om Truls födelse pekar på tre olika år under 1780-talet.</p>'+
+      '<p>För '+link('IE7')+' är modern '+link('IE15')+' belagd. År 1864 kallas Maja Stina styvdotter till '+link('IEH2')+' i Fröstorp. I de äldre notiserna växlar den trolige faderns namn mellan Anders och Andreas.',
+      'Jämför Tanum C:5 för 1841, 1842, 1844 och 1848 med husförhören. Sök arvingarna efter Truls och Ingrid i Tofva 1850 och Andreas i Långemyr 1854. Följ Karl Oskars återresa före vigseln 1911.',['TKM16','TKM36','TKM38','TKM39','TKM71','TKM72','TKM47','TKM11','TKM48','TKM45','TKM55','TKM56','TKM68','TKM70','TKM63','TKM65','NTK2'])+
     '</div></section>';
 }

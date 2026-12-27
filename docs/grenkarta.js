@@ -23,12 +23,15 @@ function grenkarta(karta){
   }
   function uppdatera(orter,tidsposter){
     val.parentElement.hidden=nyckel.hidden=false;
-    const antal=new Map();
+    const antal=new Map(), urval=[];
     for(const ort of orter){
       const alla=grenar(tidsposter(ort));
       for(const g of alla) antal.set(g,(antal.get(g)||0)+1);
       const namn=alla.filter(g=>!val.value||g===val.value);
-      const punkt=document.getElementById('punkt-'+ort.id), knapp=punkt.previousElementSibling;
+      if(namn.length) urval.push(ort);
+      const punkt=document.getElementById('punkt-'+ort.id);
+      if(!punkt) continue;
+      const knapp=punkt.previousElementSibling;
       const linje=document.getElementById('linje-'+ort.id);
       for(const del of [punkt,knapp,linje]){
         del.dataset.gren=namn[0]||'';
@@ -39,6 +42,7 @@ function grenkarta(karta){
       knapp.setAttribute('aria-label',knapp.title);
     }
     visaKartgrenar(val.value,g=>antal.get(g)||0,'ort');
+    return urval;
   }
 
   const bricka=g=>'<span class="ortgren" data-gren="'+h(g)+'"><i class="grenfarg" aria-hidden="true"></i>'+h(g)+'</span>';
@@ -51,10 +55,14 @@ function grenkarta(karta){
         const rader=poster(ort), antal=new Set(rader.map(f=>f.person)).size;
         return '<a class="ortrad" href="'+lankTill(ort)+'" data-ort-id="'+h(ort.id)+'"'+
           (ort===vald?' aria-current="location"':'')+'><span><strong>'+h(ort.namn)+'</strong>'+
-          '<span class="ortgrenar">'+grenar(rader).map(bricka).join('')+'</span></span>'+
+          '<span class="ortgrenar">'+grenar(rader).map(bricka).join('')+
+          (document.getElementById('punkt-'+ort.id)?'':'<span class="small">Utan kartpunkt</span>')+'</span></span>'+
           '<span class="ortantal">'+antal+(antal===1?' person':' personer')+'</span>'+ikon('merPil')+'</a>';
       }).join(''):'<p>Välj en annan gren eller tidsperiod.</p>');
     if(!vald) return;
+    if(!document.getElementById('punkt-'+vald.id)){
+      detaljer.querySelector('.radantal').append(' · Utan kartpunkt');
+    }
     const allaAr=detaljer.querySelector('.radantal a');
     if(allaAr) allaAr.href=adress(vald,'');
     const rader=poster(vald);

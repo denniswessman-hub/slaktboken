@@ -74,7 +74,8 @@ function tree(id){
   const title = lead('Släktträd',me.namn,local?me.relation:'Grenen '+me.gren);
   const lista = local ? personer : [...personer].sort((a,b)=>a.namn.localeCompare(b.namn,'sv'));
   const picker = '<select id="person" aria-label="Välj släkting">'+lista.map(p=>{
-    const ar = facts(p.id).find(x=>x.typ==='Född')?.datum.slice(0,4);
+    const datum = facts(p.id).find(x=>x.typ==='Född')?.datum || '';
+    const ar = datum.replace(/^(\d{4})-\d\d-\d\d$/, '$1');
     const label = local ? p.relation||p.id : [ar,p.gren,p.id].filter(Boolean).join(' · ');
     return '<option value="'+h(p.id)+'" '+(p===me?'selected':'')+'>'+h(p.namn)+' · '+h(label)+'</option>';
   }).join('')+'</select>';

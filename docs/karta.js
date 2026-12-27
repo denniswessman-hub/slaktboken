@@ -50,7 +50,7 @@ function bindKarta(selected,mini,sekel) {
   const bild = $('.region'), etiketter = $('.etiketter'), linjer = $('.linjer');
   const filter = $('.sekel select'), spela = $('.spela');
   const alla = kartorter().sort((a,b)=>b.lat-a.lat);
-  let orter, vald = find(platser,selected), timer;
+  let orter, ortlista, vald = find(platser,selected), timer;
   if(sekel && [...filter.options].some(o=>o.value===sekel)) filter.value=sekel;
   const grenar = typeof grenkarta==='function' ? grenkarta(karta) : null;
   const tidsposter = p => fakta.filter(f=>f.plats===p.id && (!filter.value || arhundrade(f)===filter.value));
@@ -84,13 +84,13 @@ function bindKarta(selected,mini,sekel) {
     if(!mini) {
       $('#ortposter').innerHTML=ortposter(vald,vald?poster(vald):[],filter.value);
       // Länken går att dela och ladda om utan att varje tursteg fyller historiken.
-      grenar?.visaLista(orter,vald,poster,lankTill);
+      grenar?.visaLista(ortlista,vald,poster,lankTill);
       const adress=lankTill(vald);
       if(adress!==location.hash) history.replaceState(null,'',adress);
     }
     $('.turknappar').hidden = !vald;
     $('.ortinfo').setAttribute('aria-live',timer?'off':'polite');
-    if(grenar && !orter.length){
+    if(grenar && !ortlista.length){
       $('.ortinfo').innerHTML='<span>Inga orter med dessa filter</span><button data-rensa-filter>Rensa filter</button>';
       return;
     }
@@ -120,7 +120,8 @@ function bindKarta(selected,mini,sekel) {
       valjPerson(lista[(lista.indexOf(prickar.val)+riktning+lista.length)%lista.length],true);
       return;
     }
-    const i=orter.indexOf(vald);
+    let i=orter.indexOf(vald);
+    if(grenar && i<0 && riktning<0) i=0;
     vald = orter[(i+riktning+orter.length)%orter.length];
     vy.folj(vald);
     visa();
@@ -131,14 +132,15 @@ function bindKarta(selected,mini,sekel) {
       orter=prickar.urval(filter.value);
       vald=prickar.val?.ort;
     }else{
-      grenar?.uppdatera(alla,tidsposter);
+      // Kartturen följer bara punkterna. Ortslänkar och filter omfattar även orter utan koordinater.
       orter = alla.filter(p=>poster(p).length);
+      ortlista = grenar ? grenar.uppdatera(platser,tidsposter) : orter;
       if(vald && (filter.value || grenar) && !poster(vald).length) vald = null;
-      if((filter.value || grenar) && orter.length===1) vald=orter[0];
+      if((filter.value || grenar) && ortlista.length===1) vald=ortlista[0];
     }
     spela.hidden = (prickar.aktiv?prickar.rader:orter).length < 2;
     $('[data-steg="-1"]').hidden = $('[data-steg="1"]').hidden = spela.hidden;
-    vy.urval(orter,vald);
+    vy.urval(orter,vald,prickar.aktiv?orter.length:ortlista.length);
     visa();
   }
   function valjPerson(rad,tur=false){
@@ -260,7 +262,7 @@ function kartvy(bild,alla,vald,pausa,prickar,utsnitt){
       x:(p.lon-3)*845.05/30,y:(72-p.lat)*60,
       vanster:text.classList.contains('vanster'),topp:parseFloat(text.style.top)/100};
   });
-  let urval=[], bredd, hojd, grund, ram, antalText='';
+  let urval=[], listantal=0, bredd, hojd, grund, ram, antalText='';
   const skala=()=>grund*mitt.zoom;
   const oversikt=()=>mitt.zoom===1 && mitt.x===bas.x && mitt.y===bas.y;
   const grundskala=()=>utsnitt?utsnitt.skala(bredd,hojd,prickar.aktiv):
@@ -315,7 +317,8 @@ function kartvy(bild,alla,vald,pausa,prickar,utsnitt){
     grupp.querySelector('[data-zoom="hem"]').disabled=hemma;
     const totalt=urval.length+(urval.length===1?' ort':' orter');
     const niva=Number(mitt.zoom.toFixed(1)).toLocaleString('sv');
-    antalText=hemma?totalt+' · Välj en ort':niva+'× · '+synliga.length+' av '+totalt;
+    const oversiktstext=listantal>urval.length?urval.length+' på kartan · '+listantal+' i listan':totalt+' · Välj en ort';
+    antalText=hemma?oversiktstext:niva+'× · '+synliga.length+' av '+totalt;
     const antal=$('.antalorter');
     if(antal && antal.textContent!==antalText) antal.textContent=antalText;
     const info='Zoom '+Math.round(mitt.zoom*100)+' procent. '+synliga.length+' av '+urval.length+' orter i bild.';
@@ -387,7 +390,7 @@ function kartvy(bild,alla,vald,pausa,prickar,utsnitt){
   const bevaka=new ResizeObserver(storlek);
   bevaka.observe(bild);
   return {
-    urval(orter,p){
+    urval(orter,p,antal){
       // Personvyn visar ett tätare utsnitt av västra Sverige.
       const y=(72-(utsnitt?.lat??(prickar.aktiv?58.20:58.78)))*60;
       if(bas.y!==y || grund!==grundskala()){
@@ -396,6 +399,7 @@ function kartvy(bild,alla,vald,pausa,prickar,utsnitt){
         grund=grundskala();
       }
       urval=orter;
+      listantal=antal;
       if(p && urval.includes(p)) folj(p);
       else if(!oversikt()) aterstall();
       rita();
