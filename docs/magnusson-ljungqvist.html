@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#f7f7f1">
+  <meta name="apple-mobile-web-app-title" content="Släktboken">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Magnusson och Ljungqvist · Släktboken</title>
+  <link rel="icon" type="image/svg+xml" href="ikon.svg?v=2">
+  <link rel="stylesheet" href="stil.css?v=8">
+  <link rel="stylesheet" href="grenar.css?v=7">
+  <link rel="stylesheet" href="karta.css?v=3">
+  <script src="app.js?v=2"></script>
+  <script defer src="installera.js?v=1"></script>
+  <script defer src="personkarta.js?v=1"></script>
+  <script defer src="karta.js?v=3"></script>
+  <script defer src="magnusson.js?v=1"></script>
+  <script defer src="grenar.js?v=10"></script>
+  <link rel="stylesheet" href="kust.css?v=1">
+  <script defer src="kust.js?v=1"></script>
+  <script defer src="bok.js?v=10"></script>
+  <meta name="description" content="Följ Magnusson, Reuter, Ljungqvist och Matsson genom kyrkböcker och gravregister i Dalsland och Bohuslän.">
+</head>
+<body class="kust">
+<header>
+  <a class="brand" href="#hem"><img src="ikon.svg?v=2" alt="" width="42" height="42">Släktboken</a>
+  <nav aria-label="Huvudmeny">
+    <a href="#hem">Hem</a><a href="#grenar">Antavla</a><a href="#trad">Personer</a>
+    <a href="#karta">Karta</a><a href="#kallor">Källor</a><a href="#forskning">Mot 1650</a>
+  </nav>
+  <div class="verktyg">
+    <button data-sok aria-label="Sök i Släktboken" title="Sök (Ctrl + K)"></button>
+    <button id="tema" aria-label="Mörkt läge"></button>
+    <button id="mer" aria-label="Fler alternativ" aria-expanded="false" aria-controls="meny"></button>
+    <div id="meny" hidden>
+      <a href="index.html#hem">Till första släktboken</a>
+      <a href="#forskning">Mot 1650</a>
+      <button data-installera>Lägg till på hemskärmen</button>
+      <button id="uppdatera">Uppdatera sidan</button>
+      <button id="auto">Följ enhetens tema</button>
+    </div>
+  </div>
+</header>
+<div class="tillbaka"><a href="index.html">← Första släktboken</a><span>Magnusson och Ljungqvist</span></div>
+<main id="bok"></main>
+<dialog id="sokdialog" aria-labelledby="soktitel">
+  <button type="button" class="close" aria-label="Stäng">×</button>
+  <h2 id="soktitel">Sök i Släktboken</h2>
+  <input type="search" id="sok" aria-label="Namn, yrke, ort eller källa" placeholder="Namn, yrke, ort eller källa" autofocus autocomplete="off">
+  <div id="traffar"></div>
+</dialog>
+<noscript>Aktivera JavaScript för att visa släktträdet, orterna och källorna.</noscript>
+<footer><span>Släktboken · Svensk släktforskning</span><a href="https://github.com/denniswessman-hub/slaktboken" rel="noreferrer">Projektet på GitHub ↗</a></footer>
+</body>
+</html>

@@ -29,6 +29,7 @@ const empty = () => local
   ? '<button class="primary" data-start>Fyll i startuppgifter &nbsp; →</button>'
   : '<a class="primary" href="#kallor">Så granskas källorna &nbsp; →</a>';
 function home(){
+  if (typeof kustHem === 'function') return kustHem();
   const intro = root ? 'Följ Virén, Vernby, Vessman och Eriksson genom kyrkböckerna, från Halland till Dalarna.' :
     'Ett namn, ett ungefärligt födelseår och en ort kan räcka för att hitta den första notisen i kyrkböckerna.';
   const mal = local?'#grenar/M2':'#grenar';
@@ -43,7 +44,9 @@ function home(){
     '<div class="handlingar">'+(root?'<a class="primary" href="'+mal+'">Utforska antavlan'+ikon('pil')+'</a>'+
       '<button data-sok>'+ikon('sok')+'Sök person</button>':empty())+'</div>'+
     '<div class="landskap" aria-hidden="true"></div></div>'+map()+'</section>';
-  if(local || !root) return inledning+(root?upptack:'');
+  const bokbyte = '<div class="handlingar"><a href="'+(local?'docs/':'')+'magnusson-ljungqvist.html">'+
+    ikon('kvist')+' <strong>Magnusson och Ljungqvist</strong> · Öppna den andra släktboken '+ikon('pil')+'</a></div>';
+  if(local || !root) return inledning+(root?upptack+bokbyte:'');
   const berattelser = [
     ['Billingsfors · 1870','Ett ord i längden',
       'I <a href="#kallor/US2">längden för Billingsfors 1870</a> står det ”son” efter namnet '+link('A30','Karl Johan Uddén')+
@@ -55,7 +58,7 @@ function home(){
       'Den 2 november 1896 <a href="#kallor/K9">flyttade änkan och barnen</a> till Nääs fabrik. '+
       '<a href="#kallor/K10">Dödboken</a> visar att '+link('A24','Johan August Eriksson')+' dog redan 1892.']
   ];
-  return inledning+upptack+jamforelselankar()+'<section class="lasning"><div class="row"><h2>Tre ledtrådar i kyrkböckerna</h2>'+
+  return inledning+upptack+bokbyte+jamforelselankar()+'<section class="lasning"><div class="row"><h2>Tre ledtrådar i kyrkböckerna</h2>'+
     '<a href="#forskning">Hur nära 1650 kommer vi? '+ikon('pil')+'</a></div>'+
     berattelser.map(([ort,titel,text])=>'<details><summary><span class="over">'+ort+'</span>'+
       '<span>'+titel+'</span>'+ikon('ner')+'</summary><p>'+text+'</p></details>').join('')+'</section>';
@@ -138,7 +141,8 @@ function draw(){
   const views = {hem:home,trad:tree,karta:places,kallor:sources};
   if (!local && typeof antavla === 'function' && root) views.grenar=antavla;
   if (!local && typeof forskning === 'function' && root) views.forskning=forskning;
-  if (!local && typeof jamforelse === 'function' && root) views.jamfor=jamforelse;
+  if (typeof kustForskning === 'function') views.forskning=kustForskning;
+  else if (!local && typeof jamforelse === 'function' && root) views.jamfor=jamforelse;
   const page = Object.hasOwn(views,route)?route:'hem';
   let id=''; try {id=decodeURIComponent(raw||'')} catch {}
   for(const a of document.querySelectorAll('nav a')){
