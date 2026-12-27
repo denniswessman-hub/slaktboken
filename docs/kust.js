@@ -26,16 +26,16 @@ function kustHem() {
     kort('IE1','Född 1914','Tanum')+'</div></section>'+
     '<div class="genvagar">'+antal.map(([vy,n,t])=>'<a href="#'+vy+'"><span>'+ikon(vy)+'</span><strong>'+n+'</strong>'+t+ikon('merPil')+'</a>').join('')+'</div>'+
     '<section class="rapport"><aside class="spar"><div class="over">Tanum · 1914</div>'+
-    '<h2>Vem var Edit Viola?</h2><p>Den 29 december 1914 fick '+link('IE2')+' och '+link('IE3')+
-    ' dottern '+link('IE1','Edit Viola')+'. Familjen bodde på Knäm Övre Östergård. I födelseutdraget står också föräldrarnas födelsedagar och dagen då de gifte sig. Alla tre datum stämmer med familjens antavla.</p>'+
-    '<p>Vigselutdraget visar vägen vidare till Matilda Elisabets hem i Tofva. Där finns hon i födelseboken 1884 som dotter till '+link('IE6')+' och '+link('IE7')+'.</p>'+
-    '<div class="belagg">Källor '+refs({kallor:['NTK1','NTK2','NTK4','NF2']})+'</div>'+
+    '<h2>Edits syskon i Knäm</h2><p>Den 29 december 1914 fick '+link('IE2')+' och '+link('IE3')+
+    ' dottern '+link('IE1','Edit Viola')+'. Paret hade tidigare fått en son 1911 och en dotter 1913. Alla tre födelseutdragen anger samma gård, Knäm Övre Östergård, samma födelsedagar för föräldrarna och samma vigseldag.</p>'+
+    '<p>Tanums födelseregister pekar på ytterligare två syskon, en syster född 1917 och en bror född 1920. För de yngre barnen återstår det att läsa födelsenotiserna.</p>'+
+    '<div class="belagg">Källor '+refs({kallor:['SYST1','SYST2','NTK1','NTK2','SYST3']})+'</div>'+
     '<a href="#grenar/IE1">Följ Edit Violas antavla →</a></aside>'+
     '<aside class="spar"><div class="over">Strömstad · 1915</div>'+
     '<h2>Vilka tog över varvet?</h2><p>När '+link('IL1','Nils-Erik')+' föddes i april 1915 var hans far '+
     link('IL2','Nils Gustaf Ljungqvist')+' järnsvarvare. Samma år startade den verkstad som senare blev Myrens mekaniska verkstad. År 1971 bar direktören fortfarande namnet Ljungqvist.</p>'+
-    '<p>På antavlan anges Nils-Erik som båtbyggmästare. Enligt familjen drev Erik varvet med tre bröder. Bohusläns museum skriver att tre bröder tog över efter fadern. Vilka som ägde varvet tillsammans återstår att visa.</p>'+
-    '<div class="belagg">Källor '+refs({kallor:['ILB1','IL24','IL71','ILM','ILF','NF2']})+'</div>'+
+    '<p>Bohusläns museum skriver att tre bröder tog över. I födelseregistret finns två bröder och en syster till Nils-Erik. Han kan alltså själv ha varit en av de tre bröderna. Vilka som ägde varvet är fortfarande oklart.</p>'+
+    '<div class="belagg">Källor '+refs({kallor:['ILB1','IL24','IL71','ILM','ILR','SYSF3']})+'</div>'+
     '<a href="#forskning">Se var de säkra leden slutar →</a></aside></section>';
 }
 
@@ -44,18 +44,18 @@ function kustForskning() {
     '<article class="resultat"><div class="row"><h2>'+link(id)+'</h2><a href="'+url('grenar',id)+'">Antavla ↗</a></div>'+
     '<p>'+beskrivning+'</p><div class="belagg">Källor '+refs({kallor:k})+'</div>'+
     '<details open><summary>Belagda föräldraband</summary>'+(band.some(b=>b.barn===id && b.status==='Belagd')?kedjor(id):'<p>Inga föräldraband är ännu belagda för '+link(id)+'.</p>')+
-    (egna.length?'<p>Separata kedjor efter ett osäkert led</p>'+egna.map(kedjor).join(''):'')+
+    (egna.length?'<p>Belagda led från de troliga föräldrarna</p>'+egna.map(kedjor).join(''):'')+
     '</details><p class="nasta"><strong>Nästa kontroll</strong>'+nasta+'</p></article>';
   return '<section class="rapport">'+lead('Forskningsläge · 27 december 2026','Hur långt når vi?',
     'Varje kedja följer belagda föräldraband och slutar vid den sista säkert identifierade personen. Ingen av grenarna når ännu 1650 utan luckor.')+
     '<div class="resultatlista">'+
-    gren('GN1','Antavlan och avskriften av födelseboken i Nössemark anger skomakaren '+link('GN2')+' och '+link('GN3')+' som Nils föräldrar. I folkräkningen 1870 står Karl Ludvigs far '+link('GN4')+' som gift son i hushållet hos '+link('GN8')+'. För '+link('GN9','Sara Andersdotters')+' far ger källorna olika efternamn.',
-      'Läs Nössemark C:9, sidan 51 nr 22, och jämför med hushållet i Stora Solhem i AIIa:3. Kontrollera Saras födelsenotis i C:2 på sidan 5.',['GNK3','GNK8','GNK10','NF1','NNK1','NF3','NNK6'],['GN2','GN3'])+
-    gren('GM1','Märta Gunvor och Nils Yngve delar grav i Dals-Ed. Enligt antavlan föddes Märta i Ånimskog och hade föräldrarna '+link('GM2')+' och '+link('GM3')+'. Sambandet med Märta är ännu osäkert. I Silleruds födelsebok står Georg Emanuel, där antavlans andra förnamn kan läsas som Samuel. Hanna Maria finns i Djupslund hos '+link('GM6')+' och '+link('GM7')+'.',
-      'Kontrollera Märtas födelse den 16 september 1925 i Ånimskog C:9 och sök efter Hannas bouppteckning i Tössbo häradsrätt 1943.',['GMG1','NF1','NRK1','NRK5','NRK7','NHK1','NHK2'],['GM2','GM3'])+
+    gren('GN1','Nils troliga föräldrar är skomakaren '+link('GN2')+' och '+link('GN3')+'. Alla fem syskonnamn som familjen uppgett återkommer hos paret. Två söner står som tvillingar i födelseregistret 1913. St. Solum i avskriften för 1922 är troligen samma ort som Stora Solhem i församlingsboken. Läget nära norska gränsen stämmer med familjens minne. För '+link('GN9','Sara Andersdotters')+' far ger källorna olika efternamn.',
+      'Läs Nössemark C:9, sidan 51 nr 22, och följ hushållet i AIIa:3 från sidan 319. Kontrollera Saras födelsenotis i C:2 på sidan 5.',['GNK3','GNK9','NF1','SYSF1','SYSN1','SYSN2','SYSN3','NF3','NNK6'],['GN2','GN3'])+
+    gren('GM1','Märtas troliga föräldrar är '+link('GM2')+' och '+link('GM3')+'. Gårdshistoriken för Nedre Kilane i Ånimskog nämner Märta, född 1925, och tre av de syskon familjen uppgett. Där kallas Hanna Maria för Ottosson. I historiken för Låbytorp står Johansson. En ny arrendator kom till Nedre Kilane i april, före Märtas födelse i september. När familjen flyttade till Åmål är oklart.',
+      'Sök födelsen den 16 september 1925 i Ånimskog C:9 och Åmåls stad C:15. Jämför med flyttlängderna och Hannas bouppteckning i Tössbo häradsrätt 1943.',['GMG1','NF1','SYSF2','SYSR1','SYSR2','NRK7','NHK1'],['GM2','GM3'])+
     gren('IL1','Antavlan och födelseutdraget i Strömstad anger samma födelsedag och föräldrar för Nils-Erik. På faderns sida går spåret till ett husarboställe i Ransberg. Via modern och mormodern når vi båtsmansfamiljen i Skee. I moderns födelsenotis är raden med '+link('IL6','Johan Carl')+' överstruken. Han är därför bara en trolig morfar.',
-      'Följ Nils-Erik från Tjädern i Strömstad AIIa:7 och AIIa:10. Sök en vigselnotis som kan bekräfta sambandet med Edit Viola.',['NF2','ILB1','ILG','ILV','IRK4','ILB3','ILH2','IA6'])+
+      'Följ Nils-Erik från Tjädern i Strömstad AIIa:7 och AIIa:10. Sök en vigselnotis som kan bekräfta sambandet med Edit Viola och en aktiebok för Myrens mekaniska verkstad.',['NF2','ILB1','ILG','ILV','IRK4','ILB3','ILH2','IA6','ILM','IL71'])+
     gren('IE1','Edit Viola föddes den 29 december 1914 i Tanum. Föräldrarna '+link('IE2')+' och '+link('IE3')+' gifte sig den 28 april 1911. Deras egna födelsenotiser leder vidare till fyra föräldrar i Övre Knäm Nordgård och Tofva.',
-      'Följ hushållen i Tanums husförhörslängder på sidan 482 omkring 1879 och sidan 860 omkring 1884. Sök Edit Violas flytt från Knäm i församlingsböckerna.',['NTK1','NTK2','NTK3','NTK4','NF2'])+
+      'Kontrollera de yngre syskonens födelser 1917 och 1920 i Tanum C:12. Följ hushållet i AIIa:5 och sök Edit Violas flytt från Knäm i B:6.',['NTK1','NTK2','NTK3','NTK4','NF2','SYST1','SYST2','SYST3'])+
     '</div></section>';
 }
