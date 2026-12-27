@@ -58,7 +58,14 @@ function kustHem() {
     kort('GM1','1925–2017','Gravsatt i Dals-Ed')+kort('IL1','Född 1915','Strömstad')+
     kort('IE1','Född 1914','Tanum')+'</div></section>'+
     '<div class="genvagar">'+antal.map(([vy,n,t])=>'<a href="#'+vy+'"><span>'+ikon(vy)+'</span><strong>'+n+'</strong>'+t+ikon('merPil')+'</a>').join('')+'</div>'+
-    '<section class="rapport"><aside class="spar"><div class="over">Tanum · 1914</div>'+
+    '<section class="rapport"><aside class="spar"><div class="over">Övre Knäm · 1897</div>'+
+    '<h2>Karl Oskars resa till Amerika</h2>'+
+    '<p>När '+link('IE2','Karl Oskar Mattsson')+' skrevs ut från Övre Knäm i april 1897 var han 17 år. I husförhörslängden står ”Amerika” på hans rad. Familjen berättar att han kom dit. När han gifte sig med '+link('IE3','Matilda Elisabet Johansson')+' i april 1911 bodde han åter i Knäm.</p>'+
+    '<p>Vilket fartyg tog han? Den 30 april 1897 gick ångfartyget <em>Ariosto</em> från Göteborg till Hull. En av passagerarna hette Oskar Emanuelson, var 17 år och kom från Tanum. Som resmål angavs Norway i Michigan.</p>'+
+    '<p>Efternamnet ger en ledtråd. Fyra år tidigare hade Karl Oskars bror '+link('IEP1','Hans Malkom')+' skrivits ut till Amerika som Emanuelson. Passageraren var troligen Karl Oskar, men listan saknar både födelsedatum och gårdsnamn.</p>'+
+    '<div class="belagg">Källor '+refs({kallor:['TKM1','TKM31','NTK2','TKM25','TKM26','TKM27']})+'</div>'+
+    '<a href="#trad/IE2">Se Karl Oskar och hans fyra syskon →</a></aside>'+
+    '<aside class="spar"><div class="over">Tanum · 1914</div>'+
     '<h2>Edits syskon i Knäm</h2><p>Den 29 december 1914 fick '+link('IE2')+' och '+link('IE3')+
     ' dottern '+link('IE1','Edit Viola')+'. Då fanns redan '+link('IES1','Hans Marenius')+' och '+link('IES2','Ruth Ingegärd')+' i familjen. Alla tre födelseutdragen anger samma gård, Knäm Övre Östergård, samma födelsedagar för föräldrarna och samma vigseldag.</p>'+
     '<p>I Tanums födelseregister finns också '+link('IES3','Elsa Linnea')+' född 1917 och '+link('IES4','Axel Herbert')+' född 1920. För de yngre barnen återstår det att läsa födelsenotiserna.</p>'+
@@ -90,7 +97,7 @@ function kustForskning() {
       'Sök Märtas födelse den 16 september 1925 i Ånimskog C:9 och Åmåls stad C:15. Följ hushållet på Låbytorp i Mo AIIa:3 och jämför med Hannas bouppteckning 1943.',['GMG1','NF1','SYSF2','SYSR1','SYSR2','NRK7','NHK1','SYSF5','SYSR4'],['GM2','GM3'])+
     gren('IL1','Antavlan och födelseutdraget i Strömstad anger samma födelsedag och föräldrar för Nils-Erik. På faderns sida går spåret till ett husarboställe i Ransberg. Via modern och mormodern når vi båtsmansfamiljen i Skee. I moderns födelsenotis är raden med '+link('IL6','Johan Carl')+' överstruken. Han är därför bara en trolig morfar.',
       'Följ Nils-Erik från Tjädern i Strömstad AIIa:7 och AIIa:10. Sök en vigselnotis som kan bekräfta sambandet med Edit Viola och en aktiebok för Myrens mekaniska verkstad.',['NF2','ILB1','ILG','ILV','IRK4','ILB3','ILH2','IA6','ILM','IL71'])+
-    gren('IE1','Edit Viola föddes den 29 december 1914 i Tanum. Föräldrarna '+link('IE2')+' och '+link('IE3')+' gifte sig den 28 april 1911. Deras egna födelsenotiser leder vidare till fyra föräldrar i Övre Knäm Nordgård och Tofva.',
-      'Kontrollera de yngre syskonens födelser 1917 och 1920 i Tanum C:12. Följ hushållet i AIIa:5 och sök Edit Violas flytt från Knäm i B:6.',['NTK1','NTK2','NTK3','NTK4','NF2','SYST1','SYST2','SYST3'])+
+    gren('IE1','Edits far '+link('IE2','Karl Oskar')+' växte upp i Övre Knäm hos '+link('IE4')+' och '+link('IE5')+'. Hennes mor '+link('IE3','Matilda Elisabet')+' var dotter till '+link('IE6')+' och '+link('IE7')+' i Tofva. Här slutar de belagda leden. I antavlan finns ytterligare åtta troliga anor. I folkräkningen 1870 står en son född 1841 med initialen E. hos M. Helgeson. Det stämmer med vad vi vet om Emanuel och hans trolige far '+link('IE8')+'.',
+      'Läs födelsenotiserna i Tanum C:5 för Emanuel 1841, David 1842, Carolina 1844 och Maja Stina 1848. Sök också Karl Oskars utflyttning i Tanum B:5, nr 14 år 1897, och hans återkomst före vigseln 1911.',['NTK1','NTK2','NTK3','NTK4','TKM1','TKM6','TKM11','TKM12','TKM13','TKM16'])+
     '</div></section>';
 }
