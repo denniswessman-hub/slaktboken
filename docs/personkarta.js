@@ -181,6 +181,18 @@ function namnlage(grupp,bredd,hojd,grupper,texter,langd){
   return bast;
 }
 
+function visaKartgrenar(gren,antal,enhet){
+  const legend=$('.grenlista');
+  legend.setAttribute('role','group');
+  legend.setAttribute('aria-label','Filtrera efter släktgren');
+  legend.innerHTML=[...kartgrenar.keys()].map(g=>{
+    const n=antal(g), text=g+' · '+n+' '+(n===1?enhet:enhet+'er');
+    return '<button type="button" data-gren="'+h(g)+'" aria-pressed="'+(gren===g)+
+      '" aria-label="'+h(text)+'" title="'+h(text)+'"><i class="grenfarg" aria-hidden="true"></i>'+
+      h(g)+' <b>'+n+'</b></button>';
+  }).join('');
+}
+
 function personkarta(karta,orter,mini,valj,pausa){
   const lager=karta.querySelector('.pricklager'), gren=$('.grenfilter select'), legend=$('.grenlista');
   const dialog=$('.kartdialog'), innehall=$('.kartinnehall');
@@ -246,8 +258,7 @@ function personkarta(karta,orter,mini,valj,pausa){
       knapp.setAttribute('aria-label',knapp.title);
     }
     const antal=skapaUrval('',sekel);
-    legend.innerHTML=[...kartgrenar.keys()].map(g=>'<button data-gren="'+g+'" aria-pressed="'+(gren.value===g)+
-      '" title="Filtrera på '+g+'">'+grenmarke(g)+g+' <b>'+antal.filter(r=>r.gren===g).length+'</b></button>').join('');
+    visaKartgrenar(gren.value,g=>antal.filter(r=>r.gren===g).length,'person');
     return [...perOrt.keys()];
   }
   function synlig(rad){return !!rad && !knappar.get(rad.id)?.hidden}
@@ -276,6 +287,7 @@ function personkarta(karta,orter,mini,valj,pausa){
   $('.kartfraga').onclick=()=>{
     const antal=(skapaUrval||kartpersoner(orter))('','').length;
     oppna('Så läser du kartan',
+      (typeof grenkarta==='function'?'<p>Välj en färgad gren för att följa den på kartan. Tryck igen för att visa alla. Siffran anger hur många orter eller personer grenen har under den valda tiden. Flera färger på en ort betyder att grenarna möts där.</p>':'')+
       '<p><b>Orter</b> visar alla ortskopplingar. Samma person kan finnas på flera orter.</p>'+
       '<p><b>Personer</b> visar en prick per person med ortsuppgift. '+antal+' av '+personer.length+
       ' har en sådan uppgift. De övriga finns i personregistret.</p>'+

@@ -42,6 +42,8 @@ function kustHem() {
 function kustForskning() {
   const gren = (id,beskrivning,nasta,k,egna=[]) =>
     '<article class="resultat"><div class="row"><h2>'+link(id)+'</h2><a href="'+url('grenar',id)+'">Antavla ↗</a></div>'+
+    '<a class="ortgren" data-gren="'+h(person(id).gren)+'" href="#karta/alla/alla/'+encodeURIComponent(person(id).gren)+'">'+
+    '<i class="grenfarg" aria-hidden="true"></i>Visa '+h(person(id).gren)+' på kartan</a>'+
     '<p>'+beskrivning+'</p><div class="belagg">Källor '+refs({kallor:k})+'</div>'+
     '<details open><summary>Belagda föräldraband</summary>'+(band.some(b=>b.barn===id && b.status==='Belagd')?kedjor(id):'<p>Inga föräldraband är ännu belagda för '+link(id)+'.</p>')+
     (egna.length?'<p>Belagda led från de troliga föräldrarna</p>'+egna.map(kedjor).join(''):'')+
@@ -51,8 +53,8 @@ function kustForskning() {
     '<div class="resultatlista">'+
     gren('GN1','Nils troliga föräldrar är skomakaren '+link('GN2')+' och '+link('GN3')+'. Alla fem syskonnamn som familjen uppgett återkommer hos paret. Två söner står som tvillingar i födelseregistret 1913. St. Solum i avskriften för 1922 är troligen samma ort som Stora Solhem i församlingsboken. Läget nära norska gränsen stämmer med familjens minne. För '+link('GN9','Sara Andersdotters')+' far ger källorna olika efternamn.',
       'Läs Nössemark C:9, sidan 51 nr 22, och följ hushållet i AIIa:3 från sidan 319. Kontrollera Saras födelsenotis i C:2 på sidan 5.',['GNK3','GNK9','NF1','SYSF1','SYSN1','SYSN2','SYSN3','NF3','NNK6'],['GN2','GN3'])+
-    gren('GM1','Märtas troliga föräldrar är '+link('GM2')+' och '+link('GM3')+'. Gårdshistoriken för Nedre Kilane i Ånimskog nämner Märta, född 1925, och tre av de syskon familjen uppgett. Där kallas Hanna Maria för Ottosson. I historiken för Låbytorp står Johansson. En ny arrendator kom till Nedre Kilane i april, före Märtas födelse i september. När familjen flyttade till Åmål är oklart.',
-      'Sök födelsen den 16 september 1925 i Ånimskog C:9 och Åmåls stad C:15. Jämför med flyttlängderna och Hannas bouppteckning i Tössbo häradsrätt 1943.',['GMG1','NF1','SYSF2','SYSR1','SYSR2','NRK7','NHK1'],['GM2','GM3'])+
+    gren('GM1','Märtas troliga föräldrar är '+link('GM2')+' och '+link('GM3')+'. Gårdshistoriken för Nedre Kilane i Ånimskog nämner Märta, född 1925, och tre av hennes uppgivna syskon. Familjen bekräftar att hon hade ytterligare en bror. Bildtexten till ett skolfoto från Låbyn nämner en elev från Låbytorp med samma namn. Det återstår att visa om eleven var Märtas bror. Hanna Maria kallas Ottosson i historiken för Nedre Kilane och Johansson i den för Låbytorp.',
+      'Sök Märtas födelse den 16 september 1925 i Ånimskog C:9 och Åmåls stad C:15. Följ hushållet på Låbytorp i Mo AIIa:3 och jämför med Hannas bouppteckning 1943.',['GMG1','NF1','SYSF2','SYSR1','SYSR2','NRK7','NHK1','SYSF5','SYSR4'],['GM2','GM3'])+
     gren('IL1','Antavlan och födelseutdraget i Strömstad anger samma födelsedag och föräldrar för Nils-Erik. På faderns sida går spåret till ett husarboställe i Ransberg. Via modern och mormodern når vi båtsmansfamiljen i Skee. I moderns födelsenotis är raden med '+link('IL6','Johan Carl')+' överstruken. Han är därför bara en trolig morfar.',
       'Följ Nils-Erik från Tjädern i Strömstad AIIa:7 och AIIa:10. Sök en vigselnotis som kan bekräfta sambandet med Edit Viola och en aktiebok för Myrens mekaniska verkstad.',['NF2','ILB1','ILG','ILV','IRK4','ILB3','ILH2','IA6','ILM','IL71'])+
     gren('IE1','Edit Viola föddes den 29 december 1914 i Tanum. Föräldrarna '+link('IE2')+' och '+link('IE3')+' gifte sig den 28 april 1911. Deras egna födelsenotiser leder vidare till fyra föräldrar i Övre Knäm Nordgård och Tofva.',

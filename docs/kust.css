@@ -17,3 +17,64 @@
 @media(max-width:900px){.utgangar{gap:10px}.utgang strong{font-size:23px}.utgang .over{font-size:10px;letter-spacing:1.2px}}
 @media(max-width:600px){.tillbaka span{display:none}.utgang{padding:16px 13px;gap:9px;border-radius:15px}.utgang strong{font-size:clamp(21px,5.75vw,28px)}.utgang span:not(.over){font-size:13px}.utgang .symbol{bottom:12px;right:6px}.kust .copy h1{font-size:clamp(34px,10.4vw,47px)}}
 @media(max-width:350px){.utgangar{grid-template-columns:1fr}.utgang strong{max-width:none}}
+
+/* Gemensam färgnyckel för kartan, ortlistan och personkorten. */
+.kust{
+  --Magnusson:#087353;--Reuter:#8241a0;--Ljungqvist:#1462ac;--Mattsson:#b3480e
+}
+[data-tema=morkt] .kust{
+  --Magnusson:#65dfad;--Reuter:#d7a2ff;--Ljungqvist:#82c3ff;--Mattsson:#ffac70
+}
+[data-gren="Magnusson"]{--gren:var(--Magnusson)}
+[data-gren="Reuter"]{--gren:var(--Reuter)}
+[data-gren="Ljungqvist"]{--gren:var(--Ljungqvist)}
+[data-gren="Mattsson"]{--gren:var(--Mattsson)}
+.kust .kartval{border:0;padding-bottom:5px}
+.kust .grenlista{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border:0;border-bottom:1px solid var(--rule);padding:4px 14px 12px}
+.kust .grenlista button{border:1px solid var(--rule);min-height:36px;font-weight:600;gap:6px;padding:4px 7px;line-height:1.3}
+.kust .grenlista button:hover{border-color:var(--gren);background:var(--paper)}
+.kust .grenlista button[aria-pressed=true]{color:var(--card);background:var(--gren);border-color:var(--gren)}
+.kust .grenlista button[aria-pressed=true] b{color:inherit}
+.kust .grenlista button[aria-pressed=true] i{background:none;border:solid currentColor;border-width:0 2px 2px 0;border-radius:0;width:6px;height:11px;transform:translateY(-1px) rotate(45deg);margin-right:3px}
+.kust .grenlista b{font-variant-numeric:tabular-nums}
+.kust .ortpunkt{background:var(--markering);width:12px;height:12px}
+.kust .ortnamn{color:var(--ink);font-weight:600;padding-inline:10px;overflow:visible}
+.kust .ortnamn:after{content:'';position:absolute;inset:5px auto 5px 0;width:4px;border-radius:5px;background:var(--markering)}
+.kust .ortnamn.vanster:after{left:auto;right:0}
+.kust .ortnamn:is(.aktiv,.utpekad,:focus-visible,:hover,[aria-pressed=true]){background:var(--gren);color:var(--card);z-index:2}
+.kust .ortnamn:is(.aktiv,.utpekad,:focus-visible,:hover,[aria-pressed=true]):after{box-shadow:0 0 0 1px var(--card)}
+.kust .linjer line{stroke:var(--gren);stroke-width:1.25;opacity:.75}
+.kust .linjer line.aktiv{stroke-width:2.5;opacity:1}
+.kust .ortpunkt:is(.aktiv,.utpekad){outline:2px solid var(--gren);outline-offset:3px;box-shadow:0 0 0 3px var(--card);z-index:2}
+.kust .region .nedtonad{opacity:.18}
+.kust .region .linjer .nedtonad{opacity:.1}
+.kust .ortpunkt[data-grenar*=" "]{width:15px;height:15px}
+.kust .grenfilter select{background:var(--card)}
+.kust .grenfilter:hover select{background:var(--pale)}
+.kust .ortrad{display:flex;align-items:center;gap:12px;padding:12px 8px;text-decoration:none;border-top:1px solid var(--rule);line-height:1.35}
+.kust .ortrad:is(:hover,[aria-current]){background:var(--pale);color:var(--ink)}
+.kust .ortrad .symbol{width:16px}
+.kust .ortantal{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
+.kust .ortgrenar{display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:3px}
+.kust .ortgren{display:inline-flex;align-items:center;gap:6px;color:var(--gren);font-size:13px;font-weight:600}
+.kust .ortgren i{width:8px;height:8px}
+.kust #ortposter .ortgren{margin-right:12px}
+.kust #ortposter:not(:empty)+#ortkatalog{margin-top:24px}
+.kust #ortlista{margin:0 0 12px}
+.kust .kartperson .grenfarg{width:11px;height:11px}
+.kust .personprick:hover{color:var(--gren)}
+.kust .atlas .kartdialog{max-width:min(94vw,560px)}
+@container(max-width:510px){
+  .kust .grenlista{grid-template-columns:1fr 1fr;padding:4px 10px 10px;gap:5px 8px}
+  .kust .grenlista button{justify-content:flex-start;padding-inline:13px;font-size:13px}
+  .kust .grenlista b{display:block;margin-left:auto}
+  .kust .grenlista .grenfarg{width:10px;height:10px}
+  .kust .grenfilter select{max-width:118px}
+}
+@container(max-width:380px){
+  .kust .ortnamn{padding-inline:7px;font-size:12px}
+  .kust .ortpunkt{width:9px;height:9px}
+  .kust .ortpunkt[data-grenar*=" "]{width:12px;height:12px}
+  .kust .kartlagen .symbol{display:none}
+  .kust .grenlista button{padding-inline:10px}
+}

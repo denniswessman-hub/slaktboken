@@ -52,8 +52,11 @@ function bindKarta(selected,mini,sekel) {
   const alla = kartorter().sort((a,b)=>b.lat-a.lat);
   let orter, vald = find(platser,selected), timer;
   if(sekel && [...filter.options].some(o=>o.value===sekel)) filter.value=sekel;
-  const poster = p => fakta.filter(f=>f.plats===p.id && (!filter.value || arhundrade(f)===filter.value));
-  const lankTill = p => url('karta',p.id)+(filter.value?'/'+filter.value:'');
+  const grenar = typeof grenkarta==='function' ? grenkarta(karta) : null;
+  const tidsposter = p => fakta.filter(f=>f.plats===p.id && (!filter.value || arhundrade(f)===filter.value));
+  const poster = p => grenar ? grenar.filtrera(tidsposter(p)) : tidsposter(p);
+  const lankTill = p => grenar ? grenar.adress(p,filter.value) :
+    (p?url('karta',p.id):'#karta'+(filter.value?'/alla':''))+(filter.value?'/'+filter.value:'');
   function visaHelaKartan(){
     const grans = karta.getBoundingClientRect();
     const botten = matchMedia('(max-width:800px)').matches ? $('nav').getBoundingClientRect().top : innerHeight;
@@ -81,14 +84,19 @@ function bindKarta(selected,mini,sekel) {
     if(!mini) {
       $('#ortposter').innerHTML=ortposter(vald,vald?poster(vald):[],filter.value);
       // Länken går att dela och ladda om utan att varje tursteg fyller historiken.
-      const vy=vald?lankTill(vald):'#karta'+(filter.value?'/alla/'+filter.value:'');
-      if(vy!==location.hash) history.replaceState(null,'',vy);
+      grenar?.visaLista(orter,vald,poster,lankTill);
+      const adress=lankTill(vald);
+      if(adress!==location.hash) history.replaceState(null,'',adress);
     }
     $('.turknappar').hidden = !vald;
     $('.ortinfo').setAttribute('aria-live',timer?'off':'polite');
+    if(grenar && !orter.length){
+      $('.ortinfo').innerHTML='<span>Inga orter med dessa filter</span><button data-rensa-filter>Rensa filter</button>';
+      return;
+    }
     if(!vald){
       $('.ortinfo').innerHTML = '<span>'+ikon('karta')+'<span class="antalorter">'+vy.antal()+'</span></span>'+
-        (mini?'<a href="#karta">'+ikon('expandera')+'Öppna karta</a>':'<a href="#karta" data-lista>Alla orter '+ikon('pil')+'</a>');
+        (mini?'<a href="#karta">'+ikon('expandera')+'Öppna karta</a>':'<a href="'+lankTill()+'" data-lista>'+(grenar?'Visa lista':'Alla orter')+' '+ikon('pil')+'</a>');
       return;
     }
     const ids = [...new Set(poster(vald).map(f=>f.person))];
@@ -123,9 +131,10 @@ function bindKarta(selected,mini,sekel) {
       orter=prickar.urval(filter.value);
       vald=prickar.val?.ort;
     }else{
+      grenar?.uppdatera(alla,tidsposter);
       orter = alla.filter(p=>poster(p).length);
-      if(vald && filter.value && !poster(vald).length) vald = null;
-      if(filter.value && orter.length===1) vald=orter[0];
+      if(vald && (filter.value || grenar) && !poster(vald).length) vald = null;
+      if((filter.value || grenar) && orter.length===1) vald=orter[0];
     }
     spela.hidden = (prickar.aktiv?prickar.rader:orter).length < 2;
     $('[data-steg="-1"]').hidden = $('[data-steg="1"]').hidden = spela.hidden;
@@ -154,7 +163,7 @@ function bindKarta(selected,mini,sekel) {
     });
   }
   const prickar=personkarta(karta,alla,mini,valjPerson,pausa);
-  const vy=kartvy(bild,alla,()=>vald,()=>{if(timer) pausa()},prickar);
+  const vy=kartvy(bild,alla,()=>vald,()=>{if(timer) pausa()},prickar,grenar?.utsnitt);
   function bytLage(personer){
     prickar.byt(personer);
     if(mini && !personer && location.hash.startsWith('#hem/personer')) history.replaceState(null,'','#hem');
@@ -202,11 +211,18 @@ function bindKarta(selected,mini,sekel) {
     else {
       vald=null;
       if(prickar.aktiv) prickar.val=null;
-      if(spela.hidden && !prickar.aktiv){filter.value='';valjTid();filter.focus()}
+      if(!grenar && spela.hidden && !prickar.aktiv){filter.value='';valjTid();filter.focus()}
       else {visa();(spela.hidden?filter:spela).focus({preventScroll:true})}
     }
   };
   $('.ortinfo').onclick=e=>{
+    if(grenar && !prickar.aktiv && e.target.closest('[data-rensa-filter]')){
+      filter.value='';
+      $('.grenfilter select').value='';
+      valjTid();
+      $('.grenfilter select').focus({preventScroll:true});
+      return;
+    }
     const lank=e.target.closest('a');
     if(!lank || mini || e.ctrlKey || e.metaKey || e.shiftKey) return;
     pausa();
@@ -232,8 +248,8 @@ const inom=(tal,min,max)=>Math.min(max,Math.max(min,tal));
 
 // Vyn håller centrum i originalkartans koordinater. Bakgrunden, punkterna
 // och ledlinjerna räknas om med samma skala. Texten behåller sin lässtorlek.
-function kartvy(bild,alla,vald,pausa,prickar){
-  const bas = {x:(12.31-3)*845.05/30,y:(72-58.78)*60,zoom:1};
+function kartvy(bild,alla,vald,pausa,prickar,utsnitt){
+  const bas = {x:((utsnitt?.lon??12.31)-3)*845.05/30,y:(72-(utsnitt?.lat??58.78))*60,zoom:1};
   const maxZoom=12, kant=10;
   const mitt = {...bas};
   const bakgrund=bild.querySelector('.kuliss'), hitta=bild.querySelector('.hitta');
@@ -247,7 +263,8 @@ function kartvy(bild,alla,vald,pausa,prickar){
   let urval=[], bredd, hojd, grund, ram, antalText='';
   const skala=()=>grund*mitt.zoom;
   const oversikt=()=>mitt.zoom===1 && mitt.x===bas.x && mitt.y===bas.y;
-  const grundskala=()=>prickar.aktiv?Math.min(hojd/205,bredd/155):Math.min(hojd/265,bredd/230);
+  const grundskala=()=>utsnitt?utsnitt.skala(bredd,hojd,prickar.aktiv):
+    prickar.aktiv?Math.min(hojd/205,bredd/155):Math.min(hojd/265,bredd/230);
 
   function storlek(){
     bredd=bild.clientWidth;
@@ -276,10 +293,12 @@ function kartvy(bild,alla,vald,pausa,prickar){
     bakgrund.style.backgroundPosition=startX+'px '+(startY-bakgrund.offsetTop)+'px';
     bakgrund.style.backgroundSize=845.05*s+'px '+1080*s+'px';
     if(prickar.aktiv) prickar.rita(synliga,bredd,hojd,mitt.zoom);
-    const placeringar=hemma||prickar.aktiv?null:placeraNamn(synliga,bredd,hojd);
+    // När färre orter visas kan namnen flytta närmare sina punkter.
+    const fastaNamn=hemma && (!utsnitt || urval.length===alla.length);
+    const placeringar=fastaNamn||prickar.aktiv?null:placeraNamn(synliga,bredd,hojd);
     for(const rad of prickar.aktiv?[]:synliga){
       const {px,py,punkt,text,linje,vanster,topp}=rad;
-      const {x,y,platsVanster}=hemma?{x:(vanster ? .31 : .69)*bredd,y:topp*hojd,platsVanster:vanster}:placeringar.get(rad);
+      const {x,y,platsVanster}=fastaNamn?{x:(vanster ? .31 : .69)*bredd,y:topp*hojd,platsVanster:vanster}:placeringar.get(rad);
       punkt.style.left=px+'px';
       punkt.style.top=py+'px';
       text.style.top=y+'px';
@@ -370,8 +389,8 @@ function kartvy(bild,alla,vald,pausa,prickar){
   return {
     urval(orter,p){
       // Personvyn visar ett tätare utsnitt av västra Sverige.
-      const y=(72-(prickar.aktiv?58.20:58.78))*60;
-      if(bas.y!==y){
+      const y=(72-(utsnitt?.lat??(prickar.aktiv?58.20:58.78)))*60;
+      if(bas.y!==y || grund!==grundskala()){
         bas.y=y;
         Object.assign(mitt,bas);
         grund=grundskala();
