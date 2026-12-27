@@ -10,6 +10,39 @@ kartnamn.splice(0, kartnamn.length,
   ['GNN','IRHOG','Ärtemark','ILST','ILSK','IANAV','NTTA'],
   ['Sillerud','NRMO','GNDALS','NRAN','IREK','ILRA','IRKY']);
 
+// Räkna ett syskon en gång även när båda föräldrarna är gemensamma.
+// En uttrycklig syskonuppgift kan också finnas utan kända föräldrar.
+function kustSyskon(me,parents) {
+  const rader = new Map();
+  const laggTill = (id,status,halv=false)=>{
+    if(id===me.id || rader.has(id) || !person(id)) return;
+    const fodd = facts(id).find(f=>f.typ==='Född')?.datum || '';
+    rader.set(id,{id,fodd,status,halv});
+  };
+  for(const b of band){
+    if(b.barn===me.id || rader.has(b.barn) || !parents.some(p=>p.foralder===b.foralder)) continue;
+    const andra = band.filter(p=>p.barn===b.barn);
+    const delade = andra.filter(a=>parents.some(p=>p.foralder===a.foralder));
+    const halv = delade.length===1 && andra.length===2 && parents.length===2;
+    const styrka = [...parents,...andra].map(p=>p.status);
+    const status = ['Motstridig','Osäker','Trolig'].find(s=>styrka.includes(s)) || 'Belagd';
+    laggTill(b.barn,status,halv);
+  }
+  for(const f of fakta){
+    if(!f.syskon) continue;
+    if(f.person===me.id) f.syskon.forEach(id=>laggTill(id,f.status));
+    else if(f.syskon.includes(me.id)) laggTill(f.person,f.status);
+  }
+  if(!rader.size) return '';
+  const lista = [...rader.values()].sort((a,b)=>(a.fodd||'9999').localeCompare(b.fodd||'9999'));
+  const etikett = {Belagd:'Belagt',Trolig:'Troligt',Osäker:'Osäkert',Motstridig:'Motstridigt'};
+  return '<section class="syskon" data-gren="'+h(me.gren)+'"><h2>Syskon <small>('+lista.length+')</small></h2>'+
+    '<p class="small">Bedömningen gäller syskonskapet. Öppna ett namn för att se källorna.</p>'+
+    lista.map(r=>'<a href="'+url('trad',r.id)+'"><span class="syskonar">'+h(r.fodd.slice(0,4)||'–')+'</span>'+
+      '<span>'+h(person(r.id).namn)+(r.halv?'<small>Halvsyskon</small>':'')+'</span>'+
+      '<span class="syskonstatus">'+h(etikett[r.status])+'</span>'+ikon('merPil')+'</a>').join('')+'</section>';
+}
+
 function kustHem() {
   const kort = (id,tid,ort) =>
     '<a class="utgang" href="'+url('trad',id)+'"><span class="over">'+h(ort)+'</span>'+
@@ -27,14 +60,14 @@ function kustHem() {
     '<div class="genvagar">'+antal.map(([vy,n,t])=>'<a href="#'+vy+'"><span>'+ikon(vy)+'</span><strong>'+n+'</strong>'+t+ikon('merPil')+'</a>').join('')+'</div>'+
     '<section class="rapport"><aside class="spar"><div class="over">Tanum · 1914</div>'+
     '<h2>Edits syskon i Knäm</h2><p>Den 29 december 1914 fick '+link('IE2')+' och '+link('IE3')+
-    ' dottern '+link('IE1','Edit Viola')+'. Paret hade tidigare fått en son 1911 och en dotter 1913. Alla tre födelseutdragen anger samma gård, Knäm Övre Östergård, samma födelsedagar för föräldrarna och samma vigseldag.</p>'+
-    '<p>Tanums födelseregister pekar på ytterligare två syskon, en syster född 1917 och en bror född 1920. För de yngre barnen återstår det att läsa födelsenotiserna.</p>'+
+    ' dottern '+link('IE1','Edit Viola')+'. Då fanns redan '+link('IES1','Hans Marenius')+' och '+link('IES2','Ruth Ingegärd')+' i familjen. Alla tre födelseutdragen anger samma gård, Knäm Övre Östergård, samma födelsedagar för föräldrarna och samma vigseldag.</p>'+
+    '<p>I Tanums födelseregister finns också '+link('IES3','Elsa Linnea')+' född 1917 och '+link('IES4','Axel Herbert')+' född 1920. För de yngre barnen återstår det att läsa födelsenotiserna.</p>'+
     '<div class="belagg">Källor '+refs({kallor:['SYST1','SYST2','NTK1','NTK2','SYST3']})+'</div>'+
     '<a href="#grenar/IE1">Följ Edit Violas antavla →</a></aside>'+
     '<aside class="spar"><div class="over">Strömstad · 1915</div>'+
     '<h2>Vilka tog över varvet?</h2><p>När '+link('IL1','Nils-Erik')+' föddes i april 1915 var hans far '+
-    link('IL2','Nils Gustaf Ljungqvist')+' järnsvarvare. Samma år startade den verkstad som senare blev Myrens mekaniska verkstad. År 1971 bar direktören fortfarande namnet Ljungqvist.</p>'+
-    '<p>Bohusläns museum skriver att tre bröder tog över. I födelseregistret finns två bröder och en syster till Nils-Erik. Han kan alltså själv ha varit en av de tre bröderna. Vilka som ägde varvet är fortfarande oklart.</p>'+
+    link('IL2','Nils Gustaf Ljungqvist')+' järnsvarvare. Samma år startade Myrens mekaniska verkstad. År 1971 står Allan Ljungqvist som vd i handelskalendern.</p>'+
+    '<p>Bohusläns museum skriver att tre bröder tog över. Födelseregistret pekar på bröderna '+link('ILS1','Allan')+', Nils-Erik och '+link('ILS2','Arne')+' samt systern '+link('ILS3','Maja-Brita')+'. Vilka som ägde varvet är fortfarande oklart.</p>'+
     '<div class="belagg">Källor '+refs({kallor:['ILB1','IL24','IL71','ILM','ILR','SYSF3']})+'</div>'+
     '<a href="#forskning">Se var de säkra leden slutar →</a></aside></section>';
 }
@@ -53,7 +86,7 @@ function kustForskning() {
     '<div class="resultatlista">'+
     gren('GN1','Nils troliga föräldrar är skomakaren '+link('GN2')+' och '+link('GN3')+'. Alla fem syskonnamn som familjen uppgett återkommer hos paret. Två söner står som tvillingar i födelseregistret 1913. St. Solum i avskriften för 1922 är troligen samma ort som Stora Solhem i församlingsboken. Läget nära norska gränsen stämmer med familjens minne. För '+link('GN9','Sara Andersdotters')+' far ger källorna olika efternamn.',
       'Läs Nössemark C:9, sidan 51 nr 22, och följ hushållet i AIIa:3 från sidan 319. Kontrollera Saras födelsenotis i C:2 på sidan 5.',['GNK3','GNK9','NF1','SYSF1','SYSN1','SYSN2','SYSN3','NF3','NNK6'],['GN2','GN3'])+
-    gren('GM1','Märtas troliga föräldrar är '+link('GM2')+' och '+link('GM3')+'. Gårdshistoriken för Nedre Kilane i Ånimskog nämner Märta, född 1925, och tre av hennes uppgivna syskon. Familjen bekräftar att hon hade ytterligare en bror. Bildtexten till ett skolfoto från Låbyn nämner en elev från Låbytorp med samma namn. Det återstår att visa om eleven var Märtas bror. Hanna Maria kallas Ottosson i historiken för Nedre Kilane och Johansson i den för Låbytorp.',
+    gren('GM1','Märtas troliga föräldrar är '+link('GM2')+' och '+link('GM3')+'. Gårdshistoriken för Nedre Kilane i Ånimskog nämner Märta, född 1925, tillsammans med '+link('GMS1','Greta')+', '+link('GMS2','Bertil')+' och '+link('GMS3','Irma')+'. Familjen bekräftar att även '+link('GMS4','Lars Reuter')+' var Märtas bror. Det återstår att visa om han var eleven från Låbytorp på skolfotot från Låbyn. Hanna Maria kallas Ottosson i historiken för Nedre Kilane och Johansson i den för Låbytorp.',
       'Sök Märtas födelse den 16 september 1925 i Ånimskog C:9 och Åmåls stad C:15. Följ hushållet på Låbytorp i Mo AIIa:3 och jämför med Hannas bouppteckning 1943.',['GMG1','NF1','SYSF2','SYSR1','SYSR2','NRK7','NHK1','SYSF5','SYSR4'],['GM2','GM3'])+
     gren('IL1','Antavlan och födelseutdraget i Strömstad anger samma födelsedag och föräldrar för Nils-Erik. På faderns sida går spåret till ett husarboställe i Ransberg. Via modern och mormodern når vi båtsmansfamiljen i Skee. I moderns födelsenotis är raden med '+link('IL6','Johan Carl')+' överstruken. Han är därför bara en trolig morfar.',
       'Följ Nils-Erik från Tjädern i Strömstad AIIa:7 och AIIa:10. Sök en vigselnotis som kan bekräfta sambandet med Edit Viola och en aktiebok för Myrens mekaniska verkstad.',['NF2','ILB1','ILG','ILV','IRK4','ILB3','ILH2','IA6','ILM','IL71'])+

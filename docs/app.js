@@ -115,7 +115,8 @@ function soktext(text) {
       const traff = (vy,[id,text]) =>
         '<a href="'+url(vy,id)+'">'+ikon(vy)+'<span>'+h(text)+'</span>'+ikon('merPil')+'</a>';
       function grupp(rubrik,vy,rader) {
-        const match = rader.filter(([,text])=>soktext(text).includes(term));
+        const match = rader.filter(([,text,namn=[]])=>soktext(text).includes(term) ||
+          namn.some(variant=>soktext(variant).includes(term)));
         if(!match.length) return;
         vagar.push('<div class="over">'+rubrik+' · '+match.length+'</div>'+match.map(rad=>traff(vy,rad)).join(''));
       }
@@ -126,7 +127,7 @@ function soktext(text) {
           yrken.map(rad=>traff('trad',rad)).join('')+'</details>');
         grupp('Börja i en gren','grenar',start.slice(0,4).map(id=>[id,person(id).namn]));
       } else {
-        grupp('Personer','trad',personer.map(p=>[p.id,[p.namn,facts(p.id).find(f=>f.typ==='Född')?.datum,p.gren,p.id,occupationLabel(p.id)].filter(Boolean).join(' · ')]));
+        grupp('Personer','trad',personer.map(p=>[p.id,[p.namn,facts(p.id).find(f=>f.typ==='Född')?.datum,p.gren,p.id,occupationLabel(p.id)].filter(Boolean).join(' · '),p.soknamn]));
         grupp('Platser','karta',platser.map(p=>[p.id,p.namn]));
         grupp('Källor','kallor',kallor.map(k=>[k.id,k.id+' · '+k.titel]));
       }

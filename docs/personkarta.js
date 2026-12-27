@@ -48,9 +48,16 @@ function kartrelationer(){
     if(!syskon) continue;
     const gren=p.gren||relationer.get(syskon.barn)?.gren;
     const delade=egna.filter(e=>band.some(b=>b.barn===syskon.barn && b.foralder===e.foralder));
-    relationer.set(p.id,{gren,relation:'Syskon till '+person(syskon.barn).namn,
+    const halva=delade.length===1 && egna.length===2 && band.filter(b=>b.barn===syskon.barn).length===2;
+    relationer.set(p.id,{gren,relation:(halva?'Halvsyskon till ':'Syskon till ')+person(syskon.barn).namn,
       preliminar:delade.length<2 || delade.some(e=>e.status!=='Belagd' ||
         band.some(b=>b.barn===syskon.barn && b.foralder===e.foralder && b.status!=='Belagd'))});
+  }
+  // En förälder till ett halvsyskon behöver inte tillhöra antavlan.
+  for(const b of band){
+    if(relationer.has(b.foralder) || !relationer.has(b.barn)) continue;
+    relationer.set(b.foralder,{gren:person(b.foralder).gren||relationer.get(b.barn).gren,
+      relation:(b.roll||'Förälder')+' till '+person(b.barn).namn,preliminar:b.status!=='Belagd'});
   }
   return relationer;
 }

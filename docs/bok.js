@@ -96,7 +96,8 @@ function tree(id){
   const vidare = !local && parents.length ? '<a class="nygren" href="'+url('grenar',me.id)+'">Visa antavlan härifrån →</a>' : '';
   const varning = !local && typeof forskningsnotis === 'function' ? forskningsnotis(me.id) : '';
   const life=notes?'<h2>Levnadsuppgifter</h2>'+notes:work?'':'<p>Inga daterade händelser har kunnat knytas till personen.</p>';
-  return title+varning+picker+vidare+'<div class="split">'+branch+'<div>'+work+life+
+  const syskon = typeof kustSyskon==='function' ? kustSyskon(me,parents) : '';
+  return title+varning+picker+vidare+'<div class="split">'+(syskon?'<div>'+branch+syskon+'</div>':branch)+'<div>'+work+life+
     (ties?'<h2>Släktband</h2>'+ties:'')+'</div></div>';
 }
 function ortposter(ort,rader,sekel){
