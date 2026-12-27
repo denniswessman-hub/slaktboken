@@ -6,7 +6,10 @@ const kartnamn = [
   ['Karlanda','Torrskog','Ärtemark','Billingsfors','Steneby','Skallsjö','Morup','Vinberg'],
   ['Malung','Sillerud','Vårvik','AmalStad','Laxarby','Bäcke','Hemsjö','Ljungby','Alfshög']
 ];
-const kortnamn = p => ({AmalStad:'Åmål',Billingsfors:'Billingsfors'})[p.id] || p.namn;
+const kortnamn = p => ({
+  AmalStad:'Åmål', Billingsfors:'Billingsfors', GNDALS:'Dals-Ed',
+  IREK:'Ekby', IRKY:'Kyrkefalla', IANAV:'Naverstad'
+})[p.id] || p.namn;
 const kartorter = () => platser.filter(p=>kartnamn.some(rad=>rad.includes(p.id)));
 const arhundrade = f => f.datum?.match(/^\d{2}(?=\d{2})/)?.[0];
 
