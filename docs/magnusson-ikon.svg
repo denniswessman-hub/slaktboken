@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
+  <title>Släktboken – Magnusson</title>
+  <defs>
+    <linearGradient id="hav" x1="0" x2=".55" y1="0" y2="1">
+      <stop stop-color="#237d9c"/><stop offset="1" stop-color="#0b3055"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#hav)"/>
+  <g id="bat">
+    <path d="M56 18Q71 11 84 21L75 24L81 31Q68 25 56 31Z" fill="#ffc76c"/>
+    <path d="M56 35V79H23Q43 60 56 35Z" fill="#addfe8"/>
+    <path d="M62 34Q88 41 102 74Q82 71 62 79Q72 55 62 34Z" fill="#fff5d5"/>
+    <path d="M17 84Q39 81 62 85Q84 78 111 79L97 95Q80 91 63 99Q46 92 31 96Z" fill="#fff5d5"/>
+    <path d="M29 103Q45 98 63 106Q81 97 99 102" fill="none" stroke="#ffc76c" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

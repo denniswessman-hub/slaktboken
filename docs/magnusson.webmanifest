@@ -1,0 +1,17 @@
+{
+  "name": "Släktboken – Magnusson",
+  "short_name": "Magnusson",
+  "lang": "sv",
+  "description": "Följ Magnusson, Reuter, Ljungqvist och Mattsson i Släktboken.",
+  "id": "/slaktboken/magnusson-ljungqvist.html",
+  "start_url": "./magnusson-ljungqvist.html",
+  "scope": "./magnusson-ljungqvist.html",
+  "display": "standalone",
+  "background_color": "#f7f7f1",
+  "theme_color": "#123c60",
+  "icons": [
+    { "src": "magnusson-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "magnusson-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "magnusson-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
