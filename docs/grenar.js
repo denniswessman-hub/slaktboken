@@ -74,7 +74,7 @@ function forskning() {
       '<details><summary>Följ belagda led från '+(borjan[0]===id?h(p.namn):'nästa generation')+'</summary>'+
       borjan.map(kedjor).join('')+'</details><p class="nasta"><strong>Nästa kontroll</strong> '+fraga+'</p></article>';
   };
-  return '<section class="rapport">'+lead('Forskningsläge · 26 december 2026','På väg mot 1650',
+  return '<section class="rapport">'+lead('Forskningsläge · 28 december 2026','På väg mot 1650',
     'Hur långt går det att följa en gren utan luckor? Öppna kedjorna nedan för att se var varje följd av belagda föräldraband slutar. Ingen av de fyra grenarna har ännu en obruten kedja till 1650.')+
     jamforelselankar()+
     '<aside class="spar"><div class="over">Perstorp · Blekemåsa</div>'+
@@ -83,6 +83,12 @@ function forskning() {
     '<p>Enligt födelseregistret fick paret ytterligare en son, Andreas, den 28 december 1818. Originalnotisen återstår att läsa. Det är också oklart vem anteckningen ”Anders” på familjens antavla syftar på.</p>'+
     '<p>Paret hade en äldre son Nils. Om en bouppteckning efter Hanna finns bevarad kan den visa var han bodde 1864 och hjälpa oss avgöra om han var '+link('A16','Nils Wessman i Halland')+'.</p>'+
     not('JH15','JH16','JH18','JH17','F5','WM15','JH3','WM4')+'</aside>'+
+    '<aside class="spar"><div class="over">Halland · Springfield, Massachusetts</div>'+
+    '<h2>Adressen som ledde till Vilma</h2>'+
+    '<p>När '+link('A4','Gustaf Harry Wessman')+' kom till New York den 7 december 1911 var han 17 år. Han hade rest med Bayardo från Göteborg till Hull och sedan med Olympic från Southampton. I passagerarlistan uppgav han att han skulle till sin syster på 383 Union Street i Springfield.</p>'+
+    '<p>På den adressen bodde Velma M. Wessman enligt folkräkningen 1910. Namnet, åldern och invandringsåret pekar på Gustafs storasyster '+link('S1','Vilma Malvina')+'. Hon hade lämnat Vinberg 1895, också hon som 17-åring.</p>'+
+    '<p>Den 12 augusti 1914 skrevs Gustaf in i Köinge i Halland från Amerika. Vi vet ännu inte vad han gjorde i USA, varför han reste eller när han reste hem.</p>'+
+    not('GH3','GH4','GH5','GH12','GH9','GH10','GH11','GH6')+'</aside>'+
     '<aside class="spar"><div class="over">Alfshög · Kärreberg</div>'+
     '<h2>Från Amerika till Kärreberg</h2>'+
     '<p>Den 27 december 1902 skrev församlingen in '+link('S2','Jenny Olivia Vessman')+' från ”Amerika”. Samma dag dog hon, 19 år gammal. Inskrivningsdagen säger inte när hon reste. Födelseboken och längderna visar att hon var syster till '+link('A4')+'.</p>'+
