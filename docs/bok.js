@@ -58,7 +58,9 @@ function home(){
       'Den 2 november 1896 <a href="#kallor/K9">flyttade änkan och barnen</a> till Nääs fabrik. '+
       '<a href="#kallor/K10">Dödboken</a> visar att '+link('A24','Johan August Eriksson')+' dog redan 1892.']
   ];
-  return inledning+upptack+bokbyte+jamforelselankar()+'<section class="lasning"><div class="row"><h2>Tre ledtrådar i kyrkböckerna</h2>'+
+  const bygd = window.slakt.holjerud ? '<a class="bygd-ingang" href="#holjerud">'+ikon('holjerud')+
+    '<span><b>Familjer i Höljerud</b> · Följ fem familjer i Stenebys kyrkböcker</span>'+ikon('pil')+'</a>' : '';
+  return inledning+upptack+bygd+bokbyte+jamforelselankar()+'<section class="lasning"><div class="row"><h2>Tre ledtrådar i kyrkböckerna</h2>'+
     '<a href="#forskning">Hur nära 1650 kommer vi? '+ikon('pil')+'</a></div>'+
     berattelser.map(([ort,titel,text])=>'<details><summary><span class="over">'+ort+'</span>'+
       '<span>'+titel+'</span>'+ikon('ner')+'</summary><p>'+text+'</p></details>').join('')+'</section>';
@@ -96,7 +98,9 @@ function tree(id){
     link(b.foralder)+' till '+link(b.barn)+'<p>'+h(b.text)+'</p>'+flag(b)+refs(b)+'</div>').join('');
   const vidare = !local && parents.length ? '<a class="nygren" href="'+url('grenar',me.id)+'">Visa antavlan härifrån →</a>' : '';
   const varning = !local && typeof forskningsnotis === 'function' ? forskningsnotis(me.id) : '';
-  const life=notes?'<h2>Levnadsuppgifter</h2>'+notes:work?'':'<p>Inga daterade händelser har kunnat knytas till personen.</p>';
+  const bygd = me.id==='A7' && window.slakt.holjerud ? '<a class="bygd-ingang" href="#holjerud/g-albertina">'+
+    ikon('kallor')+'<span>Följ dopvittnet Albertina mellan Höljerud och Högen</span>'+ikon('pil')+'</a>' : '';
+  const life=notes?'<h2>Levnadsuppgifter</h2>'+bygd+notes:work?'':'<p>Inga daterade händelser har kunnat knytas till personen.</p>';
   const syskon = typeof kustSyskon==='function' ? kustSyskon(me,parents) : '';
   return title+varning+picker+vidare+'<div class="split">'+(syskon?'<div>'+branch+syskon+'</div>':branch)+'<div>'+work+life+
     (ties?'<h2>Släktband</h2>'+ties:'')+'</div></div>';
@@ -141,6 +145,7 @@ function sources(id){
 function draw(){
   const [route,raw,sekel] = location.hash.slice(1).split('/');
   const views = {hem:home,trad:tree,karta:places,kallor:sources};
+  if(window.slakt.holjerud && typeof holjerud === 'function') views.holjerud=holjerud;
   if (!local && typeof antavla === 'function' && root) views.grenar=antavla;
   if (!local && typeof forskning === 'function' && root) views.forskning=forskning;
   if (typeof kustForskning === 'function') views.forskning=kustForskning;
@@ -157,6 +162,7 @@ function draw(){
   $('#bok').innerHTML = lokalGren ? '' : views[page](id);
   if(!lokalGren) bindKarta(id,page==='hem',sekel);
   if(page==='jamfor') bindJamforelse();
+  $('#bygd-person')?.addEventListener('change',e=>location.hash=url('holjerud',e.target.value));
   $('#filtrera')?.addEventListener('input',e=>{
     const term = soktext(e.target.value);
     let antal=0;

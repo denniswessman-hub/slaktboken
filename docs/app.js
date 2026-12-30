@@ -5,6 +5,7 @@ function ikon(namn) {
   const figurer = {
     hem:'<path d="M3 10 12 3l9 7v10H15v-6H9v6H3Z"/>',
     grenar:'<rect x="9" y="3" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/>',
+    holjerud:'<path d="M2 11 8 6l6 5v9H3v-9M7 20v-6h3v6M12 6l4-3 6 5v12h-5M17 11h2"/>',
     trad:'<circle cx="9" cy="8" r="3.7"/><path d="M2 20c0-7.8 14-7.8 14 0M16 5a3.3 3.3 0 0 1 0 6.4M17.5 14.8Q22 16 22 20"/>',
     karta:'<path d="M12 22S4.3 14.5 4.3 9.8a7.7 7.7 0 1 1 15.4 0C19.7 14.5 12 22 12 22Z"/><circle cx="12" cy="10" r="2.8"/>',
     kallor:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
@@ -128,6 +129,9 @@ function soktext(text) {
         grupp('Börja i en gren','grenar',start.slice(0,4).map(id=>[id,person(id).namn]));
       } else {
         grupp('Personer','trad',personer.map(p=>[p.id,[p.namn,facts(p.id).find(f=>f.typ==='Född')?.datum,p.gren,p.id,occupationLabel(p.id)].filter(Boolean).join(' · '),p.soknamn]));
+        if(window.slakt.holjerud) grupp('Familjer i Höljerud','holjerud',window.slakt.holjerud.flatMap(g=>
+          g.personer.map(p=>[p.id,[p.namn,p.fodd,g.namn].filter(Boolean).join(' · '),[p.ort,'Höljerud']])
+        ));
         grupp('Platser','karta',platser.map(p=>[p.id,p.namn]));
         grupp('Källor','kallor',kallor.map(k=>[k.id,k.id+' · '+k.titel]));
       }

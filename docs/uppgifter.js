@@ -632,7 +632,8 @@ window.slakt = {
     {"person":"A10","typ":"Bosatt","datum":"1896","status":"Belagd","kallor":["W3"],"plats":"Laxarby","text":"Skåpenäs, enligt församlingsboken som börjar 1896."},
     {"person":"A11","typ":"Vigsel","datum":"1886-01-16","status":"Belagd","kallor":["W12","W3"],"text":"Anders Andersson och Kristina Gustafsdotter. Vigseln är införd bland lysningarna för 1885 i Steneby."},
     {"person":"A11","typ":"Bosatt","datum":"1885","status":"Belagd","kallor":["W12"],"plats":"Steneby","text":"Billingsfors enligt lysningsboken."},
-    {"person":"A7","typ":"Döpt","datum":"1904-09-26","kallor":["E1","E2","E3"],"status":"Belagd","text":"Bland faddrarna i Stenebys dopbok står torparen Karl Johan Uddén i Höljerud. Han var Ruts morfar."},
+    {"person":"A7","typ":"Döpt","datum":"1904-09-26","kallor":["E1","E2","E3"],"status":"Belagd","text":"Torparen Karl Johan Uddén och hustrun Albertina Jansson står som faddrar i Höljerud. Karl Johan var Ruts morfar."},
+    {"person":"A7","typ":"Dopvittne","datum":"1904–1909","status":"Trolig","kallor":["E1","RU7","RU11","RU8","RU32","RU33"],"text":"Vid Ruts dop står hustrun Albertina Jansson i Höljerud. Vid ett dop 1909 står en Albertina Jansson i Högen. Albertina Johannesdotter, gift Jansson, flyttade mellan just dessa platser 1906. Det kan vara samma kvinna. Dopnotiserna saknar både hennes födelsedatum och makens namn."},
     {"person":"A15","typ":"Död","datum":"1906-09-20","status":"Belagd","kallor":["E28","RU5","E2"],"plats":"Steneby","text":"Anna Maria var skriven på Maderna i Höljerud. Församlingsboken och SCB:s utdrag anger samma dödsdag. Den exakta dödsplatsen framgår inte."},
     {"person":"A15","typ":"Bosatt","datum":"1904","status":"Belagd","kallor":["E2"],"plats":"Steneby","text":"Maderna i Höljerud."},
     {"person":"A30","typ":"Död","datum":"1933-09-23","kallor":["F1","ACA30"],"status":"Osäker"},
@@ -2502,6 +2503,200 @@ window.slakt = {
     {"id":"RU18","titel":"SCB, utdrag ur husförhörslängden 1890, SE/RA/420401/07/H 1 AA/55","sida":"Bild 362, Steneby s. 34–35, Höljerud och Medbyn","url":"https://sok.riksarkivet.se/bildvisning/A0056852_00362","last":"2026-12-28","utdrag":"På s. 34 står torparen Anders Jonasson Uddén, Marit Eriksdotter och dottern Maja Lisa i ett hushåll. På s. 35 under Medbyn följs torparen Karl Johan Uddén och Britta Kajsa Andersdotter av Amalia, Anna Maria, Herman, Alma och Albert."},
     {"id":"RVK6","titel":"Vårvik C:5 · födda och döpta 1830–1860","sida":"SE/GLA/13630/C/5 · bild 31, s. 47, överst till höger","url":"https://sok.riksarkivet.se/bildvisning/C0044108_00031","last":"2026-12-28","utdrag":"Maria Christina, född 8 och döpt 9 december 1838 i Mossviken. Anders Bryngelson och hustrun Lisa Jonasdotter."},
     {"id":"RVK7","titel":"Vårvik A I:12 · systrarna i Mossviken 1850–1860","sida":"SE/GLA/13630/A I/12 · bild 156, s. 145, översta familjen","url":"https://sok.riksarkivet.se/bildvisning/C0044096_00156","last":"2026-12-28","utdrag":"Anders Bryngelsson och Lisa Jonasdotter med döttrarna Sara Lisa, född 21 december 1833, och Maria Christina, född 8 december 1838."},
-    {"id":"JH19","titel":"Perstorps kyrkoarkiv CI:2 (1817–1861) · födda och döpta","sida":"SE/LLA/13302/C I/2 · s. 13, ArkivDigital bild 100 · nr 24 enligt DDS 1512026","url":"https://sok.riksarkivet.se/bildvisning/A0024296?partner=ape","last":"2026-12-28","utdrag":"Ett foto av kyrkboksnotisen visar att Andreas föddes i Blekemåsa den 28 december och döptes den 1 januari. Föräldrar var gästgivaren Jacob Wessman och Hanna Andersdotter. Årsrubriken syns inte i utsnittet. Födelseåret 1818 framgår av registret och dopåret 1819 följer av årsskiftet. Länken går till volymen."}
+    {"id":"JH19","titel":"Perstorps kyrkoarkiv CI:2 (1817–1861) · födda och döpta","sida":"SE/LLA/13302/C I/2 · s. 13, ArkivDigital bild 100 · nr 24 enligt DDS 1512026","url":"https://sok.riksarkivet.se/bildvisning/A0024296?partner=ape","last":"2026-12-28","utdrag":"Ett foto av kyrkboksnotisen visar att Andreas föddes i Blekemåsa den 28 december och döptes den 1 januari. Föräldrar var gästgivaren Jacob Wessman och Hanna Andersdotter. Årsrubriken syns inte i utsnittet. Födelseåret 1818 framgår av registret och dopåret 1819 följer av årsskiftet. Länken går till volymen."},
+    {"id":"RU7","titel":"Steneby kyrkoarkiv, AIIa:2, församlingsbok 1900–1904","sida":"Bild 265, s. 259, Lilla Maderna i Höljerud, raderna 2–3, 6 och 17–20","url":"https://sok.riksarkivet.se/bildvisning/00091375_00265","utdrag":"Hänvisningar mellan rad 6 och 17 knyter sonen Gustaf Adolf i Jan Fredrik Anderssons och Ulla Eriksdotters hushåll till den gifte arbetaren Gustaf Adolf Jansson. Hans hustru Albertina Johannesdotter, född 28 maj 1866 i Vårvik, kan vara faddern vid Ruts dop.","last":"2026-12-28"},
+    {"id":"RU8","titel":"Steneby kyrkoarkiv, AIIa:4, församlingsbok 1905–1914","sida":"Bild 60, s. 392, Lilla Maderna i Höljerud","url":"https://sok.riksarkivet.se/bildvisning/00091377_00060","utdrag":"Gustaf Adolf Jansson och Albertina Johannesdotter står på Lilla Maderna. Hennes förnamn och makens efternamn stämmer med dopbokens Albertina Jansson.","last":"2026-12-28"},
+    {"id":"RU11","titel":"SCB, utdrag ur lysnings- och vigselboken 1900, SE/RA/420401/01/H 1 AA/1290","sida":"Bild 256, Steneby nr 3","url":"https://sok.riksarkivet.se/bildvisning/A0030532_00256","utdrag":"Arbetaren Gustaf Adolf Jansson och pigan Albertina Johannesdotter i Höljerud vigdes 16 april 1900. Hennes födelsedatum anges som 28 maj 1866. Detta är stöd för identifieringen av en möjlig fadder vid Ruts dop fyra år senare.","last":"2026-12-28"},
+    {"id":"RU32","titel":"Steneby kyrkoarkiv, AIIa:4, församlingsbok 1905–1914","sida":"Bild 147, s. 479, Högen, rad 1–2","url":"https://sok.riksarkivet.se/bildvisning/00091377_00147","utdrag":"Gustaf Adolf Jansson och hustrun Albertina Johannesdotter, född den 28 maj 1866 i Vårvik. Införda från s. 392 år 1906.","last":"2026-12-30"},
+    {"id":"RU33","titel":"Steneby kyrkoarkiv, C:8, födelse- och dopbok 1895–1910","sida":"Bild 174, s. 170, nr 16 år 1909, nedersta raden","url":"https://sok.riksarkivet.se/bildvisning/00091416_00174","utdrag":"Vid Eriks dop den 30 mars 1909 står hustrun Albertina Jansson i Högen bland faddrarna. Varken hennes födelsedatum eller hennes makes namn står i fadderkolumnen.","last":"2026-12-30"}
+  ],
+  "holjerud": [
+    {
+      "namn": "Jansson · Lilla Maderna",
+      "ingang": ["g-gustaf"],
+      "personer": [
+        {"id":"g-gustaf","namn":"Gustaf Adolf Jansson","kon":"M","fodd":"1874-04-12","ort":"Laxarby","dod":"","kallor":["g1","g2","g5","g10","g11","g3","g4"],"notis":"På sidan 259 går det att följa Gustaf Adolf från föräldrarnas hushåll på rad 6 till ett eget på rad 17. Församlingsboken och vigselutdraget anger 12 april. I födelseboken är månaden svårläst."},
+        {"id":"g-jan","namn":"Jan Fredrik Andersson","kon":"M","fodd":"1836-05-10","ort":"Laxarby","dod":"","kallor":["g1","g2"],"notis":"Arbetare på Lilla Maderna."},
+        {"id":"g-ulla","namn":"Ulla Eriksdotter","kon":"F","fodd":"1852-01-24","ort":"Laxarby","dod":"","kallor":["g1","g2"]},
+        {"id":"g-sys0","namn":"Fredrika","kon":"F","fodd":"1872-09-20","ort":"Laxarby","dod":"","kallor":["g1","g2"]},
+        {"id":"g-sys1","namn":"Elisabeth","kon":"F","fodd":"1876-05-21","ort":"Laxarby","dod":"","kallor":["g1","g2"],"notis":"Även skrivet Elisabet."},
+        {"id":"g-sys2","namn":"Hulda Maria","kon":"F","fodd":"1879-05-17","ort":"Steneby","dod":"","kallor":["g1","g2"]},
+        {"id":"g-sys3","namn":"Alma","kon":"F","fodd":"1882-04-24","ort":"Steneby","dod":"","kallor":["g1","g2"]},
+        {"id":"g-sys4","namn":"Anna","kon":"F","fodd":"1886-07-12","ort":"Steneby","dod":"","kallor":["g1","g2"]},
+        {"id":"g-sys5","namn":"Oskar Fredrik","kon":"M","fodd":"1889-03-26","ort":"Steneby","dod":"","kallor":["g1","g2"]},
+        {"id":"g-sys6","namn":"Augusta","kon":"F","fodd":"1892-04-18","ort":"Steneby","dod":"","kallor":["g1","g2"]},
+        {"id":"g-sys7","namn":"Karl August","kon":"M","fodd":"1894-08-14","ort":"Steneby","dod":"","kallor":["g1","g2"]},
+        {"id":"g-rikard","namn":"Rikard","kon":"M","fodd":"1891-06-22","ort":"Steneby","dod":"","kallor":["g1","g2"]},
+        {"id":"g-albertina","namn":"Albertina Johannesdotter","kon":"F","fodd":"1866-05-28","ort":"Vårvik","dod":"","kallor":["g6","g5","g2","g10","g11"],"notis":"I Vårvik står Albertina som dotter i Kråkviken. Hon gifte sig med Gustaf Adolf i Steneby 1900. Sex år senare flyttade familjen från Lilla Maderna i Höljerud till Högen."},
+        {"id":"g-johannes","namn":"Johannes Jonasson","kon":"M","fodd":"","ort":"","dod":"","kallor":["g6","g13","g14"],"notis":"Kråkviken i Vårvik."},
+        {"id":"g-anna","namn":"Anna Britta Andersdotter","kon":"F","fodd":"","ort":"","dod":"","kallor":["g6","g13","g14"],"notis":"Kråkviken i Vårvik."},
+        {"id":"g-frits","namn":"Frits Vilhelm","kon":"M","fodd":"1901-12-03","ort":"Steneby","dod":"","kallor":["g7","g2","g11"],"notis":"Född i december 1901 och döpt i januari 1902."},
+        {"id":"g-henry","namn":"Gustaf Henry","kon":"M","fodd":"1903-04-16","ort":"Steneby","dod":"","kallor":["g8","g2","g11"]}
+      ],
+      "familjer": [
+        {"far":"g-jan","mor":"g-ulla","barn":["g-sys0","g-gustaf","g-sys1","g-sys2","g-sys3","g-sys4","g-sys5","g-sys6","g-sys7"],"vigsel":"1872-07-05","kallor":["g1","g2"]},
+        {"far":"","mor":"g-sys0","barn":["g-rikard"],"vigsel":"","kallor":["g1","g2"]},
+        {"far":"g-johannes","mor":"g-anna","barn":["g-albertina"],"vigsel":"","kallor":["g6","g13","g14"]},
+        {"far":"g-gustaf","mor":"g-albertina","barn":["g-frits","g-henry"],"vigsel":"1900-04-16","kallor":["g5","g2","g11"]}
+      ],
+      "kallor": {
+        "g1": {"titel":"Steneby AIIa:1, Höljerud s. 346","bild":"00128772_00350"},
+        "g2": {"titel":"Steneby AIIa:2, Höljerud s. 259, rad 2–20","bild":"00091375_00265"},
+        "g5": {"titel":"SCB, Steneby vigselutdrag 1900 nr 3","bild":"A0030532_00256"},
+        "g10": {"titel":"Steneby AIIa:4, Höljerud s. 392, rad 2–6","bild":"00091377_00060"},
+        "g11": {"titel":"Steneby AIIa:4, Högen s. 479, rad 1–5","bild":"00091377_00147"},
+        "g3": {"titel":"Laxarby C:6, 1874 nr 41–45, bild 89","bild":"A0019785_00089"},
+        "g4": {"titel":"Laxarby C:6, 1874 nr 46–47, bild 90","bild":"A0019785_00090"},
+        "g6": {"titel":"Vårvik C:8, 1866 nr 15, bild 25","bild":"00083648_00025"},
+        "g13": {"titel":"SCB, Vårvik 1870, bild 125","bild":"A0056629_00125"},
+        "g14": {"titel":"SCB, Vårvik 1870, bild 126","bild":"A0056629_00126"},
+        "g7": {"titel":"Steneby C:8, 1901 nr 79, bild 74","bild":"00091416_00074"},
+        "g8": {"titel":"Steneby C:8, 1903 nr 19, bild 90","bild":"00091416_00090"}
+      }
+    },
+    {
+      "namn": "Larsson · Höljerud",
+      "ingang": ["l-petrus","l-karl"],
+      "personer": [
+        {"id":"l-lars","namn":"Lars Johan Olsson","kon":"M","fodd":"1846-07-07","ort":"Laxarby","dod":"","kallor":["s1","s3","s5","s6"],"notis":"Brukare i Höljerud, senare husägare i Högen. Vigselåret kommer från församlingsboken."},
+        {"id":"l-sofia","namn":"Sofia Andersdotter","kon":"F","fodd":"1845-10-25","ort":"Laxarby","dod":"","kallor":["s1","s3","s5","s6"]},
+        {"id":"l-petrus","namn":"Petrus Larsson","kon":"M","fodd":"1877-03-17","ort":"Laxarby","dod":"","kallor":["s5","s1","s2","s3","s10"],"notis":"I Laxarby står fadern som Lars Olsson. Samma mor och sidhänvisning återkommer för systern Augusta Sofia. Hela familjen finns senare i Höljerud. Petrus och Kristina Emilia bodde i Högen när sonen Erik föddes."},
+        {"id":"l-augusta","namn":"Augusta Sofia","kon":"F","fodd":"1879-06-06","ort":"Laxarby","dod":"","kallor":["s6","s1"]},
+        {"id":"l-karl","namn":"Karl Larsson","kon":"M","fodd":"1884-01-25","ort":"Steneby","dod":"","kallor":["s7","s1","s2","s3","s4","s14"],"notis":"Församlingsboken har två rader för Karl med samma födelsedatum. Han kom tillbaka från Norge i april 1903. År 1910 gifte han sig med Maria från Kroksbyn."},
+        {"id":"l-erik","namn":"Erik","kon":"M","fodd":"1886-11-20","ort":"Steneby","dod":"","kallor":["s8","s1"]},
+        {"id":"l-elin","namn":"Elin","kon":"F","fodd":"1889","ort":"Steneby","dod":"","kallor":["s9","s1","s3"],"notis":"Födelseboken tycks ange 15 mars, medan församlingsböckerna anger 24 mars. Båda anger samma föräldrar och gård."},
+        {"id":"l-kristina","namn":"Kristina Emilia Andersdotter","kon":"F","fodd":"1870-02-04","ort":"Steneby","dod":"","kallor":["s10","s11","s3"],"notis":"Födelsedatum enligt vigselutdrag och församlingsbok. Från Medbyn till Högen."},
+        {"id":"l-anders","namn":"Anders Olsson","kon":"M","fodd":"1828-11-27","ort":"Steneby","dod":"","kallor":["s11"],"notis":"Torpare i Medbyn."},
+        {"id":"l-maja","namn":"Maja Katrina Johannesdotter","kon":"F","fodd":"1833-12-27","ort":"Steneby","dod":"","kallor":["s11"]},
+        {"id":"l-perik","namn":"Erik","kon":"M","fodd":"1909-03-27","ort":"Steneby","dod":"1909-03-31","kallor":["s12","s3"],"notis":"Erik föddes i Högen den 27 mars, nöddöptes den 30 mars och dog den 31 mars enligt församlingsboken. Bland dopvittnena står Albertina Jansson i Högen."},
+        {"id":"l-maria","namn":"Maria","kon":"F","fodd":"1888-06-04","ort":"Ödsköld (Ödskölt)","dod":"","kallor":["s14","s4"],"notis":"Hemmansägardotter i Kroksbyn. Efternamnet i vigselutdraget är svårläst."}
+      ],
+      "familjer": [
+        {"far":"l-lars","mor":"l-sofia","barn":["l-petrus","l-augusta","l-karl","l-erik","l-elin"],"vigsel":"1868","kallor":["s1","s3"]},
+        {"far":"l-anders","mor":"l-maja","barn":["l-kristina"],"vigsel":"","kallor":["s11","s3","s10"]},
+        {"far":"l-petrus","mor":"l-kristina","barn":["l-perik"],"vigsel":"1906-12-29","kallor":["s10","s12","s3"]},
+        {"far":"l-karl","mor":"l-maria","barn":[],"vigsel":"1910-03-12","kallor":["s14","s4"]}
+      ],
+      "kallor": {
+        "s1": {"titel":"Steneby AIIa:2, Höljerud s. 253 rad 2–9","bild":"00091375_00259"},
+        "s3": {"titel":"Steneby AIIa:4, Högen s. 478 rad 11–15 och 18–22","bild":"00091377_00146"},
+        "s5": {"titel":"Laxarby C:6, 1877 nr 12","bild":"A0019785_00109"},
+        "s6": {"titel":"Laxarby C:6, juni 1879, Augusta Sofia vid hänvisning 219","bild":"A0019785_00123"},
+        "s2": {"titel":"Steneby AIIa:4, Höljerud s. 382 rad 2–7","bild":"00091377_00050"},
+        "s10": {"titel":"SCB H 1 AA:1474, Steneby vigselutdrag 1906 nr 17","bild":"A0030716_00270"},
+        "s7": {"titel":"Steneby C:7, 1884 nr 6","bild":"A0019069_00134"},
+        "s4": {"titel":"Steneby AIIa:4, Högen s. 749 rad 17–21","bild":"00091377_00411"},
+        "s14": {"titel":"SCB H 1 AA:1598, Ödskölds vigselutdrag 1910 nr 1","bild":"A0030840_00286"},
+        "s8": {"titel":"Steneby C:7, 1886 nr 75","bild":"A0019069_00151"},
+        "s9": {"titel":"Steneby C:7, 1889 nr 16","bild":"A0019069_00163"},
+        "s11": {"titel":"Steneby AIIa:4, Medbyn s. 402 rad 2–6","bild":"00091377_00070"},
+        "s12": {"titel":"Steneby C:8, 1909 nr 16","bild":"00091416_00174"}
+      }
+    },
+    {
+      "namn": "Wallin · Höljerud",
+      "ingang": ["w-august","w-fridolf"],
+      "personer": [
+        {"id":"w-august","namn":"August Wallin","kon":"M","fodd":"1881-12-20","ort":"Höljerud, Steneby","dod":"","kallor":["s1","s3","s4","s5"],"notis":"August skrevs ut till Amerika i oktober 1905. I flyttlängden står han under 8 oktober. I församlingsboken ser dagen ut att vara den 10:e. Resdagen är okänd."},
+        {"id":"w-fridolf","namn":"Karl Fridolf Wallin","kon":"M","fodd":"1884-05-15","ort":"Höljerud, Steneby","dod":"","kallor":["s2","s3","s4","s6"],"notis":"Karl Fridolf flyttade med familjen till Högen 1908. På sidan 747 återkommer han som verkstadsarbetare i ett eget hushåll med Marta Kristina."},
+        {"id":"w-elias","namn":"Elias Wallin","kon":"M","fodd":"1849-01-09","ort":"Billingsfors","dod":"1909-12-16","kallor":["s7","s3","s6"],"notis":"Soldat, senare gratialist. Dödsdatum enligt församlingsboken."},
+        {"id":"w-lovisa","namn":"Lovisa Bryngelsdotter","kon":"F","fodd":"1848-10-24","ort":"Billingsfors","dod":"1910-10-07","kallor":["s7","s3","s6"],"notis":"I vigselboken 1870 står att hennes far gav skriftligt samtycke. Dödsdatum enligt församlingsboken."},
+        {"id":"w-bryngel","namn":"Bryngel Hansson","kon":"M","fodd":"","ort":"","dod":"","kallor":["s7"],"notis":"Namngiven som Lovisas far vid hennes vigsel i Billingsfors."},
+        {"id":"w-hilma","namn":"Hilma Maria Wallin","kon":"F","fodd":"1870","ort":"Billingsfors","dod":"","kallor":["s8","s9","s10"],"notis":"Född i oktober. Dagen är överskriven."},
+        {"id":"w-anna","namn":"Anna Emilia","kon":"F","fodd":"1874-10-07","ort":"Höljerud, Steneby","dod":"","kallor":["s12","s10"]},
+        {"id":"w-axel","namn":"Axel","kon":"M","fodd":"1876-11-07","ort":"Höljerud, Steneby","dod":"","kallor":["s13","s10"]},
+        {"id":"w-johan","namn":"Johan [?]","kon":"M","fodd":"1879-11-14","ort":"Höljerud, Steneby","dod":"","kallor":["s14","s10"],"notis":"Andranamnet är svårläst."},
+        {"id":"w-valfrid","namn":"Johan Valfrid Wallin","kon":"M","fodd":"1886-09-11","ort":"Höljerud, Steneby","dod":"","kallor":["s15","s6"],"notis":"Johan Valfrid fick ett eget hushåll i Högen."},
+        {"id":"w-vilhelm","namn":"Vilhelm","kon":"M","fodd":"1891-09-16","ort":"Höljerud, Steneby","dod":"","kallor":["s16","s6"],"notis":"Även Wilhelm. Flyttade till Nyköpings västra församling 1912."},
+        {"id":"w-marta","namn":"Marta Kristina Nilsson","kon":"F","fodd":"1889-11-14","ort":"Billingsfors, Steneby","dod":"","kallor":["s18","s17","s6"],"notis":"I födelseboken står Martha Kristina."},
+        {"id":"w-olof","namn":"Olof Nilsson","kon":"M","fodd":"","ort":"","dod":"","kallor":["s18","s17"],"notis":"Smed."},
+        {"id":"w-annamaria","namn":"Anna Maria Olsdotter","kon":"F","fodd":"1849-04-11","ort":"Trankil","dod":"","kallor":["s17","s18"]}
+      ],
+      "familjer": [
+        {"far":"w-elias","mor":"w-lovisa","barn":["w-hilma","w-anna","w-axel","w-johan","w-august","w-fridolf","w-valfrid","w-vilhelm"],"vigsel":"1870-09-16","kallor":["s7","s9","s10","s11","s3","s6"]},
+        {"far":"w-bryngel","mor":"","barn":["w-lovisa"],"vigsel":"","kallor":["s7"]},
+        {"far":"w-fridolf","mor":"w-marta","barn":[],"vigsel":"1912-08-10","kallor":["s6","s17"]},
+        {"far":"w-olof","mor":"w-annamaria","barn":["w-marta"],"vigsel":"","kallor":["s17","s18"]}
+      ],
+      "kallor": {
+        "s1": {"titel":"Steneby C:7, 1881 s. 117 nr 64","bild":"A0019069_00122"},
+        "s3": {"titel":"Steneby AIIa:2, 1900–1904 s. 265 rad 1–6","bild":"00091375_00271"},
+        "s4": {"titel":"Steneby AIIa:4, 1905–1914 s. 396 rad 1–6","bild":"00091377_00064"},
+        "s5": {"titel":"Steneby B:3, 1905 bild 77, höger sida","bild":"A0021911_00077"},
+        "s2": {"titel":"Steneby C:7, 1884 s. 130 nr 26","bild":"A0019069_00135"},
+        "s6": {"titel":"Steneby AIIa:4, 1905–1914 s. 747, Högen, rad 1–5, 8–11 och 14–16","bild":"00091377_00409"},
+        "s7": {"titel":"Billingsfors E:2, s. 21, 1870 nr 1","bild":"A0019896_00016"},
+        "s8": {"titel":"Billingsfors C:4, s. 45, 1870 nr 8","bild":"A0019895_00026"},
+        "s9": {"titel":"SCB, husförhörsutdrag 1870, Billingsfors, H 1 A:101, bild 214","bild":"A0056629_00214"},
+        "s10": {"titel":"SCB, husförhörsutdrag 1880, Steneby, H 1 A:70, bild 93","bild":"A0056763_00093"},
+        "s12": {"titel":"Steneby C:7, 1874 nr 58","bild":"A0019069_00077"},
+        "s13": {"titel":"Steneby C:7, 1876 bild 89, raden Axel","bild":"A0019069_00089"},
+        "s14": {"titel":"Steneby C:7, 1879 nr 77","bild":"A0019069_00109"},
+        "s15": {"titel":"Steneby C:7, 1886 nr 59","bild":"A0019069_00150"},
+        "s16": {"titel":"Steneby C:7, 1891 nr 46","bild":"A0019069_00176"},
+        "s18": {"titel":"Steneby C:7, 1889 nr 72","bild":"A0019069_00167"},
+        "s17": {"titel":"Steneby AIIa:4, 1905–1914 s. 475, rad 2–5","bild":"00091377_00143"},
+        "s11": {"titel":"SCB, husförhörsutdrag 1890, Steneby, H 1 AA:55, s. 35","bild":"A0056852_00362"}
+      }
+    },
+    {
+      "namn": "Augustsson · Höljerud",
+      "ingang": ["h-herman"],
+      "personer": [
+        {"id":"h-herman","namn":"Herman Augustsson","kon":"M","fodd":"1883-11-20","ort":"Höljerud, Steneby","dod":"","kallor":["h1","h6","h8","h9","h10","h11"],"notis":"Herman och systern Ester står i Högen 1904. Hans utflyttning från Steneby den 22 november 1907 följs dagen därpå av inflyttningen i Ärtemark. Födelsedatum och värnpliktsnummer stämmer överens."},
+        {"id":"h-lena","namn":"Lena Kajsa Andersdotter","kon":"F","fodd":"1853-10-16","ort":"Billingsfors","dod":"1893-09-08","kallor":["h2","h5","h6","h12","h13"],"notis":"Lena Kajsa kom från Billingsfors. Vid vigseln 1884 nämns hennes far Anders Andreasson."},
+        {"id":"h-august","namn":"August Andreasson","kon":"M","fodd":"1862-12-30","ort":"Steneby","dod":"","kallor":["h2","h7","h3","h4"],"notis":"Dräng i Höljerud vid vigseln 1884, senare arbetare."},
+        {"id":"h-ellen","namn":"Ellen Maria","kon":"F","fodd":"1887-01-16","ort":"Höljerud, Steneby","dod":"","kallor":["h3","h8"]},
+        {"id":"h-ester","namn":"Ester Augustsdotter","kon":"F","fodd":"1893-09-05","ort":"Höljerud, Steneby","dod":"","kallor":["h4","h8","h10","h14"],"notis":"Flyttade från Högen till Göteborg 1910."},
+        {"id":"h-anders","namn":"Anders Andreasson","kon":"M","fodd":"1823","ort":"Steneby","dod":"","kallor":["h2","h12","h13"],"notis":"Jordbrukare, senare hemmansbrukare i Höljerud."},
+        {"id":"h-kajsa","namn":"Kajsa Bryngelsdotter","kon":"F","fodd":"1807","ort":"Laxarby","dod":"","kallor":["h12","h13"],"notis":"Hustru i hushållet 1870 och 1880."}
+      ],
+      "familjer": [
+        {"far":"","mor":"h-lena","barn":["h-herman"],"vigsel":"","kallor":["h1","h6"]},
+        {"far":"h-august","mor":"h-lena","barn":["h-ellen","h-ester"],"vigsel":"1884-04-10","kallor":["h2","h3","h4"]},
+        {"far":"h-anders","mor":"","barn":["h-lena"],"vigsel":"","kallor":["h2","h12","h13"]},
+        {"far":"h-anders","mor":"h-kajsa","barn":[],"vigsel":"","kallor":["h12","h13"]}
+      ],
+      "kallor": {
+        "h1": {"titel":"Steneby C:7, 1883 nr 60, s. 128","bild":"A0019069_00133"},
+        "h6": {"titel":"SCB, utdrag ur husförhörslängden 1890, Steneby, H 1 AA:55, s. 34","bild":"A0056852_00362"},
+        "h8": {"titel":"Steneby AIIa:2, 1900–1904, Höljerud s. 262, rad 1–8","bild":"00091375_00268"},
+        "h9": {"titel":"Steneby AIIa:2, Högen s. 522, rad 20 och 22","bild":"00091375_00528"},
+        "h10": {"titel":"Steneby AIIa:4, 1905–1914, Högen, Billingsfors s. 470, rad 2 och 8","bild":"00091377_00138"},
+        "h11": {"titel":"Ärtemark B I:1, 1907, s. 69, inflyttad nr 61","bild":"00085637_00072"},
+        "h2": {"titel":"Steneby E:1, 1884, s. 31, lysning nr 2, vigsel nr 4","bild":"A0019070_00035"},
+        "h5": {"titel":"Steneby F:1, 1893 nr 26, s. 109","bild":"A0019071_00116"},
+        "h12": {"titel":"SCB, utdrag ur husförhörslängden 1880, Steneby, H 1 A:70, bild 92, höger sida nederst","bild":"A0056763_00092"},
+        "h13": {"titel":"SCB, utdrag ur husförhörslängden 1870, Billingsfors, H 1 A:101, bild 214, vänster sida","bild":"A0056629_00214"},
+        "h7": {"titel":"Steneby AIIa:1, 1895–1899, Höljerud s. 349, rad 1–5","bild":"00128772_00353"},
+        "h3": {"titel":"Steneby C:7, 1887 nr 3, s. 147","bild":"A0019069_00152"},
+        "h4": {"titel":"Steneby C:7, 1893 nr 47, s. 181","bild":"A0019069_00186"},
+        "h14": {"titel":"Steneby AIIa:4, Högen, Billingsfors s. 430, rad 6","bild":"00091377_00098"}
+      }
+    },
+    {
+      "namn": "Jansson · Bergane",
+      "ingang": ["e-ernst"],
+      "personer": [
+        {"id":"e-ernst","namn":"Ernst Johan Jansson","kon":"M","fodd":"1883-03-20","ort":"Steneby","dod":"1907-01-31","kallor":["e1","e2","e3","e4","e5"],"notis":"Drängen Ernst Johan kom till Höljerud från Bergane. Flyttlängden anger Amerika i december 1903 och i mars 1904 skrevs han åter i Höljerud. De faktiska resdagarna är okända. Dödsdatum enligt församlingsboken."},
+        {"id":"e-jan","namn":"Jan Petter Bryntesson","kon":"M","fodd":"1848-09-30","ort":"Steneby","dod":"","kallor":["e6","e2","e1"],"notis":"Torpare när Ernst Johan föddes, senare arbetare."},
+        {"id":"e-betty","namn":"Betty Andersdotter","kon":"F","fodd":"1846-09-13","ort":"Steneby","dod":"","kallor":["e6","e2","e1"]},
+        {"id":"e-anna","namn":"Anna Maja","kon":"F","fodd":"1878-09-26","ort":"Steneby","dod":"","kallor":["e6","e2"]},
+        {"id":"e-gunnar","namn":"Gunnar","kon":"M","fodd":"1880-11-28","ort":"Steneby","dod":"","kallor":["e6","e2"],"notis":"Tidigare volontär. Namnet efter Gunnar är svårläst."},
+        {"id":"e-karl","namn":"Karl","kon":"M","fodd":"1885-11-15","ort":"Steneby","dod":"","kallor":["e6","e2"]},
+        {"id":"e-otto","namn":"Otto","kon":"M","fodd":"1888-10-23","ort":"Steneby","dod":"","kallor":["e6","e2"]}
+      ],
+      "familjer": [
+        {"far":"e-jan","mor":"e-betty","barn":["e-anna","e-gunnar","e-ernst","e-karl","e-otto"],"vigsel":"1876-08-04","kallor":["e1","e2","e6"]}
+      ],
+      "kallor": {
+        "e1": {"titel":"Steneby C:7, 1883 nr 16, s. 125","bild":"A0019069_00130"},
+        "e2": {"titel":"Steneby AIIa:2, Bergane s. 206, rad 14–21","bild":"00091375_00212"},
+        "e3": {"titel":"Steneby AIIa:2, Höljerud s. 253, rad 24–25","bild":"00091375_00259"},
+        "e4": {"titel":"Steneby B:3, bild 75, höger sida","bild":"A0021911_00075"},
+        "e5": {"titel":"Steneby AIIa:4, Höljerud s. 384, rad 11","bild":"00091377_00052"},
+        "e6": {"titel":"Steneby AIIa:2, Dingelvik Södra s. 368, rad 16–21","bild":"00091375_00374"}
+      }
+    }
   ]
 };

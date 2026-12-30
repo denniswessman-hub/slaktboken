@@ -84,6 +84,11 @@ function forskning() {
     '<p>Marits bror '+link('MTAnders')+' fick den 13 juni 1888 en flyttattest till Amerika med barnen Erik, Karin, Anders Johan och Lars Fredrik. I de svenska handlingarna står ingen ankomstort.</p>'+
     not('ML1','ML2','ML3','E25','ML4','ML5','ML7','ML10','ML15','ML16')+
     '<a href="#grenar/A61">Visa Marits antavla →</a></aside>'+
+    '<aside class="spar"><div class="over">Steneby · Höljerud och Högen</div>'+
+    '<h2>Två dop och ett namn</h2>'+
+    '<p>När '+link('A7','Rut')+' döptes 1904 skrev prästen in hustrun Albertina Jansson i Höljerud som fadder. Vid Eriks dop 1909 står samma namn, nu i Högen.</p>'+
+    '<p>Albertina Johannesdotter gifte sig med Gustaf Adolf Jansson 1900. År 1906 flyttade de från Höljerud till Högen. Flytten talar för att det kan vara samma kvinna vid båda dopen. Ingen av dopnotiserna anger hennes födelsedatum eller vem hon var gift med.</p>'+
+    not('E1','RU7','RU11','RU8','RU32','RU33')+'<a href="#holjerud/g-albertina">Se Albertinas familj och jämför dopnotiserna →</a></aside>'+
     '<aside class="spar"><div class="over">Steneby · Höljerud</div>'+
     '<h2>Rut hos sina morföräldrar</h2>'+
     '<p>År 1910 står ”d.d. Rut Linnea” i hushållet hos '+link('A30')+' och '+link('A31')+'. Förkortningen betyder dotterdotter. Församlingsboken visar att '+link('A7','Ruts')+' mor '+link('A15')+' hade dött den 20 september 1906.</p>'+
@@ -237,4 +242,68 @@ function bindJamforelse(){
   };
   $('.jamfor .kallfilter').addEventListener('input',filtrera);
   filtrera();
+}
+
+// Hushållen har egna person- och käll-id:n och ingår inte i huvudbokens anlinjer.
+function holjerud(id) {
+  const grupper = window.slakt.holjerud;
+  const grupp = grupper.find(g=>find(g.personer,id)) || grupper[0];
+  const p = find(grupp.personer,id) || find(grupp.personer,grupp.ingang[0]);
+  const kort = k=>find(grupp.personer,k);
+  const vag = k=>url('holjerud',k);
+  const ar = x=>[x.fodd.slice(0,4),x.dod.slice(0,4)].filter(Boolean).join('–');
+  const datum = d=>d.length===10 ? new Date(d+'T12:00Z').toLocaleDateString('sv-SE',{
+    year:'numeric',month:'long',day:'numeric',timeZone:'UTC'
+  }) : d;
+  const val = x=>'<option value="'+h(x.id)+'"'+(x===p?' selected':'')+'>'+
+    h([x.namn,ar(x)].filter(Boolean).join(' · '))+'</option>';
+  const listor = '<optgroup label="Börja i ett träd">'+
+    grupper.flatMap(g=>g.ingang.map(k=>val(find(g.personer,k)))).join('')+'</optgroup>'+
+    grupper.map(g=>'<optgroup label="'+h(g.namn)+'">'+
+    g.personer.filter(x=>!g.ingang.includes(x.id)).map(val).join('')+'</optgroup>').join('');
+  const ingangar = grupper.map(g=>'<div class="bygd-familj"'+(g===grupp?' data-aktiv':'')+'>'+
+    '<span>'+h(g.namn)+'</span>'+g.ingang.map(k=>'<a href="'+vag(k)+'"'+(k===p.id?' aria-current="page"':'')+'>'+
+      h(find(g.personer,k).namn)+'</a>').join('')+'</div>').join('');
+  const hem = grupp.familjer.find(f=>f.barn.includes(p.id));
+  const egna = grupp.familjer.filter(f=>[f.mor,f.far].includes(p.id));
+  const syskon = hem ? grupp.familjer.filter(f=>(f.far&&f.far===hem.far)||(f.mor&&f.mor===hem.mor))
+    .flatMap(f=>f.barn).filter(k=>k!==p.id) : [];
+  const ruta = (k,roll)=>k ? '<a href="'+vag(k)+'"><small>'+roll+'</small><strong>'+
+    h(kort(k).namn)+'</strong><span>'+h(ar(kort(k)))+'</span></a>' : '';
+  const foraldrar = hem ? '<div class="parents">'+ruta(hem.far,'Far')+ruta(hem.mor,'Mor')+
+    '</div><div class="stem"></div>' : '';
+  const familjer = egna.map(f=>{
+    const make = f.far===p.id ? f.mor : f.far;
+    const par = make ? '<div class="bygd-par"><span>'+(f.vigsel?'Vigsel '+h(datum(f.vigsel)):f.barn.length?'Barn med':'Makar')+
+      '</span><a href="'+vag(make)+'">'+h(kort(make).namn)+'</a></div>' : '';
+    const barn = f.barn.map(k=>ruta(k,kort(k).kon==='M'?'Son':'Dotter')).join('');
+    return '<div class="bygd-led">'+par+(barn?'<div class="stem"></div><div class="children">'+barn+'</div>':'')+'</div>';
+  }).join('');
+  const delarMor = syskon.some(k=>!hem.barn.includes(k));
+  const sidor = syskon.length ? '<div class="bygd-syskon"><b>Syskon'+(delarMor?' via modern':'')+
+    '</b><div>'+syskon.map(k=>'<a href="'+vag(k)+'">'+h(kort(k).namn)+' <small>'+h(ar(kort(k)))+'</small></a>').join('')+'</div></div>' : '';
+  const kallor = [...new Set([...p.kallor,...(hem?.kallor||[]),...egna.flatMap(f=>f.kallor)])];
+  const bildlankar = kallor.map(k=>{
+    const rad = grupp.kallor[k];
+    return '<a class="bygd-bild" target="_blank" rel="noreferrer" href="https://sok.riksarkivet.se/bildvisning/'+
+      h(rad.bild)+'">'+h(rad.titel)+' <span aria-hidden="true">↗</span></a>';
+  }).join('');
+  const dop = '<aside class="bygd-dop"><div class="over">Steneby · 1904–1909</div><h2>Vem var dopvittnet?</h2>'+
+    '<p>Vid <a href="#kallor/E1">Ruts dop 1904</a> står Albertina Jansson i Höljerud. Vid '+
+    '<a href="#kallor/RU33">Eriks dop 1909</a> står en kvinna med samma namn i Högen. '+
+    '<a href="#holjerud/g-albertina">Albertina Johannesdotter</a>, gift Jansson, '+
+    '<a href="#kallor/RU32">flyttade dit 1906</a>. Hon kan ha varit fadder vid båda dopen. '+
+    'Dopnotiserna visar inget släktskap mellan familjerna.</p></aside>';
+  return '<section class="bygd"><div class="over">Steneby · Lokalhistoria</div><h1>Familjer i Höljerud</h1>'+
+    '<p>Följ fem familjer kring sekelskiftet 1900. Träden visar ett urval av hushållen i kyrkböckerna och hålls åtskilda från släktens antavla.</p>'+
+    '<div class="bygd-val" role="group" aria-label="Välj familj">'+ingangar+'</div>'+
+    '<div class="bygd-rubrik"><div class="over">'+h(grupp.namn)+'</div><select id="bygd-person" aria-label="Alla personer i Höljerud">'+listor+'</select></div>'+
+    '<div class="split"><div><div class="tree">'+foraldrar+'<div class="focus"><small>Vald person</small><strong>'+
+    h(p.namn)+'</strong><span>'+h(ar(p))+'</span></div>'+familjer+'</div>'+sidor+
+    '<p class="small">Välj ett namn för att följa familjen. Syskonskaror kan vara ofullständiga. Där ett efternamn saknas visas bara förnamnen.</p></div>'+
+    '<div class="bygd-text"><h2>'+h(p.namn)+'</h2>'+
+    (p.fodd?'<p><b>Född</b> '+h(datum(p.fodd))+(p.ort?' i '+h(p.ort):'')+'</p>':'')+
+    (p.dod?'<p><b>Död</b> '+h(datum(p.dod))+'</p>':'')+
+    (p.notis?'<p class="bygd-notis">'+h(p.notis)+'</p>':'')+
+    '<h3>Person och familj i arkivet</h3>'+bildlankar+'</div></div>'+dop+'</section>';
 }
