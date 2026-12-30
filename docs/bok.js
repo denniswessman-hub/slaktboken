@@ -50,7 +50,7 @@ function home(){
   const berattelser = [
     ['Billingsfors · 1870','Ett ord i längden',
       'I <a href="#kallor/US2">längden för Billingsfors 1870</a> står det ”son” efter namnet '+link('A30','Karl Johan Uddén')+
-      '. Åtta år senare är både Anders och Marit dopvittnen hos honom i Höjerud. <a href="#grenar/A7">Följ familjen i Ruts antavla →</a>'],
+      '. Åtta år senare är både Anders och Marit dopvittnen hos honom i Höljerud. <a href="#grenar/A7">Följ familjen i Ruts antavla →</a>'],
     ['Vårvik · 1912','Från rad 5 till rad 15',
       link('M2','Åke Bertil Virén')+' föddes i Vårvik 1912. På '+
       '<a href="#kallor/M2">sidan 185 i församlingsboken</a> går det att följa hans far Fritzner från föräldrarnas hushåll på rad 5 till den egna familjen på rad 15.'],

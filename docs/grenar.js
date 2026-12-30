@@ -74,15 +74,27 @@ function forskning() {
       '<details><summary>Följ belagda led från '+(borjan[0]===id?h(p.namn):'nästa generation')+'</summary>'+
       borjan.map(kedjor).join('')+'</details><p class="nasta"><strong>Nästa kontroll</strong> '+fraga+'</p></article>';
   };
-  return '<section class="rapport">'+lead('Forskningsläge · 28 december 2026','På väg mot 1650',
+  return '<section class="rapport">'+lead('Forskningsläge · 30 december 2026','På väg mot 1650',
     'Hur långt går det att följa en gren utan luckor? Öppna kedjorna nedan för att se var varje följd av belagda föräldraband slutar. Ingen av de fyra grenarna har ännu en obruten kedja till 1650.')+
     jamforelselankar()+
+    '<aside class="spar"><div class="over">Malung · Grimsåker</div>'+
+    '<h2>Raden som knöt Marit till Steneby</h2>'+
+    '<p>I oktober 1849 skrev prästen i Malung ”Attest till Stenby S:n i Dahlsland” på raden för '+link('A61')+'. I Steneby hittar vi henne med samma födelsedatum, den 8 maj 1825, och Malung som födelseort.</p>'+
+    '<p>I Grimsåker bodde Marit med föräldrarna '+link('A122')+' och '+link('A123')+'. I Eriks dödsnotis från 1862 står också hans föräldrars namn, '+link('A244')+' och '+link('A245','Anna Ersdotter')+'. Där slutar den belagda kedjan på Eriks sida.</p>'+
+    '<p>Marits bror '+link('MTAnders')+' fick den 13 juni 1888 en flyttattest till Amerika med barnen Erik, Karin, Anders Johan och Lars Fredrik. I de svenska handlingarna står ingen ankomstort.</p>'+
+    not('ML1','ML2','ML3','E25','ML4','ML5','ML7','ML10','ML15','ML16')+
+    '<a href="#grenar/A61">Visa Marits antavla →</a></aside>'+
+    '<aside class="spar"><div class="over">Steneby · Höljerud</div>'+
+    '<h2>Rut hos sina morföräldrar</h2>'+
+    '<p>År 1910 står ”d.d. Rut Linnea” i hushållet hos '+link('A30')+' och '+link('A31')+'. Förkortningen betyder dotterdotter. Församlingsboken visar att '+link('A7','Ruts')+' mor '+link('A15')+' hade dött den 20 september 1906.</p>'+
+    '<p>Födelseboken och SCB:s utdrag namnger ingen far till Rut. På den sidan slutar den säkra kedjan vid henne.</p>'+
+    not('RU6','E28','RU5','E1','RU4')+'<a href="#grenar/A7">Visa Ruts antavla →</a></aside>'+
     '<aside class="spar"><div class="over">Perstorp · Blekemåsa</div>'+
     '<h2>Petter och Andreas i gästgivarfamiljen</h2>'+
     '<p>I kyrkboken står att '+link('A32')+' och '+link('A33')+' fick sonen Petter den 10 mars 1815. Dopet var den 12 mars. Registret anger 9 februari som födelsedag. Här följer vi kyrkboken.</p>'+
-    '<p>Enligt födelseregistret fick paret ytterligare en son, Andreas, den 28 december 1818. Originalnotisen återstår att läsa. Det är också oklart vem anteckningen ”Anders” på familjens antavla syftar på.</p>'+
+    '<p>Parets son Andreas föddes den 28 december 1818 och döptes den 1 januari 1819. I kyrkboken står Andreas. Registret använder också sökformen Anders. Det är fortfarande oklart vem anteckningen ”Anders” på familjens antavla syftar på.</p>'+
     '<p>Paret hade en äldre son Nils. Om en bouppteckning efter Hanna finns bevarad kan den visa var han bodde 1864 och hjälpa oss avgöra om han var '+link('A16','Nils Wessman i Halland')+'.</p>'+
-    not('JH15','JH16','JH18','JH17','F5','WM15','JH3','WM4')+'</aside>'+
+    not('JH15','JH16','JH18','JH19','JH17','F5','WM15','JH3','WM4')+'</aside>'+
     '<aside class="spar"><div class="over">Halland · Springfield, Massachusetts</div>'+
     '<h2>Adressen som ledde till Vilma</h2>'+
     '<p>När '+link('A4','Gustaf Harry Wessman')+' kom till New York den 7 december 1911 var han 17 år. Han hade rest med Bayardo från Göteborg till Hull och sedan med Olympic från Southampton. I passagerarlistan uppgav han att han skulle till sin syster på 383 Union Street i Springfield.</p>'+
@@ -101,7 +113,7 @@ function forskning() {
     '<aside class="spar"><div class="over">Billingsfors · Familjen Uddén</div>'+
     '<h2>Vilka var Karl Johans föräldrar?</h2>'+
     '<p>I Billingsfors 1870 står '+link('A30','Karl Johan Uddén')+' som son i hushållet med '+link('A60')+' och '+link('A61')+
-    '. År 1878 är Anders och Marit dopvittnen när Karl Johan och '+link('A31')+' låter döpa sin dotter i Höjerud. Två år senare finns båda hushållen på samma sida i Steneby.</p>'+
+    '. År 1878 är Anders och Marit dopvittnen när Karl Johan och '+link('A31')+' låter döpa sin dotter i Höljerud. Två år senare finns båda hushållen på samma sida i Steneby.</p>'+
     '<p>Varför byter kyrkböckerna församling? År 1872 delades Billingsfors mellan Steneby och Laxarby. Familjen kan alltså dyka upp i en annan församlings bok utan att ha flyttat. Marits födelseort leder vidare till <a href="#karta/Malung">Malung i Dalarna</a>.</p>'+
     '<p>Flera längder anger 1853 som Karl Johans födelseår. I vigselboken ser årtalet ut som 1852. För att avgöra frågan behöver vi läsa hans födelsenotis.</p>'+
     not('US1','UF1','US2','UF2','E4','UV1','US3','UV8','E25')+
@@ -137,22 +149,22 @@ function forskning() {
       '</p><p>Ulrika är Karls mor och '+link('M15')+' är Matilda Elises mor. Efter en omläsning av dödboken är dödsdagen för '+link('M26')+' rättad till den 29 januari 1894. Åldern passar Jan i Norra Grean. Hans flytt till Vårvik återstår att visa. I Hökenäs är vägen till '+link('M200')+' omkring 1670 fortfarande osäker.',
       'Sök Maj Ingeborg den 19 mars 1916 i Vårvik C:9, s. 93 enligt tidigare forskning. Jämför med arvingarna i Karls bouppteckning i Vedbo häradsrätt 1940.',
       ['VY6','VY7','VY8','VY1','VY2','VY3','VY4','M8','M9','N2','T2','N10','VY5','AN200'])+
-    gren('A2',['A4','A5'],
-      'För '+link('A2')+' saknas ännu kyrkboksbelägg för föräldrarna. I Laxarby och Steneby finns samstämmiga uppgifter om '+link('A5')+
-      ' och hennes föräldrar. På Vinbergssidan finns klockaren Peter M. Sibbelius 1798. Kopplingen till Olof Fredrik är öppen.'+
+    gren('A2',['A2'],
+      'Bröderna '+link('CS1','Anders Gösta Harry')+' och '+link('A2','Kurt Allan Rune')+' föddes båda den 26 augusti, med fyra års mellanrum. I Laxarbys födelseutdrag 1920 och 1924 står '+link('A4','Gustaf Harry Vessman')+' och '+link('A5')+' som föräldrar. Familjen bodde i Skåpenäs.'+
+      '</p><p>I Stenebys födelsebok hittar vi Ebbas syster '+link('CS8')+'. I Bäcke står deras mor '+link('A11')+' och hennes bror '+link('BAM54')+' i föräldrahemmet 1870. På Vinbergssidan finns klockaren Peter M. Sibbelius 1798. Kopplingen till Olof Fredrik är öppen.'+
       '</p><p>I folkräkningen 1860 står '+link('A8')+' och hans bror Johan Adolf hos '+link('A16')+' och '+link('A17')+'. Här slutar de belagda leden på den här sidan. '+
       'Maria var troligen dotter till smeden '+link('A34')+' och '+link('A35')+'. Födelseboken i Ljungby anger den 17 december 1811, medan dödboksutdraget anger den 17 november.'+
       '</p><p>'+link('A32')+' och '+link('A33')+' i Blekemåsa i Perstorp fick en son Nils den 16 januari 1813. Familjens antavla anger 3 juni för '+link('A16','Nils i Halland')+'. Tre syskonnamn stämmer, men vi saknar en källa som knyter pojken till Halland.'+
       '</p><p>Vid Glasbruket i Perstorp 1744 anger födelseregistret '+link('A128')+' och '+link('A129')+' som föräldrar till '+link('A64')+'. Det återstår att visa att sonen senare blev gästgivarens far. Spåret till '+link('A256')+' i Ivetofta 1660 bygger på familjens träd.',
-      'Sök efter Hanna Andersdotters bouppteckning i Norra Åsbo häradsrätt 1864–1865. Anges en son Nils med hemvist i Halland? Följ Nils och Maria från Hellerups säteri i Ljungbys husförhörslängder AI:6 och AI:7 till inflyttningslängden B:1. Sök också födelsenotisen för Kurt 1924. Följ Anders från Smolmark, där födelseboken anger 19 maj 1855. I Skåpenäs står 9 maj.',
-      ['L1','WM2','WM10','WM8','WM15','WM16','WM17','WM18','JH2','JH3','JH8','WM4','F1','F3','W1','W2','W3','W5','W13','W17','W9','CA2','ACA32','ACA256'])+
-    gren('A3',['A6','A7'],
-      'För '+link('A3')+' bygger det första ledet på familjeuppgifter. Från '+link('A7')+' kan vi följa '+link('A15')+' och '+link('A30','Karl Johan Uddén')+' till '+link('A60')+' och '+link('A61')+'. '+
+      'Sök efter Hanna Andersdotters bouppteckning i Norra Åsbo häradsrätt 1864–1865. Anges en son Nils med hemvist i Halland? Följ Nils och Maria från Hellerups säteri i Ljungbys husförhörslängder AI:6 och AI:7 till inflyttningslängden B:1. Följ Anders från Smolmark, där födelseboken anger 19 maj 1855. I Skåpenäs står 9 maj.',
+      ['LSC20','LSC24','ST89E','BSC70','W4','L1','WM2','WM10','WM8','WM15','WM16','WM17','WM18','JH2','JH3','JH8','WM4','F1','F3','W1','W2','W3','W5','W13','W17','W9','CA2','ACA32','ACA256'])+
+    gren('A3',['A3'],
+      'I Laxarbys födelseutdrag för '+link('A3')+' från 1928 står '+link('A6')+' och '+link('A7')+' som föräldrar. Från Rut kan vi följa '+link('A15')+' och '+link('A30','Karl Johan Uddén')+' till '+link('A60')+' och '+link('A61')+'. '+
       'Ruts mormor '+link('A31')+' var troligen dotter till '+link('A62')+' och '+link('A63','Maria Eriksdotter')+', som i antavlan kallas Maja. En änkling med namnet Anders Persson dog i Kroken 1887. Dödboken nämner inga barn.</p><p>'+
       'På Hildings sida namnger vigselboken '+link('A54')+' i Runshult som far till Josefina Svensdotter.'+
       '</p><p>I Laxarby går ett annat spår ända till '+link('A8096')+' omkring 1575. Flera släktled bygger där enbart på familjens träd.',
-      'Sök Karl Johans födelsenotis i Billingsfors C:3 och jämför med husförhörslängden AI:12, s. 52. Sök Brita Kajsa i en eventuell bouppteckning efter Anders Persson. För Solveig återstår födelsenotisen 1928. I Hemsjö behöver pojken i Borragården 1785 följas fram till vigseln 1812 för att pröva namnen Thore och Torsten.',
-      ['F1','F3','E1','E2','E3','US2','UV1','US3','E19','UB7','UB11','UB12','E5','E12','E13','CA4','ACA8096'])+
+      'Sök Karl Johans födelsenotis i Billingsfors C:3 och jämför med husförhörslängden AI:12, s. 52. Sök Brita Kajsa i en eventuell bouppteckning efter Anders Persson. I Malung behöver vi följa Karin Andersdotter från Östra Utsjö till Grimsåker. Husförhören skiljer sig åt om hennes födelsedag. I Hemsjö behöver pojken i Borragården 1785 följas fram till vigseln 1812 för att pröva namnen Thore och Torsten.',
+      ['LSC28','ML5','ML2','ML13','F1','F3','E1','E2','E3','US2','UV1','US3','E19','UB7','UB11','UB12','E5','E12','E13','CA4','ACA8096'])+
     '</div></section>';
 }
 
