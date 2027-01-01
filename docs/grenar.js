@@ -81,10 +81,11 @@ function forskning() {
     '<h2>”Morfader” på Ruts rad</h2>'+
     '<p>När '+link('A7','Rut Linnéa Uddén')+' konfirmerades den 11 oktober 1919 skrev prästen in torparen '+link('A30','Karl Johan Uddén')+' i föräldrakolumnen. Precis ovanför hans namn står det ”Morfader”.</p>'+
     '<p>Rut var två år när hennes mamma '+link('A15')+' dog. I folkräkningen 1910 står hon som ”d.d. Rut Linnea” hos Karl Johan och '+link('A31')+' på Maderna i Höljerud. Förkortningen betyder dotterdotter.</p>'+
-    '<p>Fem rader ovanför Rut i konfirmationsboken står '+link('A6')+'. De konfirmerades på olika dagar. Åtta år senare, den 20 november 1927, gifte de sig.</p>'+
+    '<p>Fem rader ovanför Rut i konfirmationsboken står '+link('A6')+'. De konfirmerades på olika dagar. Åtta år senare, den 20 november 1927, gifte de sig. Samma dag döptes deras son '+link('A3H','Tage John Hubert Eriksson')+', som då var 17 dagar gammal.</p>'+
+    '<p>I Skåpenäs står Hubert på raden ovanför sin lillasyster '+link('A3','Solveig')+'. På familjens handskrivna antavla finns en kort anteckning i hennes ruta, ”sys Hubert”.</p>'+
     '<p>Som vuxen skrev Rut under morfaderns bouppteckning 1933 med namnet Ruth Eriksson. Två år senare var det hon som lämnade uppgifterna om mormoderns dödsbo.</p>'+
     '<p>Om Karl Johan också var Ruts förmyndare är fortfarande oklart. I födelseboken står ”Fader: Okänd”. På faderns sida slutar den belagda kedjan vid Rut.</p>'+
-    not('RU35','RU34','RU6','RU36','RU38','RU42','RU43','RU44','E1','RU4')+'<a href="#grenar/A7">Visa Ruts antavla →</a></aside>'+
+    not('RU35','RU34','RU6','RU36','RU38','RU46','RU41','F1','RU42','RU43','RU44','E1','RU4')+'<a href="#grenar/A7">Visa Ruts antavla →</a></aside>'+
     '<aside class="spar"><div class="over">Malung · Grimsåker</div>'+
     '<h2>Raden som knöt Marit till Steneby</h2>'+
     '<p>I oktober 1849 skrev prästen i Malung ”Attest till Stenby S:n i Dahlsland” på raden för '+link('A61')+'. I Steneby hittar vi henne med samma födelsedatum, den 8 maj 1825, och Malung som födelseort.</p>'+
