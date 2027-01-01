@@ -74,9 +74,17 @@ function forskning() {
       '<details><summary>Följ belagda led från '+(borjan[0]===id?h(p.namn):'nästa generation')+'</summary>'+
       borjan.map(kedjor).join('')+'</details><p class="nasta"><strong>Nästa kontroll</strong> '+fraga+'</p></article>';
   };
-  return '<section class="rapport">'+lead('Forskningsläge · 30 december 2026','På väg mot 1650',
+  return '<section class="rapport">'+lead('Forskningsläge · 1 januari 2027','På väg mot 1650',
     'Hur långt går det att följa en gren utan luckor? Öppna kedjorna nedan för att se var varje följd av belagda föräldraband slutar. Ingen av de fyra grenarna har ännu en obruten kedja till 1650.')+
     jamforelselankar()+
+    '<aside class="spar"><div class="over">Steneby · Höljerud</div>'+
+    '<h2>”Morfader” på Ruts rad</h2>'+
+    '<p>När '+link('A7','Rut Linnéa Uddén')+' konfirmerades den 11 oktober 1919 skrev prästen in torparen '+link('A30','Karl Johan Uddén')+' i föräldrakolumnen. Precis ovanför hans namn står det ”Morfader”.</p>'+
+    '<p>Rut var två år när hennes mamma '+link('A15')+' dog. I folkräkningen 1910 står hon som ”d.d. Rut Linnea” hos Karl Johan och '+link('A31')+' på Maderna i Höljerud. Förkortningen betyder dotterdotter.</p>'+
+    '<p>Fem rader ovanför Rut i konfirmationsboken står '+link('A6')+'. De konfirmerades på olika dagar. Åtta år senare, den 20 november 1927, gifte de sig.</p>'+
+    '<p>Som vuxen skrev Rut under morfaderns bouppteckning 1933 med namnet Ruth Eriksson. Två år senare var det hon som lämnade uppgifterna om mormoderns dödsbo.</p>'+
+    '<p>Om Karl Johan också var Ruts förmyndare är fortfarande oklart. I födelseboken står ”Fader: Okänd”. På faderns sida slutar den belagda kedjan vid Rut.</p>'+
+    not('RU35','RU34','RU6','RU36','RU38','RU42','RU43','RU44','E1','RU4')+'<a href="#grenar/A7">Visa Ruts antavla →</a></aside>'+
     '<aside class="spar"><div class="over">Malung · Grimsåker</div>'+
     '<h2>Raden som knöt Marit till Steneby</h2>'+
     '<p>I oktober 1849 skrev prästen i Malung ”Attest till Stenby S:n i Dahlsland” på raden för '+link('A61')+'. I Steneby hittar vi henne med samma födelsedatum, den 8 maj 1825, och Malung som födelseort.</p>'+
@@ -89,11 +97,6 @@ function forskning() {
     '<p>När '+link('A7','Rut')+' döptes 1904 skrev prästen in hustrun Albertina Jansson i Höljerud som fadder. Vid Eriks dop 1909 står samma namn, nu i Högen.</p>'+
     '<p>Albertina Johannesdotter gifte sig med Gustaf Adolf Jansson 1900. År 1906 flyttade de från Höljerud till Högen. Flytten talar för att det kan vara samma kvinna vid båda dopen. Ingen av dopnotiserna anger hennes födelsedatum eller vem hon var gift med.</p>'+
     not('E1','RU7','RU11','RU8','RU32','RU33')+'<a href="#holjerud/g-albertina">Se Albertinas familj och jämför dopnotiserna →</a></aside>'+
-    '<aside class="spar"><div class="over">Steneby · Höljerud</div>'+
-    '<h2>Rut hos sina morföräldrar</h2>'+
-    '<p>År 1910 står ”d.d. Rut Linnea” i hushållet hos '+link('A30')+' och '+link('A31')+'. Förkortningen betyder dotterdotter. Församlingsboken visar att '+link('A7','Ruts')+' mor '+link('A15')+' hade dött den 20 september 1906.</p>'+
-    '<p>Födelseboken och SCB:s utdrag namnger ingen far till Rut. På den sidan slutar den säkra kedjan vid henne.</p>'+
-    not('RU6','E28','RU5','E1','RU4')+'<a href="#grenar/A7">Visa Ruts antavla →</a></aside>'+
     '<aside class="spar"><div class="over">Perstorp · Blekemåsa</div>'+
     '<h2>Petter och Andreas i gästgivarfamiljen</h2>'+
     '<p>I kyrkboken står att '+link('A32')+' och '+link('A33')+' fick sonen Petter den 10 mars 1815. Dopet var den 12 mars. Registret anger 9 februari som födelsedag. Här följer vi kyrkboken.</p>'+
@@ -164,12 +167,12 @@ function forskning() {
       'Sök efter Hanna Andersdotters bouppteckning i Norra Åsbo häradsrätt 1864–1865. Anges en son Nils med hemvist i Halland? Följ Nils och Maria från Hellerups säteri i Ljungbys husförhörslängder AI:6 och AI:7 till inflyttningslängden B:1. Följ Anders från Smolmark, där födelseboken anger 19 maj 1855. I Skåpenäs står 9 maj.',
       ['LSC20','LSC24','ST89E','BSC70','W4','L1','WM2','WM10','WM8','WM15','WM16','WM17','WM18','JH2','JH3','JH8','WM4','F1','F3','W1','W2','W3','W5','W13','W17','W9','CA2','ACA32','ACA256'])+
     gren('A3',['A3'],
-      'I Laxarbys födelseutdrag för '+link('A3')+' från 1928 står '+link('A6')+' och '+link('A7')+' som föräldrar. Från Rut kan vi följa '+link('A15')+' och '+link('A30','Karl Johan Uddén')+' till '+link('A60')+' och '+link('A61')+'. '+
+      'I Laxarbys födelseutdrag för '+link('A3')+' från 1928 står '+link('A6')+' och '+link('A7')+' som föräldrar. I församlingsboken för Skåpenäs står hon som deras dotter, med stavningen Solvig. Från Rut kan vi följa '+link('A15')+' och '+link('A30','Karl Johan Uddén')+' till '+link('A60')+' och '+link('A61')+'. '+
       'Ruts mormor '+link('A31')+' var troligen dotter till '+link('A62')+' och '+link('A63','Maria Eriksdotter')+', som i antavlan kallas Maja. En änkling med namnet Anders Persson dog i Kroken 1887. Dödboken nämner inga barn.</p><p>'+
       'På Hildings sida namnger vigselboken '+link('A54')+' i Runshult som far till Josefina Svensdotter.'+
       '</p><p>I Laxarby går ett annat spår ända till '+link('A8096')+' omkring 1575. Flera släktled bygger där enbart på familjens träd.',
       'Sök Karl Johans födelsenotis i Billingsfors C:3 och jämför med husförhörslängden AI:12, s. 52. Sök Brita Kajsa i en eventuell bouppteckning efter Anders Persson. I Malung behöver vi följa Karin Andersdotter från Östra Utsjö till Grimsåker. Husförhören skiljer sig åt om hennes födelsedag. I Hemsjö behöver pojken i Borragården 1785 följas fram till vigseln 1812 för att pröva namnen Thore och Torsten.',
-      ['LSC28','ML5','ML2','ML13','F1','F3','E1','E2','E3','US2','UV1','US3','E19','UB7','UB11','UB12','E5','E12','E13','CA4','ACA8096'])+
+      ['LSC28','RU41','ML5','ML2','ML13','F1','F3','E1','E2','E3','US2','UV1','US3','E19','UB7','UB11','UB12','E5','E12','E13','CA4','ACA8096'])+
     '</div></section>';
 }
 
